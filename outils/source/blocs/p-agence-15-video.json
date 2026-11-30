@@ -30,7 +30,7 @@
     }
    },
    "L'agence · vidéo · lecteur": {
-    "paragraph": "⟦widget:rolling-video|source=lien|mode=clic|titre=Rolling en 90 secondes|libelle=Lire la vidéo : %s⟧"
+    "paragraph": "⟦widget:rolling-video|source=lien|mode=boucle|titre=Rolling en 90 secondes|libelle=Lire avec le son : %s⟧"
    },
    "L'agence · vidéo · bandeau": {
     "paragraph": "Notre présentation"

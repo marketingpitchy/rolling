@@ -2025,7 +2025,7 @@ agence_video = F("L'agence · vidéo", ['section', 'section-suite'], tag='sectio
             D("L'agence · vidéo · cadre", ['carte-verre', 'carte-ecran'], enfants=[
                 D("L'agence · vidéo · écran", ['cadre-photo', 'cadre-16-9', 'cadre-showreel'], enfants=[
                     I("L'agence · vidéo · affiche", 'hero-interview.jpg', '', ['image-couvrante'], taille='large'),
-                    W("L'agence · vidéo · lecteur", 'rolling-video', source='lien', mode='clic', titre='Rolling en 90 secondes', libelle='Lire la vidéo : %s'),
+                    W("L'agence · vidéo · lecteur", 'rolling-video', source='lien', mode='boucle', titre='Rolling en 90 secondes', libelle='Lire avec le son : %s'),
                     P("L'agence · vidéo · bandeau", 'Notre présentation', ['bandeau-video']),
                     P("L'agence · vidéo · durée", '1:30', ['duree']),
                     I("L'agence · vidéo · lecture", 'bouton-lecture.png', cls=['lecture-centre'], taille='thumbnail'),

@@ -1172,6 +1172,12 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   `classes_des_widgets`) : fond de filtres-liste retiré par 2 couches transparentes (`background: none` est jeté par le convertisseur),
   interrupteur en verre, guides violet / REX #B8400F, thèmes en `rl-deplie` ; rolling.js : pas d'onglets sur `.filtres-type`.
   Rien à faire chez la cliente si sa liste a le filtre « Thèmes » (automatique). WP Fastest Cache ne met pas en cache les adresses avec ?type=.
+- **0.7.34** : vidéo de L'agence : fin liseré sombre sur les coins arrondis (capture de la cliente) = fond foncé de `cadre-photo`
+  (#2A2233) et fond noir du lecteur qui « bavent » sur le bord anticrénelé ⇒ `cadre-showreel` : fond transparent (2 couches)
+  dès que la vidéo tourne (`&.rl-boucle:has(.video-calque), &.rl-lit:has(.video-calque)`) ; `video-calque` : lecteur et vidéo
+  de fond débordent de 2 px (`top/left: -2px`, `calc(100% + 4px)`), fond transparent, `object-fit: cover`. Lecture automatique
+  demandée ⇒ bloc `p-agence-15-video` en `mode=boucle` (muet en boucle, son au clic sur place ; chapitres : clic = saut + son).
+  Chez la cliente : réglage « Lien : avant le clic » du widget à passer sur « Aperçu muet en boucle, puis le son au clic ».
 - **Chargement de page effet film** (demande avant la fin de la livraison 4) : maquette `maquettes/loading/maquette-loading.html`
   (copie /workspace/maquette-loading.html), 4 options : A amorce 3-2-1, B clap qui se ferme puis rideau, C ouverture
   cinéma (bandes noires + REC + timecode + règle avec la tête de lecture rouge des frises, plus de filet fin), D barre de lecture en haut sans écran. Conseil : C à l'arrivée (première page

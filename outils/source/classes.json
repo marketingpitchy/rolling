@@ -2501,12 +2501,12 @@
      "label": "cadre-showreel",
      "description": "Cadre d'un showreel par lien (avec cadre-photo) : le widget Vidéo « Lien ci-dessous » se pose sur l'image d'affiche ; l'aperçu muet tourne en boucle, le lecteur avec le son s'ouvre au clic.",
      "css": "& > .elementor-widget-rolling-video { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; margin: 0; } & .lecture-centre { pointer-events: none; transition: opacity 0.4s ease; } &.rl-boucle .lecture-centre { opacity: 0; } &.rl-boucle .pastille-son { display: inline-flex; } &.rl-lit .bandeau-video, &.rl-lit .duree, &.rl-lit .lecture-centre { display: none; } &.rl-lit::after { display: none; }",
-     "brut": "@media (prefers-reduced-motion: no-preference) { &:has(.video-calque[data-rl-mode=boucle]) { background: linear-gradient(160deg, #17112C 0%, #2A2233 100%); } &:has(.video-calque[data-rl-mode=boucle]) > .image-couvrante { visibility: hidden; } }"
+     "brut": "@media (prefers-reduced-motion: no-preference) { &:has(.video-calque[data-rl-mode=boucle]) { background: linear-gradient(160deg, #17112C 0%, #2A2233 100%); } &:has(.video-calque[data-rl-mode=boucle]) > .image-couvrante { visibility: hidden; } } &.rl-boucle:has(.video-calque), &.rl-lit:has(.video-calque) { background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)), linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)); background-color: transparent; }"
     },
     {
      "label": "video-calque",
      "description": "Calque du widget Vidéo (« Lien ci-dessous ») posé sur l'image d'affiche : aperçu en boucle, puis lecteur.",
-     "css": "position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; container-type: size; & > iframe, & > video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; background: #000000; } & > .video-calque-fond { top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); background: transparent; pointer-events: none; opacity: 0; transition: opacity 0.8s ease; } & > .video-calque-fond.pret { opacity: 1; } & > video.video-calque-fond { top: 0; left: 0; width: 100%; height: 100%; transform: none; object-fit: cover; }"
+     "css": "position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; container-type: size; & > iframe, & > video { position: absolute; top: -2px; left: -2px; width: calc(100% + 4px); height: calc(100% + 4px); border: 0; background: transparent; } & > video { object-fit: cover; } & > .video-calque-fond { top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); background: transparent; pointer-events: none; opacity: 0; transition: opacity 0.8s ease; } & > .video-calque-fond.pret { opacity: 1; } & > video.video-calque-fond { top: -2px; left: -2px; width: calc(100% + 4px); height: calc(100% + 4px); transform: none; object-fit: cover; }"
     },
     {
      "label": "video-calque-bouton",
