@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rolling, Claude Code</title>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('../../../theme/rolling/assets/fonts/bricolage-grotesque-variable.woff2') format('woff2'); font-weight: 200 800; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('../../../theme/rolling/assets/fonts/hanken-grotesk-variable.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Caveat'; src: url('../../../theme/rolling/assets/fonts/caveat-bold.woff2') format('woff2'); font-weight: 700; }
+:root { --encre: #0F0F12; --para: #4A4858; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F7; }
+body { font-family: 'Hanken Grotesk', sans-serif; color: var(--encre); -webkit-font-smoothing: antialiased; }
+.fond { position: absolute; inset: -60px; background: url('../20-jours/charte/fonds/fond-clair-halos.jpg') center / cover; }
+.scene { position: absolute; inset: 0; }
+.anim { will-change: transform, opacity, filter; }
+
+/* Scène 1 : la question tapée */
+#question { position: absolute; left: 96px; right: 96px; top: 50%; transform: translateY(-50%); font-family: 'Bricolage Grotesque'; font-weight: 650; font-size: 112px; letter-spacing: -.045em; line-height: 1.04; }
+#question em { font-style: normal; background-image: linear-gradient(95deg, #5B3BEA 0%, #6F3FD6 42%, #C94A1E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#question .c { visibility: hidden; }
+#question .c.on { visibility: visible; }
+.curseur { position: absolute; width: 9px; background: #0F0F12; }
+
+/* Scène 2 : la fin (logo, signature, bouton) */
+.pile { position: absolute; left: 72px; right: 72px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.pastille { display: inline-flex; align-items: center; gap: 16px; padding: 18px 34px 18px 26px; border-radius: 999px; font-size: 33px; font-weight: 600; color: #4A2BB8;
+	background: linear-gradient(165deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.6) 50%, rgba(255,255,255,.8) 100%);
+	box-shadow: inset 0 2px 0 #FFFFFF, inset 0 0 0 1px rgba(255,255,255,.35), 0 28px 64px -32px rgba(70,40,150,.42); white-space: nowrap; }
+.pastille::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: #FF8A5B; box-shadow: 0 0 0 6px rgba(255,138,91,.22); }
+#logo { width: 860px; height: auto; margin-top: 84px; overflow: visible; }
+.titre { font-family: 'Bricolage Grotesque'; font-weight: 650; letter-spacing: -.045em; line-height: 1.04; font-size: 92px; }
+.titre .ia { background-image: linear-gradient(95deg, #3434E0 0%, #5B3BEA 50%, #8E4DE6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em; margin: 0 -.06em; }
+.titre .humain { background-image: linear-gradient(95deg, #B8400F 0%, #C94A1E 50%, #CF4F22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em; margin: 0 -.06em; }
+.texte { font-size: 40px; line-height: 1.5; color: var(--para); }
+.illimite { position: relative; display: inline-block; font-family: 'Caveat'; font-weight: 700; font-size: 60px; color: #D9531F; line-height: 1; }
+.illimite img { position: absolute; left: -6px; bottom: -16px; width: calc(100% + 12px); }
+.bouton { display: inline-flex; align-items: center; gap: 20px; height: 112px; padding: 0 56px; border-radius: 999px; font-size: 38px; font-weight: 600; color: #FFFFFF; background: #0F0F12; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 26px 50px -20px rgba(15,15,18,.55); }
+.bouton svg { width: 34px; height: 34px; }
+</style>
+</head>
+<body>
+<div class="fond" id="fond"></div>
+
+<section class="scene" id="s1">
+	<div id="question"></div>
+	<div class="curseur" id="q-curseur"></div>
+</section>
+
+<section class="scene" id="s2">
+	<div class="pile">
+		<span class="pastille anim" id="pastille">Votre agence vidéo illimitée</span>
+		<svg id="logo" viewBox="190 200 1260 290" aria-label="rolling">
+			<defs>
+				<linearGradient id="rl-g1" gradientUnits="userSpaceOnUse" x1="1202.92" y1="345" x2="1278.71" y2="345"><stop offset="0" stop-color="#7B4DF2"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient>
+				<linearGradient id="rl-g2" gradientUnits="userSpaceOnUse" x1="1310.29" y1="345" x2="1386.08" y2="345"><stop offset="0" stop-color="#7B4DF2"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient>
+				<clipPath id="tape"><rect id="tape-r" x="400" y="200" width="0" height="300"/></clipPath>
+			</defs>
+			<g fill="#0F0F12">
+				<path id="guill" d="M217.1 351.05Q218.15 347.75 221.3 345.05Q224.45 342.35 231.05 338.6Q246.2 329.6 257.82 322.48Q269.45 315.35 278.23 309.5Q287 303.65 293.6 298.7Q296.9 296.6 299.82 296.08Q302.75 295.55 304.25 297.05Q305.75 298.7 304.93 301.03Q304.1 303.35 301.7 306.2Q297.35 311.15 291.95 316.77Q286.55 322.4 280.02 328.85Q273.5 335.3 265.7 342.8Q259.7 348.65 252.65 355.1Q257.45 363.65 260.9 371.15Q265.55 381.05 268.85 389.15Q272.15 397.25 274.4 404Q275.45 406.55 275.15 408.8Q274.85 411.05 272.75 412.4Q270.65 413.75 268.55 413.15Q266.45 412.55 264.5 410.3Q260.3 404.45 254.75 397.4Q249.2 390.35 241.55 382.1Q233.9 373.85 223.25 364.4Q218.9 360.35 217.48 357.43Q216.05 354.5 217.1 351.05Z M284.75 351.05Q285.8 347.75 288.95 345.05Q292.1 342.35 298.7 338.6Q313.85 329.6 325.47 322.48Q337.1 315.35 345.88 309.5Q354.65 303.65 361.25 298.7Q364.55 296.6 367.47 296.08Q370.4 295.55 371.9 297.05Q373.4 298.7 372.57 301.03Q371.75 303.35 369.35 306.2Q365 311.15 359.6 316.77Q354.2 322.4 347.67 328.85Q341.15 335.3 333.35 342.8Q327.35 348.65 320.3 355.1Q325.1 363.65 328.55 371.15Q333.2 381.05 336.5 389.15Q339.8 397.25 342.05 404Q343.1 406.55 342.8 408.8Q342.5 411.05 340.4 412.4Q338.3 413.75 336.2 413.15Q334.1 412.55 332.15 410.3Q327.95 404.45 322.4 397.4Q316.85 390.35 309.2 382.1Q301.55 373.85 290.9 364.4Q286.55 360.35 285.12 357.43Q283.7 354.5 284.75 351.05Z"/>
+				<path id="mot" d="M418.41 417V285.75H448.16L448.41 330.5H453.16Q455.16 313.75 460.03 303.25Q464.91 292.75 473.66 287.75Q482.41 282.75 495.41 282.75Q497.66 282.75 500.28 282.88Q502.91 283 506.41 283.75L504.91 322Q501.16 320.25 496.66 319.5Q492.16 318.75 488.66 318.75Q478.91 318.75 471.91 323.25Q464.91 327.75 460.53 336.12Q456.16 344.5 454.66 356.5V417ZM574.66 420.5Q554.91 420.5 539.91 412.62Q524.91 404.75 516.41 389.38Q507.91 374 507.91 351Q507.91 328 516.53 312.75Q525.16 297.5 540.28 289.88Q555.41 282.25 574.66 282.25Q594.41 282.25 609.53 290Q624.66 297.75 633.28 313.12Q641.91 328.5 641.91 351.5Q641.91 374.75 633.03 390.12Q624.16 405.5 609.03 413Q593.91 420.5 574.66 420.5ZM575.91 393.75Q585.66 393.75 592.28 389.25Q598.91 384.75 602.28 375.62Q605.66 366.5 605.66 353.5Q605.66 339.75 602.03 330.12Q598.41 320.5 591.41 315.38Q584.41 310.25 573.66 310.25Q564.41 310.25 557.66 314.62Q550.91 319 547.41 328.12Q543.91 337.25 543.91 350.5Q543.91 371.75 552.41 382.75Q560.91 393.75 575.91 393.75ZM656.16 417V238.25H691.66V417ZM713.41 417V238.25H748.91V417ZM770.66 417V285.75H806.66V417ZM788.91 266Q778.41 266 772.78 261.62Q767.16 257.25 767.16 248.75Q767.16 240 772.78 235.5Q778.41 231 788.91 231Q799.66 231 805.28 235.5Q810.91 240 810.91 248.75Q810.91 257 805.28 261.5Q799.66 266 788.91 266ZM828.66 417V285.75H858.16L857.91 325H862.91Q866.16 310.75 872.16 301.25Q878.16 291.75 887.28 287Q896.41 282.25 908.91 282.25Q931.66 282.25 943.53 298.25Q955.41 314.25 955.41 348.5V417H919.16V352.5Q919.16 331.5 913.03 321.88Q906.91 312.25 895.16 312.25Q885.16 312.25 878.41 318.5Q871.66 324.75 868.28 334.88Q864.91 345 864.66 357.5V417ZM1027.16 462.75Q1005.66 462.75 991.78 459.38Q977.91 456 971.41 449.5Q964.91 443 964.91 433.25Q964.91 421.75 974.03 414.5Q983.16 407.25 1000.91 405.75V400.75Q987.41 400.75 980.16 397.88Q972.91 395 972.91 387.75Q972.91 380.75 980.03 375.25Q987.16 369.75 1003.66 366.5V361.5Q988.16 360.5 979.41 351.5Q970.66 342.5 970.66 328.25Q970.66 315.75 977.66 305.88Q984.66 296 998.53 290.12Q1012.41 284.25 1032.66 284.25H1099.16V311.75L1057.91 306V311.75Q1073.91 314 1081.03 319.75Q1088.16 325.5 1088.16 335.75Q1088.16 346 1081.41 353.75Q1074.66 361.5 1062.28 365.88Q1049.91 370.25 1032.66 370.25Q1029.41 370.25 1025.66 370Q1021.91 369.75 1013.16 368.75Q1008.41 372.25 1005.78 374.88Q1003.16 377.5 1003.16 379.75Q1003.16 381.5 1005.03 382.75Q1006.91 384 1010.03 384.5Q1013.16 385 1016.41 385H1053.91Q1058.91 385 1066.91 385.62Q1074.91 386.25 1082.91 389.5Q1090.91 392.75 1096.41 399.88Q1101.91 407 1101.91 420.25Q1101.91 434.75 1093.78 444.25Q1085.66 453.75 1069.03 458.25Q1052.41 462.75 1027.16 462.75ZM1031.16 434Q1046.41 434 1054.91 432.38Q1063.41 430.75 1067.03 427.12Q1070.66 423.5 1070.66 418Q1070.66 413 1068.53 410.25Q1066.41 407.5 1063.03 406.38Q1059.66 405.25 1056.28 404.88Q1052.91 404.5 1050.41 404.5H1018.91Q1008.41 405.5 1003.78 410.12Q999.16 414.75 999.16 420.75Q999.16 426.25 1002.66 429Q1006.16 431.75 1013.28 432.88Q1020.41 434 1031.16 434ZM1030.66 351.5Q1042.66 351.5 1048.66 345.62Q1054.66 339.75 1054.66 330.25Q1054.66 320.25 1048.53 313.75Q1042.41 307.25 1030.66 307.25Q1019.16 307.25 1012.66 313.62Q1006.16 320 1006.16 330Q1006.16 336.25 1009.03 341.12Q1011.91 346 1017.41 348.75Q1022.91 351.5 1030.66 351.5Z" clip-path="url(#tape)"/>
+				<g id="fermant"><path d="M217.1 351.05Q218.15 347.75 221.3 345.05Q224.45 342.35 231.05 338.6Q246.2 329.6 257.82 322.48Q269.45 315.35 278.23 309.5Q287 303.65 293.6 298.7Q296.9 296.6 299.82 296.08Q302.75 295.55 304.25 297.05Q305.75 298.7 304.93 301.03Q304.1 303.35 301.7 306.2Q297.35 311.15 291.95 316.77Q286.55 322.4 280.02 328.85Q273.5 335.3 265.7 342.8Q259.7 348.65 252.65 355.1Q257.45 363.65 260.9 371.15Q265.55 381.05 268.85 389.15Q272.15 397.25 274.4 404Q275.45 406.55 275.15 408.8Q274.85 411.05 272.75 412.4Q270.65 413.75 268.55 413.15Q266.45 412.55 264.5 410.3Q260.3 404.45 254.75 397.4Q249.2 390.35 241.55 382.1Q233.9 373.85 223.25 364.4Q218.9 360.35 217.48 357.43Q216.05 354.5 217.1 351.05Z M284.75 351.05Q285.8 347.75 288.95 345.05Q292.1 342.35 298.7 338.6Q313.85 329.6 325.47 322.48Q337.1 315.35 345.88 309.5Q354.65 303.65 361.25 298.7Q364.55 296.6 367.47 296.08Q370.4 295.55 371.9 297.05Q373.4 298.7 372.57 301.03Q371.75 303.35 369.35 306.2Q365 311.15 359.6 316.77Q354.2 322.4 347.67 328.85Q341.15 335.3 333.35 342.8Q327.35 348.65 320.3 355.1Q325.1 363.65 328.55 371.15Q333.2 381.05 336.5 389.15Q339.8 397.25 342.05 404Q343.1 406.55 342.8 408.8Q342.5 411.05 340.4 412.4Q338.3 413.75 336.2 413.15Q334.1 412.55 332.15 410.3Q327.95 404.45 322.4 397.4Q316.85 390.35 309.2 382.1Q301.55 373.85 290.9 364.4Q286.55 360.35 285.12 357.43Q283.7 354.5 284.75 351.05Z"/></g>
+			</g>
+			<g id="fleches">
+				<path fill="url(#rl-g1)" d="M1212.39 275.53L1288.18 332.37A15.79 15.79 0 0 1 1288.18 357.63L1212.39 414.47A15.79 15.79 0 0 1 1187.13 401.84L1187.13 288.16A15.79 15.79 0 0 1 1212.39 275.53Z"/>
+				<path fill="url(#rl-g2)" d="M1319.76 275.53L1395.55 332.37A15.79 15.79 0 0 1 1395.55 357.63L1319.76 414.47A15.79 15.79 0 0 1 1294.5 401.84L1294.5 288.16A15.79 15.79 0 0 1 1319.76 275.53Z"/>
+			</g>
+			<rect id="l-curseur" x="0" y="218" width="15" height="264" fill="#0F0F12"/>
+		</svg>
+		<div class="titre anim" id="l1" style="margin-top:96px">Le meilleur <span class="humain">de l'humain.</span></div>
+		<div class="titre anim" id="l2" style="margin-top:8px">Le meilleur <span class="ia">de l'IA.</span></div>
+		<p class="texte anim" id="texte" style="margin-top:52px">Des vidéos à prix fixe, <span class="illimite">en illimité.<img src="../20-jours/charte/annotations-fleches/souligne-manuscrit.png" alt="" id="souligne"></span></p>
+		<span class="bouton anim" id="bouton" style="margin-top:80px">agence-rolling.fr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+	</div>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const p = (t, a, d) => clamp((t - a) / d);
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function entre(el, t, a, d = .7, y = 46, flou = 10) {
+	const k = eOut(p(t, a, d));
+	el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * y}px)`; el.style.filter = flou && k < 1 ? `blur(${(1 - k) * flou}px)` : 'none';
+}
+// Curseur qui clignote (allumé 0,35 s, éteint 0,35 s) ; toujours allumé pendant la frappe.
+const clignote = (t, depuis) => ((t - depuis) % .7) < .38;
+
+// --- La question, tapée lettre par lettre (rythme irrégulier, toujours le même) ---
+const PHRASE = 'Vous avez déjà testé [Claude\u00A0Code] pour un site ?';
+const q = $('question'); let n = 0; const lettres = [];
+let em = null;
+for (const ch of PHRASE) {
+	if (ch === '[') { em = document.createElement('em'); q.appendChild(em); continue; }
+	if (ch === ']') { em = null; continue; }
+	const s = document.createElement('span'); s.className = 'c'; s.textContent = ch;
+	(em || q).appendChild(s); lettres.push(s);
+}
+let graine = 7; const hasard = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
+const T_Q = 0.7; const instants = []; let tc = T_Q;
+lettres.forEach((s, i) => {
+	instants.push(tc);
+	const ch = s.textContent;
+	tc += .034 + hasard() * .04 + (ch === ' ' ? .03 : 0) + (ch === 'é' && i > 15 && i < 21 ? .18 : 0);
+});
+const FIN_Q = tc; // dernière lettre tapée
+
+// --- Le logo, tapé comme dans la charte (vidéo « Récit logo ») ---
+const L0 = FIN_Q + 1.45;               // le curseur du logo apparaît
+const T_GUILL = L0 + .95;               // «
+const BORNES = [515, 657, 710, 765, 828, 968, 1110]; // fin de r, o, l, l, i, n, g (unités du logo)
+const T_LETTRES = BORNES.map((_, i) => T_GUILL + .12 + i * .1);
+const T_FERMANT = T_LETTRES[6] + .14;   // »
+const T_RECUL = T_FERMANT + .74;        // le » prend son élan vers la gauche
+const T_FLECHES = T_FERMANT + .88;      // il devient ▶▶
+const DUREE = T_FLECHES + 4.2;
+
+// Le » fermant = le « retourné, posé où seront les flèches.
+const FX = 1190, FW = 181, S = FW / 156.2;
+function placeFermant(dx, gris) {
+	$('fermant').setAttribute('transform', `translate(${FX + FW + dx} 350) scale(${-S} ${S}) translate(${-216.7} ${-354.6})`);
+	$('fermant').style.fill = gris ? '#888888' : '#0F0F12';
+}
+
+function rendre(t) {
+	$('fond').style.transform = `translate(${Math.sin(t * .35) * 18}px, ${Math.cos(t * .3) * 14}px) scale(1.04)`;
+
+	// Scène 1
+	let nb = 0; lettres.forEach((s, i) => { const on = t >= instants[i]; s.classList.toggle('on', on); if (on) nb = i + 1; });
+	const qc = $('q-curseur');
+	const ref = nb ? lettres[nb - 1] : lettres[0];
+	const r = ref.getBoundingClientRect(), fs = 112;
+	qc.style.left = (nb ? r.right + 6 : r.left) + 'px';
+	qc.style.top = (r.top + r.height / 2 - fs * .56) + 'px'; qc.style.height = (fs * 1.1) + 'px';
+	const tape = t >= T_Q && t < FIN_Q + .25;
+	qc.style.opacity = (tape || clignote(t, t < T_Q ? 0 : FIN_Q)) ? 1 : 0;
+	const ks = eInOut(p(t, FIN_Q + .85, .5));
+	$('s1').style.opacity = 1 - ks; $('s1').style.transform = `translateY(${-ks * 70}px)`;
+	$('s1').style.filter = ks > 0 && ks < 1 ? `blur(${ks * 10}px)` : 'none';
+	$('s1').style.visibility = ks >= 1 ? 'hidden' : 'visible';
+
+	// Scène 2 : le logo se tape
+	$('s2').style.visibility = t >= L0 - .05 ? 'visible' : 'hidden';
+	$('guill').style.opacity = t >= T_GUILL ? 1 : 0;
+	let fin = 400; T_LETTRES.forEach((a, i) => { if (t >= a) fin = BORNES[i]; });
+	$('tape-r').setAttribute('width', fin - 400);
+	// » : apparaît en gris puis noir, recule un peu, puis devient ▶▶
+	const vuF = t >= T_FERMANT && t < T_FLECHES;
+	$('fermant').style.opacity = vuF ? 1 : 0;
+	placeFermant(-19 * eInOut(p(t, T_RECUL, .1)), t < T_FERMANT + .05);
+	// Flèches : -25 au départ, coup d'avance rapide (+16), puis retour en place
+	const vuT = t >= T_FLECHES;
+	$('fleches').style.opacity = vuT ? 1 : 0;
+	let dx = -25;
+	if (t >= T_FLECHES) {
+		const a = p(t, T_FLECHES, .07), b = p(t, T_FLECHES + .1, .2);
+		dx = -25 + 41 * eOut(a) - 16 * eInOut(b);
+	}
+	$('fleches').setAttribute('transform', `translate(${dx} 0)`);
+	// Curseur du logo
+	const xc = t < T_GUILL ? 216.7 : (t < T_LETTRES[0] ? 372.9 + 14 : (t < T_FERMANT ? fin + 14 : FX + FW + 14));
+	$('l-curseur').setAttribute('x', xc);
+	const enFrappe = t >= T_GUILL && t < T_FERMANT + .2;
+	$('l-curseur').style.opacity = t < T_FLECHES && (enFrappe || clignote(t, t < T_GUILL ? L0 : T_FERMANT)) ? 1 : 0;
+
+	// Le reste de la fin arrive une fois le logo posé
+	const A = T_FLECHES + .35;
+	entre($('pastille'), t, A, .6, 24, 6);
+	entre($('l1'), t, A + .3);
+	entre($('l2'), t, A + .6);
+	entre($('texte'), t, A + 1.0);
+	$('souligne').style.clipPath = `inset(0 ${(1 - eOut(p(t, A + 1.35, .6))) * 100}% 0 0)`;
+	entre($('bouton'), t, A + 1.6, .6, 24, 6);
+}
+window.rendre = rendre; window.DUREE = DUREE;
+document.fonts.ready.then(() => { rendre(0); window.pret = true; });
+</script>
+</body>
+</html>
