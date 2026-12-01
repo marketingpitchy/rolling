@@ -11,16 +11,16 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F7; }
 body { font-family: 'Hanken Grotesk', sans-serif; color: var(--encre); -webkit-font-smoothing: antialiased; }
-.fond { position: absolute; inset: -60px; background: url('../20-jours/charte/fonds/fond-clair-halos.jpg') center / cover; }
+.fond { position: absolute; inset: -60px; background: radial-gradient(60% 34% at 88% 6%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%), radial-gradient(70% 30% at 70% 98%, rgba(255,255,255,.6), rgba(255,255,255,0) 70%), radial-gradient(55% 30% at 30% 52%, rgba(222,216,250,.9), rgba(222,216,250,0) 75%), #EAE6F8; }
 .scene { position: absolute; inset: 0; }
 .anim { will-change: transform, opacity, filter; }
 
 /* Scène 1 : la question tapée */
-#question { position: absolute; left: 96px; right: 96px; top: 50%; transform: translateY(-50%); font-family: 'Bricolage Grotesque'; font-weight: 650; font-size: 112px; letter-spacing: -.045em; line-height: 1.04; }
-#question em { font-style: normal; background-image: linear-gradient(95deg, #5B3BEA 0%, #6F3FD6 42%, #C94A1E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-#question .c { visibility: hidden; }
-#question .c.on { visibility: visible; }
-.curseur { position: absolute; width: 9px; background: #0F0F12; }
+#question { position: absolute; left: 70px; right: 70px; top: 26%; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 66px; letter-spacing: -.012em; line-height: 1.22; text-align: center; }
+#question em { font-style: normal; }
+#question .c { display: none; }
+#question .c.on { display: inline; }
+.curseur { position: absolute; width: 5px; background: #0F0F12; }
 
 /* Scène 2 : la fin (logo, signature, bouton) */
 .pile { position: absolute; left: 72px; right: 72px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -88,7 +88,7 @@ function entre(el, t, a, d = .7, y = 46, flou = 10) {
 const clignote = (t, depuis) => ((t - depuis) % .7) < .38;
 
 // --- La question, tapée lettre par lettre (rythme irrégulier, toujours le même) ---
-const PHRASE = 'Vous avez déjà testé [Claude\u00A0Code] pour un site ?';
+const PHRASE = 'Vous avez déjà testé [Claude Code] pour un site ?';
 const q = $('question'); let n = 0; const lettres = [];
 let em = null;
 for (const ch of PHRASE) {
@@ -130,9 +130,14 @@ function rendre(t) {
 	let nb = 0; lettres.forEach((s, i) => { const on = t >= instants[i]; s.classList.toggle('on', on); if (on) nb = i + 1; });
 	const qc = $('q-curseur');
 	const ref = nb ? lettres[nb - 1] : lettres[0];
-	const r = ref.getBoundingClientRect(), fs = 112;
-	qc.style.left = (nb ? r.right + 6 : r.left) + 'px';
-	qc.style.top = (r.top + r.height / 2 - fs * .56) + 'px'; qc.style.height = (fs * 1.1) + 'px';
+	const r = ref.getBoundingClientRect(), fs = 66;
+	if (nb) {
+		qc.style.left = (r.right + 4) + 'px'; qc.style.top = (r.top + r.height / 2 - fs * .56) + 'px';
+	} else { // avant la première lettre : au centre de la ligne
+		const qr = q.getBoundingClientRect();
+		qc.style.left = (qr.left + qr.width / 2 - 2) + 'px'; qc.style.top = (qr.top + fs * .05) + 'px';
+	}
+	qc.style.height = (fs * 1.1) + 'px';
 	const tape = t >= T_Q && t < FIN_Q + .25;
 	qc.style.opacity = (tape || clignote(t, t < T_Q ? 0 : FIN_Q)) ? 1 : 0;
 	const ks = eInOut(p(t, FIN_Q + .85, .5));

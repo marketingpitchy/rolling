@@ -2,7 +2,7 @@
 
 1080 × 1920, 30 i/s, ~12 s. `modele.html` + `logo-chemins.json` (chemins de rolling-logo-couleur.svg) ⇒ `python3 -I gen.py` ⇒ `video.html`.
 
-- Question tapée lettre par lettre (curseur noir, « Claude Code » en dégradé), puis fondu.
+- Fond lavande, question en noir, centrée (66 px), tapée lettre par lettre avec un curseur fin (style validé par la cliente), puis fondu.
 - Logo animé comme la vidéo de la charte « Récit logo » : curseur qui clignote, « rolling tapé lettre par lettre,
   » qui arrive (gris puis noir), recul, » devient ▶▶ en dégradé, coup d'avance (+16) puis retour en place.
 - Puis pastille, « Le meilleur de l'humain. Le meilleur de l'IA. », souligné manuscrit, bouton agence-rolling.fr.
