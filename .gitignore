@@ -3,3 +3,11 @@
 maquette-*.html
 theme/rolling/assets/medias/
 livraisons/
+
+# Vidéos : captures du site, kit de la charte et images rendues hors git
+outils/videos/*/site-*.png
+outils/videos/*/charte/
+outils/videos/*/images/
+outils/videos/*/apercu/
+outils/videos/*.mp4
+outils/videos/*/*.mp4

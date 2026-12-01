@@ -1178,6 +1178,10 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   de fond débordent de 2 px (`top/left: -2px`, `calc(100% + 4px)`), fond transparent, `object-fit: cover`. Lecture automatique
   demandée ⇒ bloc `p-agence-15-video` en `mode=boucle` (muet en boucle, son au clic sur place ; chapitres : clic = saut + son).
   Chez la cliente : réglage « Lien : avant le clic » du widget à passer sur « Aperçu muet en boucle, puis le son au clic ».
+- **Vidéo LinkedIn « 20 jours pour sortir un site »** (1080 × 1350, 18 s) : sources dans `outils/videos/20-jours/`
+  (video.html + rendu.js + capture-site.js + LISEZMOI.md ; captures du site, kit de la charte et images rendues hors git).
+  Logo animé de la charte (« Mouvement et accessibilité ») : le » de fermeture devient ▶▶, puis un coup d'avance rapide ;
+  fichiers d'animation du kit non fournis (à recréer depuis rolling-logo-couleur.svg).
 - **Chargement de page effet film** (demande avant la fin de la livraison 4) : maquette `maquettes/loading/maquette-loading.html`
   (copie /workspace/maquette-loading.html), 4 options : A amorce 3-2-1, B clap qui se ferme puis rideau, C ouverture
   cinéma (bandes noires + REC + timecode + règle avec la tête de lecture rouge des frises, plus de filet fin), D barre de lecture en haut sans écran. Conseil : C à l'arrivée (première page
