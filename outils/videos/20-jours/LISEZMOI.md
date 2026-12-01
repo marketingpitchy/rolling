@@ -13,11 +13,16 @@ Vidéo LinkedIn 1080 × 1350, 30 i/s, 18 s. Rendue image par image depuis `video
 
 ## Fichiers nécessaires (hors git)
 
-- `../../../theme/rolling/assets/medias/` : logos, chiffres en verre (médias du thème).
-- `charte/fonds/` (fond-clair-halos.jpg, fond-chaud-humain.jpg, fond-sombre-nuit.jpg) et
-  `charte/annotations-fleches/` (fleche-vers-le-haut.png, souligne-manuscrit.png) : kit de la charte.
-- `site-hero.png`, `site-realisations.png`, `site-guides.png`, `site-agence.png` : `node capture-site.js`
-  (agence-rolling.fr, bandeau cookies refusé, icône Ally masquée).
+Le kit de la charte, décompressé ici, un dossier par zip (même nom que le zip) :
+
+- `charte/logos-rolling/` (logos-rolling.zip)
+- `charte/chiffres-verre/` (chiffres-verre.zip)
+- `charte/fonds/` (fonds.zip)
+- `charte/annotations-fleches/` (annotations-fleches.zip)
+
+Captures du site : `node capture-site.js` (agence-rolling.fr, bandeau cookies refusé, icône Ally masquée)
+⇒ `site-hero.png`, `site-realisations.png`, `site-guides.png`, `site-agence.png`.
+Polices : `theme/rolling/assets/fonts/` (dans git).
 
 ## Rendu
 

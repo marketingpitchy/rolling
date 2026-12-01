@@ -176,7 +176,7 @@ body { font-family: 'Hanken Grotesk', sans-serif; color: var(--encre); -webkit-f
 	<div class="fond" style="background-image:url('charte/fonds/fond-clair-halos.jpg')"></div>
 	<div class="contenu" style="top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
 		<span class="pastille anim" id="s4-pastille">Votre agence vidéo illimitée</span>
-		<img class="anim" id="s4-logo" src="../../../theme/rolling/assets/medias/logo-rolling.png" style="width:600px;margin-top:60px" alt="rolling">
+		<img class="anim" id="s4-logo" src="charte/logos-rolling/rolling-logo-couleur.png" style="width:600px;margin-top:60px" alt="rolling">
 		<div class="titre anim" id="s4-l1" style="font-size:80px;margin-top:70px">Le meilleur <span class="humain">de l'humain.</span></div>
 		<div class="titre anim" id="s4-l2" style="font-size:80px;margin-top:6px">Le meilleur <span class="ia">de l'IA.</span></div>
 		<p class="texte anim" id="s4-texte" style="margin-top:44px">Des vidéos à prix fixe, <span class="illimite">en illimité.<img src="charte/annotations-fleches/souligne-manuscrit.png" alt="" id="souligne"></span></p>
@@ -189,19 +189,19 @@ body { font-family: 'Hanken Grotesk', sans-serif; color: var(--encre); -webkit-f
 	<div class="bande haut" id="b-haut"></div>
 	<div class="bande bas" id="b-bas"></div>
 	<div id="intro-centre">
-		<img src="../../../theme/rolling/assets/medias/logo-rolling-negatif.png" alt="">
+		<img src="charte/logos-rolling/rolling-logo-couleur-negatif.png" alt="">
 		<div class="regle"><div class="tete" id="i-tete"></div><div class="tete-trait" id="i-trait" style="height:60px"></div></div>
 	</div>
 </div>
 
 <script>
-const M = '../../../theme/rolling/assets/medias/';
+const M = 'charte/chiffres-verre/';
 // Chiffres en verre : une image par chiffre, déjà chargées (on bascule l'affichage).
 function chiffres(boite, n, h) {
-	String(n).split('').forEach((c) => { const i = new Image(); i.src = M + 'chiffre-' + c + '.webp'; i.alt = ''; i.style.height = h + 'px'; boite.appendChild(i); });
+	String(n).split('').forEach((c) => { const i = new Image(); i.src = M + 'chiffre-' + c + '.png'; i.alt = ''; i.style.height = h + 'px'; boite.appendChild(i); });
 }
 document.querySelectorAll('.nb[data-n]').forEach((b) => chiffres(b, b.dataset.n, 92));
-['d1', 'd2'].forEach((id) => { const b = document.getElementById(id); for (let k = 0; k < 10; k++) { const i = new Image(); i.src = M + 'chiffre-' + k + '.webp'; i.alt = ''; i.dataset.k = k; b.appendChild(i); } });
+['d1', 'd2'].forEach((id) => { const b = document.getElementById(id); for (let k = 0; k < 10; k++) { const i = new Image(); i.src = M + 'chiffre-' + k + '.png'; i.alt = ''; i.dataset.k = k; b.appendChild(i); } });
 function compteur(n) {
 	const s = String(n), d1 = document.getElementById('d1'), d2 = document.getElementById('d2');
 	const a = s.length === 2 ? s[0] : null, b = s[s.length - 1];
