@@ -16,10 +16,21 @@ body { font-family: 'Hanken Grotesk', sans-serif; color: var(--encre); -webkit-f
 .anim { will-change: transform, opacity, filter; }
 
 /* Scène 1 : la question tapée */
-#question { position: absolute; left: 70px; right: 70px; top: 26%; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 66px; letter-spacing: -.012em; line-height: 1.22; text-align: center; }
-#question em { font-style: normal; }
-#question .c { display: none; }
-#question .c.on { display: inline; }
+#bloc-q { position: absolute; left: 70px; right: 70px; top: 22%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#question, #reponse { width: 100%; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 66px; letter-spacing: -.012em; line-height: 1.22; text-align: center; min-height: 1.22em; }
+#reponse { margin-top: 34px; color: #4A2BB8; }
+#question em, #reponse em { font-style: normal; }
+.c { display: none; }
+.c.on { display: inline; }
+#lignes { margin-top: 84px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.ligne-r { display: inline-flex; align-items: center; gap: 22px; padding: 26px 40px 26px 32px; border-radius: 999px; font-size: 42px; font-weight: 500; color: #0F0F12; white-space: nowrap;
+	background: linear-gradient(165deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.58) 50%, rgba(255,255,255,.78) 100%);
+	box-shadow: inset 0 2px 0 #FFFFFF, inset 0 0 0 1px rgba(255,255,255,.35), 0 28px 64px -32px rgba(70,40,150,.42); }
+.ligne-r b { font-family: 'Bricolage Grotesque'; font-weight: 700; letter-spacing: -.02em; }
+.ligne-r::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #5B3BEA; box-shadow: 0 0 0 7px rgba(91,59,234,.18); }
+.ligne-r.humain::before { background: #FF8A5B; box-shadow: 0 0 0 7px rgba(255,138,91,.24); }
+.ligne-r .ia { background-image: linear-gradient(95deg, #3434E0 0%, #5B3BEA 50%, #8E4DE6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ligne-r .hu { background-image: linear-gradient(95deg, #B8400F 0%, #C94A1E 50%, #CF4F22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .curseur { position: absolute; width: 5px; background: #0F0F12; }
 
 /* Scène 2 : la fin (logo, signature, bouton) */
@@ -43,7 +54,15 @@ body { font-family: 'Hanken Grotesk', sans-serif; color: var(--encre); -webkit-f
 <div class="fond" id="fond"></div>
 
 <section class="scene" id="s1">
-	<div id="question"></div>
+	<div id="bloc-q">
+		<div id="question"></div>
+		<div id="reponse"></div>
+		<div id="lignes">
+			<div class="ligne-r anim" id="r1"><span><b class="ia">Claude Code</b> pour créer le site.</span></div>
+			<div class="ligne-r anim" id="r2"><span><b class="ia">WordPress</b> pour un SEO béton.</span></div>
+			<div class="ligne-r humain anim" id="r3"><span><b class="hu">Notre équipe</b> pour tout orchestrer.</span></div>
+		</div>
+	</div>
 	<div class="curseur" id="q-curseur"></div>
 </section>
 
@@ -87,27 +106,35 @@ function entre(el, t, a, d = .7, y = 46, flou = 10) {
 // Curseur qui clignote (allumé 0,35 s, éteint 0,35 s) ; toujours allumé pendant la frappe.
 const clignote = (t, depuis) => ((t - depuis) % .7) < .38;
 
-// --- La question, tapée lettre par lettre (rythme irrégulier, toujours le même) ---
-const PHRASE = 'Vous avez déjà testé [Claude Code] pour un site ?';
-const q = $('question'); let n = 0; const lettres = [];
-let em = null;
-for (const ch of PHRASE) {
-	if (ch === '[') { em = document.createElement('em'); q.appendChild(em); continue; }
-	if (ch === ']') { em = null; continue; }
-	const s = document.createElement('span'); s.className = 'c'; s.textContent = ch;
-	(em || q).appendChild(s); lettres.push(s);
-}
+// --- La question puis la réponse, tapées lettre par lettre (rythme irrégulier, toujours le même) ---
 let graine = 7; const hasard = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
-const T_Q = 0.7; const instants = []; let tc = T_Q;
-lettres.forEach((s, i) => {
-	instants.push(tc);
-	const ch = s.textContent;
-	tc += .034 + hasard() * .04 + (ch === ' ' ? .03 : 0) + (ch === 'é' && i > 15 && i < 21 ? .18 : 0);
-});
-const FIN_Q = tc; // dernière lettre tapée
+function frappe(boite, phrase, depart, pauses) {
+	const lettres = [], instants = []; let em = null, tc = depart;
+	for (const ch of phrase) {
+		if (ch === '[') { em = document.createElement('em'); boite.appendChild(em); continue; }
+		if (ch === ']') { em = null; continue; }
+		if (ch === '|') { boite.appendChild(document.createElement('br')); continue; }
+		const s = document.createElement('span'); s.className = 'c'; s.textContent = ch;
+		(em || boite).appendChild(s); lettres.push(s);
+	}
+	lettres.forEach((s, i) => {
+		instants.push(tc);
+		const ch = s.textContent;
+		tc += .034 + hasard() * .04 + (ch === ' ' ? .03 : 0) + (pauses[i] || 0);
+	});
+	return { boite, lettres, instants, fin: tc };
+}
+const q = $('question');
+const T_Q = 0.7;
+const Q = frappe(q, 'Vous avez déjà testé [Claude Code] pour un site ?', T_Q, { 19: .18 });
+const FIN_Q = Q.fin;
+const R = frappe($('reponse'), 'Nous, oui.|Pour notre propre site.', FIN_Q + .75, { 4: .12, 9: .32 });
+const FIN_R = R.fin;
+const T_LIGNES = FIN_R + .35;            // les 3 lignes arrivent une à une
+const T_SORTIE = T_LIGNES + 2.15;         // la question part, place au logo
 
 // --- Le logo, tapé comme dans la charte (vidéo « Récit logo ») ---
-const L0 = FIN_Q + 1.45;               // le curseur du logo apparaît
+const L0 = T_SORTIE + .45;               // le curseur du logo apparaît
 const T_GUILL = L0 + .95;               // «
 const BORNES = [515, 657, 710, 765, 828, 968, 1110]; // fin de r, o, l, l, i, n, g (unités du logo)
 const T_LETTRES = BORNES.map((_, i) => T_GUILL + .12 + i * .1);
@@ -126,21 +153,24 @@ function placeFermant(dx, gris) {
 function rendre(t) {
 	$('fond').style.transform = `translate(${Math.sin(t * .35) * 18}px, ${Math.cos(t * .3) * 14}px) scale(1.04)`;
 
-	// Scène 1
-	let nb = 0; lettres.forEach((s, i) => { const on = t >= instants[i]; s.classList.toggle('on', on); if (on) nb = i + 1; });
+	// Scène 1 : question, réponse, 3 lignes
+	const fs = 66;
+	const ecrit = (T) => { let nb = 0; T.lettres.forEach((c, i) => { const on = t >= T.instants[i]; c.classList.toggle('on', on); if (on) nb = i + 1; }); return nb; };
+	const nq = ecrit(Q), nr = ecrit(R);
+	const T = t >= R.instants[0] - .05 ? R : Q, nb = T === R ? nr : nq;
 	const qc = $('q-curseur');
-	const ref = nb ? lettres[nb - 1] : lettres[0];
-	const r = ref.getBoundingClientRect(), fs = 66;
 	if (nb) {
+		const r = T.lettres[nb - 1].getBoundingClientRect();
 		qc.style.left = (r.right + 4) + 'px'; qc.style.top = (r.top + r.height / 2 - fs * .56) + 'px';
 	} else { // avant la première lettre : au centre de la ligne
-		const qr = q.getBoundingClientRect();
+		const qr = T.boite.getBoundingClientRect();
 		qc.style.left = (qr.left + qr.width / 2 - 2) + 'px'; qc.style.top = (qr.top + fs * .05) + 'px';
 	}
 	qc.style.height = (fs * 1.1) + 'px';
-	const tape = t >= T_Q && t < FIN_Q + .25;
-	qc.style.opacity = (tape || clignote(t, t < T_Q ? 0 : FIN_Q)) ? 1 : 0;
-	const ks = eInOut(p(t, FIN_Q + .85, .5));
+	const tape = (t >= T_Q && t < FIN_Q + .25) || (t >= R.instants[0] && t < FIN_R + .2);
+	qc.style.opacity = t < T_LIGNES + .6 && (tape || clignote(t, t < T_Q ? 0 : (T === R ? FIN_R : FIN_Q))) ? 1 : 0;
+	['r1', 'r2', 'r3'].forEach((id, i) => entre($(id), t, T_LIGNES + i * .38, .6, 34, 8));
+	const ks = eInOut(p(t, T_SORTIE, .5));
 	$('s1').style.opacity = 1 - ks; $('s1').style.transform = `translateY(${-ks * 70}px)`;
 	$('s1').style.filter = ks > 0 && ks < 1 ? `blur(${ks * 10}px)` : 'none';
 	$('s1').style.visibility = ks >= 1 ? 'hidden' : 'visible';
