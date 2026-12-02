@@ -1,9 +1,9 @@
 # Vidéo « Vous avez déjà testé Claude Code pour un site ? » (9:16)
 
-1080 × 1920, 30 i/s, ~16,7 s. `modele.html` + `logo-chemins.json` (chemins de rolling-logo-couleur.svg) ⇒ `python3 -I gen.py` ⇒ `video.html`.
+1080 × 1920, 30 i/s, ~16,3 s. `modele.html` + `logo-chemins.json` (chemins de rolling-logo-couleur.svg) ⇒ `python3 -I gen.py` ⇒ `video.html`.
 
 - Fond lavande, question en noir, centrée (66 px), tapée lettre par lettre avec un curseur fin (style validé par la cliente), puis fondu.
-- Réponse tapée en violet : « Nous, oui. / Pour notre propre site. », puis 3 pastilles en verre : « Claude Code pour créer le site. »,
+- Réponse tapée en violet : « Nous, oui. », puis 3 pastilles (visibles ~3 s) en verre : « Claude Code pour créer le site. »,
   « WordPress pour un SEO béton. » (point violet = IA), « Notre équipe pour tout orchestrer. » (point pêche = humain).
 - Logo animé comme la vidéo de la charte « Récit logo » : curseur qui clignote, « rolling tapé lettre par lettre,
   » qui arrive (gris puis noir), recul, » devient ▶▶ en dégradé, coup d'avance (+16) puis retour en place.

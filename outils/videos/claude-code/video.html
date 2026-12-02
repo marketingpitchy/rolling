@@ -128,10 +128,10 @@ const q = $('question');
 const T_Q = 0.7;
 const Q = frappe(q, 'Vous avez déjà testé [Claude Code] pour un site ?', T_Q, { 19: .18 });
 const FIN_Q = Q.fin;
-const R = frappe($('reponse'), 'Nous, oui.|Pour notre propre site.', FIN_Q + .75, { 4: .12, 9: .32 });
+const R = frappe($('reponse'), 'Nous, oui.', FIN_Q + .75, { 4: .12 });
 const FIN_R = R.fin;
 const T_LIGNES = FIN_R + .35;            // les 3 lignes arrivent une à une
-const T_SORTIE = T_LIGNES + 2.15;         // la question part, place au logo
+const T_SORTIE = T_LIGNES + 3.4;         // la question part, place au logo
 
 // --- Le logo, tapé comme dans la charte (vidéo « Récit logo ») ---
 const L0 = T_SORTIE + .45;               // le curseur du logo apparaît
