@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling · cartes de la page Replays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0F0F12; --texte:#4A4858; --legende:#5F5C6C; --violet:#5B3BEA; --violet-fonce:#4A2BB8; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font-family: 'Hanken Grotesk', system-ui, sans-serif; background: radial-gradient(40% 30% at 100% 0%, #FFE2D4, transparent 70%), radial-gradient(35% 30% at 0% 10%, #EDE6FF, transparent 70%), #FAF9F7; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+.conteneur { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.intro { padding-top: 56px; padding-bottom: 8px; }
+.intro h1 { font-family: 'Bricolage Grotesque'; font-size: 30px; letter-spacing: -.035em; font-weight: 650; }
+.intro p { margin-top: 10px; max-width: 80ch; font-size: 16px; line-height: 1.55; color: var(--texte); }
+.repere { display: flex; align-items: center; gap: 12px; margin: 64px 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--violet-fonce); }
+.repere::after { content: ''; width: 60px; height: 1px; background: rgba(91,59,234,.3); }
+.conseil { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; letter-spacing: .08em; color: #fff; background: var(--violet-fonce); }
+.explique { max-width: 80ch; margin-bottom: 22px; font-size: 15px; line-height: 1.55; color: var(--texte); }
+.grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+
+/* Socle commun : la carte actuelle */
+.carte { display: flex; flex-direction: column; gap: 14px; text-decoration: none; }
+.cadre { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background-color: #2A1F55; }
+.cadre .image { position: absolute; inset: 0; transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+.i1 { background: radial-gradient(60% 70% at 72% 30%, rgba(255,180,140,.9), transparent 60%), radial-gradient(80% 80% at 10% 100%, #5B3BEA, transparent 70%), linear-gradient(160deg, #3434E0, #1C1730); }
+.i2 { background: radial-gradient(55% 65% at 25% 35%, rgba(237,230,255,.85), transparent 60%), radial-gradient(70% 80% at 90% 90%, #E0562A, transparent 70%), linear-gradient(160deg, #6E3FD0, #1C1730); }
+.i3 { background: radial-gradient(60% 60% at 60% 40%, rgba(255,209,191,.9), transparent 62%), radial-gradient(90% 80% at 0% 0%, #3434E0, transparent 70%), linear-gradient(200deg, #923784, #17112C); }
+.cadre::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,8,30,.3), rgba(12,8,30,0) 30%, rgba(12,8,30,0) 65%, rgba(12,8,30,.45)); pointer-events: none; }
+.lecture { position: absolute; top: 50%; left: 50%; z-index: 2; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 12px 30px -10px rgba(15,10,36,.6); }
+.lecture::after { content: ''; position: absolute; top: 50%; left: 50%; margin: -10px 0 0 -6px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent var(--violet-fonce); }
+.bandeau { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: rgba(15,15,18,.62); }
+.infos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--legende); }
+.tag { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #A63C14; background: #fff; box-shadow: inset 0 0 0 1px rgba(224,86,42,.25); }
+.titre { font-family: 'Bricolage Grotesque'; font-size: 22px; line-height: 1.2; font-weight: 650; letter-spacing: -.035em; }
+.bouton-verre { align-self: flex-start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.7); text-decoration: none; }
+.carte:hover .image, .carte:focus-within .image { transform: scale(1.06); }
+
+/* A : bouton plein, comme les cartes des guides */
+.a .carte { padding: 10px 10px 18px; border-radius: 28px; background: linear-gradient(150deg, rgba(255,255,255,.88), rgba(255,255,255,.62)); background-color: #FFFFFF; box-shadow: inset 0 1px 0 #fff, 0 24px 60px -34px rgba(76,48,170,.34); }
+.a .corps { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 0 8px; }
+.duree { position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: 4px 9px; border-radius: 8px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; background: rgba(15,10,36,.74); }
+.bouton-plein { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; margin-top: auto; border-radius: 999px; font-size: 15.5px; font-weight: 700; color: #fff; background: var(--violet); text-decoration: none; box-shadow: 0 16px 30px -16px rgba(91,59,234,.8); transition: background-color .2s; }
+.bouton-plein::before { content: ''; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; }
+.bouton-plein:hover, .bouton-plein:focus-visible { background-color: var(--violet-fonce); }
+.sous { margin-top: -4px; text-align: center; font-size: 13.5px; color: var(--legende); }
+
+/* B : la vignette devient le lecteur */
+.b .barre-lecteur { position: absolute; right: 12px; bottom: 12px; left: 12px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; color: #fff; background: rgba(22,14,52,.78); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.14); }
+.b .rond { position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #fff; }
+.b .rond::after { content: ''; position: absolute; top: 50%; left: 50%; margin: -7px 0 0 -4px; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent var(--violet-fonce); }
+.b .texte-lecteur { flex: 1; min-width: 0; }
+.b .texte-lecteur strong { display: block; font-size: 15px; }
+.b .piste { position: relative; display: block; height: 4px; margin-top: 7px; border-radius: 4px; background: rgba(255,255,255,.3); overflow: hidden; }
+.b .piste::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 4px; background: linear-gradient(90deg, #FFAB96, #A77BF0); transition: width 0s; }
+.b .carte:hover .piste::after, .b .carte:focus-visible .piste::after { width: 100%; transition: width 7s linear; }
+.b .temps { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: #FFD1BF; }
+.b .cadre::after { background: linear-gradient(180deg, rgba(12,8,30,0) 45%, rgba(12,8,30,.5)); }
+
+/* C : toute la carte cliquable + flèche ronde */
+.c .carte { padding: 10px 10px 16px; border-radius: 28px; background: linear-gradient(150deg, rgba(255,255,255,.88), rgba(255,255,255,.62)); background-color: #FFFFFF; box-shadow: inset 0 1px 0 #fff, 0 24px 60px -34px rgba(76,48,170,.34); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.c .corps { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 0 8px; }
+.c .pied { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(91,59,234,.16); }
+.c .pied span { font-size: 16px; font-weight: 800; color: var(--violet-fonce); }
+.c .pied small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--legende); }
+.c .fleche { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--violet); transition: transform .3s; }
+.c .fleche::after { content: ''; position: absolute; top: 50%; left: 50%; margin: -7px 0 0 -4px; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; }
+.c .carte:hover .fleche, .c .carte:focus-visible .fleche { transform: scale(1.1); }
+
+.note { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--legende); }
+
+@media (max-width: 980px) { .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .conteneur { padding: 0 16px; }
+  .grille { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .titre { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="conteneur intro">
+    <h1>Page Replays : un « Voir le replay » qu'on ne rate pas.</h1>
+    <p>Aujourd'hui, le bouton est en verre clair sur une carte claire : il disparaît. Trois propositions, toutes <strong>sans l'étiquette « Replay » sur l'image</strong> (inutile sur la page Replays). Mêmes contenus qu'aujourd'hui : image à la une, thème, date de diffusion, titre, durée du webinar.</p>
+  </div>
+
+  <div class="conteneur">
+    <p class="repere">Aujourd'hui</p>
+    <p class="explique">Étiquette « Replay » sur l'image, bouton en verre peu visible.</p>
+    <div class="grille">
+      <article class="carte">
+        <a class="cadre" href="#" tabindex="-1" aria-hidden="true"><span class="image i1"></span><span class="bandeau">Replay</span><span class="lecture"></span></a>
+        <div class="infos"><span class="tag">IA &amp; vidéo</span><span>Diffusé le 27 novembre 2026</span></div>
+        <h2 class="titre">Multipliez par 4 votre visibilité sur les IA grâce à la vidéo.</h2>
+        <a class="bouton-verre" href="#">Voir le replay</a>
+      </article>
+    </div>
+
+    <p class="repere">A · Bouton plein, comme les guides <span class="conseil">Conseil</span></p>
+    <p class="explique">Carte en verre, bouton violet plein sur toute la largeur avec le triangle de lecture, toujours en bas de la carte (alignés d'une carte à l'autre, comme sur la page Guides). Durée en pastille sur l'image, rappel sous le bouton.</p>
+    <div class="grille a">
+      <article class="carte">
+        <a class="cadre" href="#" tabindex="-1" aria-hidden="true"><span class="image i1"></span><span class="lecture"></span><span class="duree">30:00</span></a>
+        <div class="corps">
+          <div class="infos"><span class="tag">IA &amp; vidéo</span><span>27 novembre 2026</span></div>
+          <h2 class="titre">Multipliez par 4 votre visibilité sur les IA grâce à la vidéo.</h2>
+          <a class="bouton-plein" href="#">Voir le replay</a>
+          <p class="sous">30 min · avec Constance et Valentin</p>
+        </div>
+      </article>
+      <article class="carte">
+        <a class="cadre" href="#" tabindex="-1" aria-hidden="true"><span class="image i2"></span><span class="lecture"></span><span class="duree">45:00</span></a>
+        <div class="corps">
+          <div class="infos"><span class="tag">Communication interne</span><span>14 octobre 2026</span></div>
+          <h2 class="titre">Onboarding : la vidéo qui fait gagner trois semaines.</h2>
+          <a class="bouton-plein" href="#">Voir le replay</a>
+          <p class="sous">45 min · avec Marion</p>
+        </div>
+      </article>
+      <article class="carte">
+        <a class="cadre" href="#" tabindex="-1" aria-hidden="true"><span class="image i3"></span><span class="lecture"></span><span class="duree">40:00</span></a>
+        <div class="corps">
+          <div class="infos"><span class="tag">Marketing</span><span>2 septembre 2026</span></div>
+          <h2 class="titre">Un contenu, six vidéos.</h2>
+          <a class="bouton-plein" href="#">Voir le replay</a>
+          <p class="sous">40 min · avec Lionel</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="repere">B · L'image devient le lecteur</p>
+    <p class="explique">Plus de bouton sous le titre : une barre de lecteur en verre fumé, posée en bas de l'image et toujours visible, avec « Voir le replay » et la durée. Au survol, la barre avance. Toute l'image est cliquable.</p>
+    <div class="grille b">
+      <article class="carte">
+        <a class="cadre" href="#"><span class="image i1"></span><span class="barre-lecteur"><span class="rond"></span><span class="texte-lecteur"><strong>Voir le replay</strong><span class="piste"></span></span><span class="temps">30:00</span></span></a>
+        <div class="infos"><span class="tag">IA &amp; vidéo</span><span>Diffusé le 27 novembre 2026</span></div>
+        <h2 class="titre">Multipliez par 4 votre visibilité sur les IA grâce à la vidéo.</h2>
+      </article>
+      <article class="carte">
+        <a class="cadre" href="#"><span class="image i2"></span><span class="barre-lecteur"><span class="rond"></span><span class="texte-lecteur"><strong>Voir le replay</strong><span class="piste"></span></span><span class="temps">45:00</span></span></a>
+        <div class="infos"><span class="tag">Communication interne</span><span>Diffusé le 14 octobre 2026</span></div>
+        <h2 class="titre">Onboarding : la vidéo qui fait gagner trois semaines.</h2>
+      </article>
+      <article class="carte">
+        <a class="cadre" href="#"><span class="image i3"></span><span class="barre-lecteur"><span class="rond"></span><span class="texte-lecteur"><strong>Voir le replay</strong><span class="piste"></span></span><span class="temps">40:00</span></span></a>
+        <div class="infos"><span class="tag">Marketing</span><span>Diffusé le 2 septembre 2026</span></div>
+        <h2 class="titre">Un contenu, six vidéos.</h2>
+      </article>
+    </div>
+    <p class="note">Le plus « vidéo », mais le texte est sur l'image : il dépend moins de la photo grâce au verre fumé.</p>
+
+    <p class="repere">C · Toute la carte cliquable, flèche ronde</p>
+    <p class="explique">Comme les cartes Avant / Après de l'accueil : un filet, puis « Voir le replay » en violet gras avec la durée, et une flèche ronde violette à droite. Toute la carte mène au replay.</p>
+    <div class="grille c">
+      <a class="carte" href="#">
+        <span class="cadre"><span class="image i1"></span><span class="lecture"></span></span>
+        <span class="corps">
+          <span class="infos"><span class="tag">IA &amp; vidéo</span><span>27 novembre 2026</span></span>
+          <span class="titre">Multipliez par 4 votre visibilité sur les IA grâce à la vidéo.</span>
+          <span class="pied"><span>Voir le replay<small>30 min · avec Constance et Valentin</small></span><span class="fleche" aria-hidden="true"></span></span>
+        </span>
+      </a>
+      <a class="carte" href="#">
+        <span class="cadre"><span class="image i2"></span><span class="lecture"></span></span>
+        <span class="corps">
+          <span class="infos"><span class="tag">Communication interne</span><span>14 octobre 2026</span></span>
+          <span class="titre">Onboarding : la vidéo qui fait gagner trois semaines.</span>
+          <span class="pied"><span>Voir le replay<small>45 min · avec Marion</small></span><span class="fleche" aria-hidden="true"></span></span>
+        </span>
+      </a>
+      <a class="carte" href="#">
+        <span class="cadre"><span class="image i3"></span><span class="lecture"></span></span>
+        <span class="corps">
+          <span class="infos"><span class="tag">Marketing</span><span>2 septembre 2026</span></span>
+          <span class="titre">Un contenu, six vidéos.</span>
+          <span class="pied"><span>Voir le replay<small>40 min · avec Lionel</small></span><span class="fleche" aria-hidden="true"></span></span>
+        </span>
+      </a>
+    </div>
+    <div style="height: 80px"></div>
+  </div>
+</main>
+</body>
+</html>

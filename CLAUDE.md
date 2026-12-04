@@ -1178,6 +1178,12 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   de fond débordent de 2 px (`top/left: -2px`, `calc(100% + 4px)`), fond transparent, `object-fit: cover`. Lecture automatique
   demandée ⇒ bloc `p-agence-15-video` en `mode=boucle` (muet en boucle, son au clic sur place ; chapitres : clic = saut + son).
   Chez la cliente : réglage « Lien : avant le clic » du widget à passer sur « Aperçu muet en boucle, puis le son au clic ».
+- **Maquette « Cartes de la page Replays »** (`maquettes/replays/replays.html`, copie /workspace/maquette-replays.html, **à valider**) :
+  « Voir le replay » invisible (bouton-verre clair sur carte claire) + étiquette « Replay » sur l'image inutile sur la page Replays
+  (à retirer dans tous les cas) ⇒ **A bouton violet plein pleine largeur + triangle, en bas de carte, durée en pastille sur l'image,
+  « 30 min · avec … » dessous (conseil, comme les guides)** ; B barre de lecteur en verre fumé en bas de l'image (« Voir le replay »
+  + piste + durée), plus de bouton ; C carte entière cliquable, filet + « Voir le replay » violet gras + flèche ronde.
+  Replays = webinars passés avec « Lien du replay » rempli (pas de menu Replays dans l'administration).
 - **Vidéo LinkedIn « 20 jours pour sortir un site »** (1080 × 1350, 18 s) : sources dans `outils/videos/20-jours/`
   (video.html + rendu.js + capture-site.js + LISEZMOI.md ; captures du site, kit de la charte et images rendues hors git).
   Logo animé de la charte (« Mouvement et accessibilité ») : le » de fermeture devient ▶▶, puis un coup d'avance rapide ;
