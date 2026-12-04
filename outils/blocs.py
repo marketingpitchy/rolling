@@ -1173,20 +1173,34 @@ carte_webinar_une = F('Prochain webinar', ['carte-verre', 'carte-webinar-une', '
 ])
 
 REPLAY = DYN('rolling-lien', lien='replay')
-carte_replay = F('Carte replay', ['carte-liste'], tag='article', enfants=[
+# Carte replay (0.7.35, option A) : carte blanche, bouton violet plein « Voir le replay » en bas, durée sur l'image,
+# « 45 min · avec … » sous le bouton ; plus d'étiquette « Replay » sur l'image (inutile sur la page Replays).
+carte_replay = F('Carte replay', ['carte-replay'], tag='article', enfants=[
     F('Replay · vignette', ['vignette-video', 'vignette-lien', 'si-image'], lien=REPLAY, enfants=[
         D('Replay · cadre', ['cadre-photo', 'cadre-16-9'], enfants=[
             I('Replay · image', DYN('rolling-image', image='une'), cls=['image-couvrante'], taille='medium_large'),
-            P('Replay · bandeau', 'Replay', ['bandeau-video']),
             lecture('Replay · lecture'),
+            P('Replay · durée', DYN('rolling-webinar', info='timecode'), ['duree']),
         ]),
     ]),
-    F('Replay · infos', ['rangee'], enfants=[
-        P('Replay · thème', DYN('rolling-terme', taxonomie='rolling_theme'), ['tag-orange', 'si-theme']),
-        P('Replay · date', DYN('rolling-webinar', info='diffuse'), ['texte-petit']),
+    F('Replay · affiche (sans image)', ['webinar-affiche', 'affiche-replay', 'sans-image'], enfants=[
+        P('Replay · affiche · jour', DYN('rolling-webinar', info='jour'), ['affiche-jour']),
+        P('Replay · affiche · mois', DYN('rolling-webinar', info='mois'), ['affiche-mois-nom']),
+        P('Replay · affiche · durée', DYN('rolling-webinar', info='timecode'), ['duree']),
     ]),
-    H('Replay · titre', DYN('rolling-article', info='titre'), 'h3', ['titre-xs', 'lien-titre'], lien=REPLAY),
-    B('Replay · bouton', 'Voir le replay', REPLAY, ['bouton-verre', 'bouton-petit']),
+    F('Replay · textes', ['corps-replay'], enfants=[
+        F('Replay · infos', ['rangee'], enfants=[
+            P('Replay · thème', DYN('rolling-terme', taxonomie='rolling_theme'), ['tag-orange', 'si-theme']),
+            P('Replay · date', DYN('rolling-webinar', info='date'), ['texte-petit']),
+        ]),
+        H('Replay · titre', DYN('rolling-article', info='titre'), 'h3', ['titre-xs', 'lien-titre'], lien=REPLAY),
+        B('Replay · bouton', 'Voir le replay', REPLAY, ['bouton-replay']),
+        F('Replay · sous le bouton', ['sous-doc'], enfants=[
+            P('Replay · minutes', DYN('rolling-webinar', info='minutes'), ['info-doc']),
+            P('Replay · point', '·', ['info-doc', 'si-intervenants']),
+            P('Replay · avec', DYN('rolling-webinar', info='avec'), ['info-doc', 'si-intervenants']),
+        ]),
+    ]),
 ])
 
 def bandeau_chaine(p, style=None):

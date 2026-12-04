@@ -1184,6 +1184,14 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   « 30 min · avec … » dessous (conseil, comme les guides)** ; B barre de lecteur en verre fumé en bas de l'image (« Voir le replay »
   + piste + durée), plus de bouton ; C carte entière cliquable, filet + « Voir le replay » violet gras + flèche ronde.
   Replays = webinars passés avec « Lien du replay » rempli (pas de menu Replays dans l'administration).
+- **0.7.35 : carte replay = option A validée** : modèle `c8-carte-replay` refait : `carte-replay` (carte blanche, padding 10/10/18,
+  vignette sans double cadre : `& .vignette-video` sans padding ni fond), plus d'étiquette « Replay » sur l'image, durée en timecode
+  sur l'image (`duree`), sans image ⇒ visuel de date `webinar-affiche affiche-replay sans-image` (16:9 ; `affiche-replay` prioritaire,
+  padding tablette repris), `corps-replay`, date seule, titre, `bouton-replay` (violet plein, triangle en ::before, en bas), ligne
+  `sous-doc` « 45 min · avec Thomas et Sophie » (`si-intervenants`). Balise Webinar : infos `minutes` (« 45 min »), `timecode`
+  (« 45:00 », « 1:30:00 ») et `avec` (« avec Thomas et Sophie »). Construction partielle : `construire.sh tout c8` régénère aussi
+  les identifiants des autres blocs ⇒ ne garder que les fichiers du bloc changé (git checkout des autres). Testé wp (1440 / 1024 /
+  390, axe 0, éditeur) et mise à jour par téléversement 0.7.34 → 0.7.35 sur wp2 (4.4.2 + WP Fastest Cache).
 - **Vidéo LinkedIn « 20 jours pour sortir un site »** (1080 × 1350, 18 s) : sources dans `outils/videos/20-jours/`
   (video.html + rendu.js + capture-site.js + LISEZMOI.md ; captures du site, kit de la charte et images rendues hors git).
   Logo animé de la charte (« Mouvement et accessibilité ») : le » de fermeture devient ▶▶, puis un coup d'avance rapide ;

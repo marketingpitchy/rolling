@@ -4,7 +4,7 @@
  "type": "e-flexbox",
  "apercu": "rolling_webinar",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"Carte replay\"><e-flexbox configuration-id=\"Replay · vignette\"><e-div-block configuration-id=\"Replay · cadre\"><e-image configuration-id=\"Replay · image\"></e-image><e-paragraph configuration-id=\"Replay · bandeau\"></e-paragraph><e-image configuration-id=\"Replay · lecture\"></e-image></e-div-block></e-flexbox><e-flexbox configuration-id=\"Replay · infos\"><e-paragraph configuration-id=\"Replay · thème\"></e-paragraph><e-paragraph configuration-id=\"Replay · date\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Replay · titre\"></e-heading><e-button configuration-id=\"Replay · bouton\"></e-button></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"Carte replay\"><e-flexbox configuration-id=\"Replay · vignette\"><e-div-block configuration-id=\"Replay · cadre\"><e-image configuration-id=\"Replay · image\"></e-image><e-image configuration-id=\"Replay · lecture\"></e-image><e-paragraph configuration-id=\"Replay · durée\"></e-paragraph></e-div-block></e-flexbox><e-flexbox configuration-id=\"Replay · affiche (sans image)\"><e-paragraph configuration-id=\"Replay · affiche · jour\"></e-paragraph><e-paragraph configuration-id=\"Replay · affiche · mois\"></e-paragraph><e-paragraph configuration-id=\"Replay · affiche · durée\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Replay · textes\"><e-flexbox configuration-id=\"Replay · infos\"><e-paragraph configuration-id=\"Replay · thème\"></e-paragraph><e-paragraph configuration-id=\"Replay · date\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Replay · titre\"></e-heading><e-button configuration-id=\"Replay · bouton\"></e-button><e-flexbox configuration-id=\"Replay · sous le bouton\"><e-paragraph configuration-id=\"Replay · minutes\"></e-paragraph><e-paragraph configuration-id=\"Replay · point\"></e-paragraph><e-paragraph configuration-id=\"Replay · avec\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
    "Carte replay": {
     "tag": "article"
@@ -22,9 +22,6 @@
      "size": "medium_large"
     }
    },
-   "Replay · bandeau": {
-    "paragraph": "Replay"
-   },
    "Replay · lecture": {
     "image": {
      "src": {
@@ -33,11 +30,23 @@
      "size": "thumbnail"
     }
    },
+   "Replay · durée": {
+    "paragraph": "⟦rolling-webinar|info=timecode⟧"
+   },
+   "Replay · affiche · jour": {
+    "paragraph": "⟦rolling-webinar|info=jour⟧"
+   },
+   "Replay · affiche · mois": {
+    "paragraph": "⟦rolling-webinar|info=mois⟧"
+   },
+   "Replay · affiche · durée": {
+    "paragraph": "⟦rolling-webinar|info=timecode⟧"
+   },
    "Replay · thème": {
     "paragraph": "⟦rolling-terme|taxonomie=rolling_theme⟧"
    },
    "Replay · date": {
-    "paragraph": "⟦rolling-webinar|info=diffuse⟧"
+    "paragraph": "⟦rolling-webinar|info=date⟧"
    },
    "Replay · titre": {
     "tag": "h3",
@@ -51,11 +60,20 @@
     "link": {
      "destination": "⟦rolling-lien|lien=replay⟧"
     }
+   },
+   "Replay · minutes": {
+    "paragraph": "⟦rolling-webinar|info=minutes⟧"
+   },
+   "Replay · point": {
+    "paragraph": "·"
+   },
+   "Replay · avec": {
+    "paragraph": "⟦rolling-webinar|info=avec⟧"
    }
   },
   "classes": {
    "Carte replay": [
-    "carte-liste"
+    "carte-replay"
    ],
    "Replay · vignette": [
     "vignette-video",
@@ -69,11 +87,28 @@
    "Replay · image": [
     "image-couvrante"
    ],
-   "Replay · bandeau": [
-    "bandeau-video"
-   ],
    "Replay · lecture": [
     "bouton-lecture"
+   ],
+   "Replay · durée": [
+    "duree"
+   ],
+   "Replay · affiche (sans image)": [
+    "webinar-affiche",
+    "affiche-replay",
+    "sans-image"
+   ],
+   "Replay · affiche · jour": [
+    "affiche-jour"
+   ],
+   "Replay · affiche · mois": [
+    "affiche-mois-nom"
+   ],
+   "Replay · affiche · durée": [
+    "duree"
+   ],
+   "Replay · textes": [
+    "corps-replay"
    ],
    "Replay · infos": [
     "rangee"
@@ -90,8 +125,21 @@
     "lien-titre"
    ],
    "Replay · bouton": [
-    "bouton-verre",
-    "bouton-petit"
+    "bouton-replay"
+   ],
+   "Replay · sous le bouton": [
+    "sous-doc"
+   ],
+   "Replay · minutes": [
+    "info-doc"
+   ],
+   "Replay · point": [
+    "info-doc",
+    "si-intervenants"
+   ],
+   "Replay · avec": [
+    "info-doc",
+    "si-intervenants"
    ]
   },
   "style": {}

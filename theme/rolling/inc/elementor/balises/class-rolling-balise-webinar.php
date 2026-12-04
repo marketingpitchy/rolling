@@ -46,6 +46,9 @@ class Rolling_Balise_Webinar extends Tag {
 				'date'         => __( 'Date (3 décembre 2026)', 'rolling' ),
 				'diffuse'      => __( 'Diffusé le 3 décembre 2026', 'rolling' ),
 				'duree'        => __( 'Durée (45 min · en ligne)', 'rolling' ),
+				'minutes'      => __( 'Durée seule (45 min)', 'rolling' ),
+				'timecode'     => __( 'Durée en timecode (45:00)', 'rolling' ),
+				'avec'         => __( 'Prénoms des intervenants (avec Thomas et Sophie)', 'rolling' ),
 				'intervenants' => __( 'Intervenants (Thomas, Directeur Artistique, et Sophie, Chef de Projet)', 'rolling' ),
 			)
 		);
@@ -77,6 +80,23 @@ class Rolling_Balise_Webinar extends Tag {
 				break;
 			case 'duree':
 				echo esc_html( $texte_duree );
+				break;
+			case 'minutes':
+				/* translators: %d : durée en minutes. */
+				echo esc_html( sprintf( __( '%d min', 'rolling' ), $duree ) );
+				break;
+			case 'timecode':
+				echo esc_html( $duree >= 60 ? sprintf( '%d:%02d:00', intdiv( $duree, 60 ), $duree % 60 ) : sprintf( '%d:00', $duree ) );
+				break;
+			case 'avec':
+				$noms = array();
+				foreach ( Rolling_Contenus::valeur( 'intervenants', $id ) as $personne ) {
+					if ( '' !== trim( (string) $personne['nom'] ) ) {
+						$noms[] = $personne['nom'];
+					}
+				}
+				/* translators: %l : liste des intervenants (« Thomas et Sophie »). */
+				echo esc_html( $noms ? wp_sprintf( __( 'avec %l', 'rolling' ), $noms ) : '' );
 				break;
 			case 'diffuse':
 				/* translators: %s : date de diffusion. */
