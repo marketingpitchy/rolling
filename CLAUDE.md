@@ -1536,3 +1536,5 @@ Sources dans `maquettes/` (sans images). Fichiers à ouvrir : `maquette-logos-ec
   le dégradé actuel, **C « r. » (r blanc + point orange #FF8A5B, fond violet #6B48F0 → #4A2BB8, conseil)**, D « r. » sur encre ;
   vues à 16 / 32 / 48 / 96 px, rond, onglets clair / sombre, annonce, écran d'accueil. Le thème ne pose pas la favicon
   (Personnaliser > Identité du site > Icône du site, 512 × 512).
+  **Choix : A** (guillemets « blancs sur le dégradé actuel) ⇒ `maquettes/favicon/favicon-rolling.svg` + `favicon-rolling-512.png`
+  (512 × 512, coins transparents, lisible à 16 / 32 px).
