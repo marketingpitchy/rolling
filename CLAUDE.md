@@ -1527,3 +1527,6 @@ Sources dans `maquettes/` (sans images). Fichiers à ouvrir : `maquette-logos-ec
     arrêt au survol / au clavier, **pas de bouton pause** (choix de la cliente, livraison 0.1.1).
   - Écran 00:05 : validé tel quel. Ajouter une image de fond remplaçable dans Elementor (voile violet
     gardé pour la lisibilité). Choix A validé : une seule image, recadrée selon le format.
+- **Titre de newsletter HubSpot** (`maquettes/newsletter/titre-hubspot.html`, généré par `outils/titre-newsletter.py`) : dégradé
+  lettre par lettre (les messageries ne gèrent pas background-clip: text), clair #5B3BEA → #6F3FD6 → #C94A1E, sombre
+  #C9BBFF → #EBB0F2 → #FFA27A (`prefers-color-scheme` + `[data-ogsc]` pour Outlook.com ; Gmail inverse lui-même), 36 px / 26 px sous 480 px.
