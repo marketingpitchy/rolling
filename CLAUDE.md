@@ -1530,3 +1530,9 @@ Sources dans `maquettes/` (sans images). Fichiers à ouvrir : `maquette-logos-ec
 - **Titre de newsletter HubSpot** (`maquettes/newsletter/titre-hubspot.html`, généré par `outils/titre-newsletter.py`) : dégradé
   lettre par lettre (les messageries ne gèrent pas background-clip: text), clair #5B3BEA → #6F3FD6 → #C94A1E, sombre
   #C9BBFF → #EBB0F2 → #FFA27A (`prefers-color-scheme` + `[data-ogsc]` pour Outlook.com ; Gmail inverse lui-même), 36 px / 26 px sous 480 px.
+- **Maquette « Favicon sans avance rapide »** (`maquettes/favicon/favicon.html`, générée par `maquettes/favicon/gen-favicon.py`,
+  jeton `__ACTUEL__` = favicon en ligne en data:, copie envoyée maquette-favicon.html, **à valider**) : favicon actuelle (▶▶ blanc
+  sur dégradé, Identité du site, cropped-icon-512) = bouton de lecteur pour Google Ads ⇒ A guillemets du logo, B « r » blanc sur
+  le dégradé actuel, **C « r. » (r blanc + point orange #FF8A5B, fond violet #6B48F0 → #4A2BB8, conseil)**, D « r. » sur encre ;
+  vues à 16 / 32 / 48 / 96 px, rond, onglets clair / sombre, annonce, écran d'accueil. Le thème ne pose pas la favicon
+  (Personnaliser > Identité du site > Icône du site, 512 × 512).
