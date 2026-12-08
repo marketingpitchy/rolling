@@ -1224,6 +1224,17 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   « Par où commencer quand on débute en vidéo ? ». Pistes des autres pages dans la même maquette (Réalisations : 6 types de vidéos
   liés aux articles ; fiches : remplir récit / transcription ; Guides : « Par où commencer ? » ; Contact : bloc « Offres · 00:03 Et
   ensuite » ; Replays : noindex tant que vide).
+- **Blog : option A validée** (« go A ») ⇒ bloc « Nos conseils vidéo, en 6 règles. » + question de FAQ à intégrer (prochaine version,
+  avec les blocs ci-dessous une fois validés ; environnement de test à refaire : scratchpad/wp et zips des extensions perdus).
+  **Replays : pas de noindex** (choix cliente). Contact : pas de frise des offres (doublon refusé).
+  **Maquette « Pages à compléter »** (`maquettes/pages-texte/gen-pages.py` + `style-pages.css` (+ style.css du blog), copie
+  maquette-pages-texte.html, **à valider**) : Guides et REX « Quel guide vidéo choisir en premier ? » (4 situations ⇒ documents ;
+  A cartes (conseil) / B frise de montage) ; Témoignages « Des projets vidéo dans chaque secteur. » (6 secteurs ; A cartes (conseil)
+  / B rangées) ; Webinars « Comment se passe un webinar Rolling. » (déroulé 00:00 / 05:00 / 20:00 / 28:00 [à confirmer] + 4 thèmes) ;
+  Replays : dernier replay en grand avec résumé + « Au programme » (champ `programme` existant) ; Contact « Votre feuille de route
+  vidéo, en détail. » (4 parties + feuille décorative) ; Réalisations « Les vidéos que nous produisons. » (6 formats, liens écrits à
+  la main vers des articles de fond). Textes du site en ligne à reprendre dans blocs.py avant construction (webinars « 30 minutes »,
+  FAQ remplies : Guides, Webinars, Replays, Témoignages, Contact, H1 Guides « Guides et Retours d'expérience, à télécharger. »).
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente
