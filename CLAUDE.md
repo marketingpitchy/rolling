@@ -1216,6 +1216,14 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   une capture pleine page), éditeur sans erreur JS, classes appliquées. Pro 4.4 non testée (pas accessible). wp2 reste en
   4.4.0 pour tester la mise à jour 0.3.2 → 0.4.0 ; la construction reste sur wp (4.3.6).
 - FAQ : la cliente ajoute elle-même les réponses ; garder les questions telles quelles.
+- **Maquette « Blog : nos conseils vidéo, en 6 règles »** (`maquettes/blog-conseils/conseils.html`, générée par `gen-conseils.py` +
+  `style.css`, copie maquette-blog-conseils.html, **à valider**) : ratio texte / HTML ≤ 10 % sur 29 pages (fichier Semrush de la
+  cliente = ma mesure, `scratchpad/ratio.py`) ; cause = ~50 Ko de code fixe par page (bannière Cookie Consent 30 Ko dont 41 cookies
+  scannés, styles de blocs WP 11 Ko, kit Elementor 10 Ko). Bloc entre la liste et la FAQ du blog (mot-clé « conseils vidéo ») :
+  A 6 cartes en verre (conseil), B un panneau en liste numérotée ; 4 règles liées à des articles existants ; nouvelle question de FAQ
+  « Par où commencer quand on débute en vidéo ? ». Pistes des autres pages dans la même maquette (Réalisations : 6 types de vidéos
+  liés aux articles ; fiches : remplir récit / transcription ; Guides : « Par où commencer ? » ; Contact : bloc « Offres · 00:03 Et
+  ensuite » ; Replays : noindex tant que vide).
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente
