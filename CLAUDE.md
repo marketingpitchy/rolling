@@ -1245,6 +1245,12 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   chaque format relié à un article choisi dans Elementor (image, titre, temps de lecture, lien lus dans l'article ; sans article =
   texte seul) ; tout automatique impossible (2 catégories seulement), possible plus tard avec une étiquette par format.
   Thème : étendre le répéteur `choisies` du widget Liste aux guides et aux articles.
+- **Pages à compléter, tour 3** (`pages-texte-3.html`, même générateur ; copie maquette-pages-texte-3.html, **à valider**) :
+  **validés** Réalisations (formats reliés à un article), Webinars (déroulé), **Contact 4A** (« Une autre demande ? »).
+  Thèmes des webinars à embellir : A pictos en verre violet / pêche, **B petits écrans « CH 01 » en dégradé (conseil)**,
+  C rangées, nom en grand en dégradé + numéro Caveat. Guides : la cliente demandait si elle choisit les documents ⇒ oui,
+  illustration du panneau (Rolling · Liste, « Documents choisis » = une ligne par guide / REX, liste déroulante avec
+  recherche, ordre des lignes = ordre sur la page). Choix A / B des guides et intro Contact (« feuille de route ») en attente.
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente

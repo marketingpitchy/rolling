@@ -223,6 +223,69 @@ def realisations():
     return f'<section class="bloc">{tete}<ul class="grille-3 grille-formats">{"".join(cartes)}</ul></section>'
 
 
+# ------------------------------------------------------------------ Tour 3 : thèmes des webinars
+CLES_THEMES = ['ia', 'interne', 'formation', 'marketing']
+ICONES = {
+    'ia': '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    'interne': '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H10l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9a1.5 1.5 0 0 1 2 1.5V16a1.5 1.5 0 0 1-1.5 1.5H20V20l-3-2.5"/>',
+    'formation': '<path d="M2 6c3.3-1.2 6.7-1.2 10 1 3.3-2.2 6.7-2.2 10-1v12.5c-3.3-1.2-6.7-1.2-10 1-3.3-2.2-6.7-2.2-10-1z"/><path d="M12 7v12.5"/>',
+    'marketing': '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+}
+
+
+def icone(c):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONES[c]}</svg>'
+
+
+def themes(v):
+    titre = '<h3 class="sous-titre">Nos thèmes de webinars.</h3>'
+    elems = list(zip(CLES_THEMES, THEMES))
+    if v == 'A':
+        corps = '<ul class="themes-v v-a">' + ''.join(f'''<li class="verre theme-a"><span class="picto-theme{' picto-peche' if i % 2 else ''}">{icone(c)}</span>
+  <div class="texte-theme"><h4 class="titre t-xs">{t(x.replace('&', '&amp;'))}</h4><p class="petit">{t(p)}</p></div></li>'''
+                                                     for i, (c, (x, p)) in enumerate(elems)) + '</ul>'
+    elif v == 'B':
+        corps = '<ul class="themes-v v-b">' + ''.join(f'''<li class="verre theme-b"><div class="ecran-theme ecran-{c}">
+  <div class="haut-ecran"><span class="ch">CH 0{i}</span>{icone(c)}</div><h4 class="nom-ecran">{t(x.replace('&', '&amp;'))}</h4></div>
+  <p class="petit">{t(p)}</p></li>''' for i, (c, (x, p)) in enumerate(elems, 1)) + '</ul>'
+    else:
+        corps = '<ol class="verre rangs-themes">' + ''.join(f'''<li class="rang-theme"><span class="num-theme" aria-hidden="true">0{i}</span>
+  <h4 class="titre nom-rang"><em>{t(x.replace('&', '&amp;'))}</em></h4><p class="petit">{t(p)}</p></li>''' for i, (c, (x, p)) in enumerate(elems, 1)) + '</ol>'
+    return f'<section class="bloc bloc-themes">{titre}{corps}</section>'
+
+
+# ------------------------------------------------------------------ Tour 3 : choix des guides dans Elementor
+def panneau_guides():
+    choisis = ['cal-marketing', 'cal-interne']
+    lignes = []
+    for n, c in enumerate(choisis):
+        ouvert = n == 0
+        lignes.append(f'''<li class="ligne-rep{' ouverte' if ouvert else ''}"><span class="poignee" aria-hidden="true"></span><span class="nom-ligne">{t(DOCS[c][0])}</span><span class="chevron" aria-hidden="true"></span></li>''')
+        if ouvert:
+            options = ''.join(f'''<li class="option{' choisie' if k == c else ''}">{t(DOCS[k][0])}{'<span class="tag-rex">REX</span>' if DOCS[k][1] == 'rex' else ''}</li>''' for k in DOCS)
+            lignes.append(f'''<li class="champ-ligne"><span class="libelle-el">Document</span><span class="select-el">{t(DOCS[c][0])}</span>
+  <div class="liste-el"><span class="recherche-el">Rechercher un guide ou un REX…</span><ul>{options}</ul></div></li>''')
+    return f'''<figure class="panneau-el">
+  <div class="tete-el"><b>Modifier Rolling · Liste</b></div>
+  <div class="onglets-el"><span class="actif">Contenu</span><span>Style</span><span>Avancé</span></div>
+  <div class="corps-el">
+    <p class="section-el">Contenus</p>
+    <div class="champ-el"><span class="libelle-el">Type de contenu</span><span class="select-el">Guides et REX</span></div>
+    <div class="champ-el"><span class="libelle-el">Documents choisis</span><ul class="rep-el">{"".join(lignes)}</ul>
+    <span class="ajout-el">+ Ajouter un document</span></div>
+    <div class="champ-el"><span class="libelle-el">Carte</span><span class="select-el">Ligne (petite couverture)</span></div>
+  </div>
+  <figcaption>Illustration du panneau d’Elementor (situation 01).</figcaption>
+</figure>'''
+
+
+def demo_choix():
+    h, p, d, _ = SITUATIONS[0]
+    carte = f'''<div class="verre situation carte-demo"><span class="label">Situation 01</span>
+  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p>{docs(d)}</div>'''
+    return f'''<div class="demo-choix">{panneau_guides()}<p class="fleche-demo" aria-hidden="true">sur la page</p>{carte}</div>'''
+
+
 CSS = (ICI.parent / 'blog-conseils' / 'style.css').read_text() + (ICI / 'style-pages.css').read_text()
 
 html = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -267,3 +330,30 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name
 
 (ICI / 'pages-texte.html').write_text(html)
 print(ICI / 'pages-texte.html')
+
+# ------------------------------------------------------------------ Tour 3
+TETE = html.split('<title>')[0]
+POLICES = html.split('</title>')[1].split('<style>')[0]
+html3 = f'''{TETE}<title>Rolling · Pages à compléter (tour 3)</title>{POLICES}<style>{CSS}</style></head><body><main class="page">
+<header class="intro">
+  <h1>Pages à compléter, tour 3</h1>
+  <p>Validé{N}: Réalisations (formats reliés à un article), Webinars (ton déroulé), Contact A («{N}Une autre demande{N}?{N}»), Témoignages B, Replays. Reste ici{N}: les thèmes des webinars, et le choix des guides.</p>
+</header>
+
+<h2 class="partie">1 · Webinars{N}: des thèmes mieux présentés</h2>
+<p class="desc">Mêmes 4 thèmes et mêmes phrases, sous le déroulé validé. Rien à saisir de plus{N}: ce sont des éléments Elementor (texte modifiable, thème ajouté ou retiré à la main). Aucune image{N}: pictos et écrans dessinés en CSS.</p>
+<h3 class="vue-nom" style="margin-top:22px">A · Pictos en verre (violet et pêche, comme le bloc Ressources)</h3>
+{vues('Le déroulé (validé)', themes('A'))}
+<h3 class="vue-nom" style="margin-top:40px">B · Petits écrans, un par thème (conseil)</h3>
+{vues('Le déroulé (validé)', themes('B'))}
+<h3 class="vue-nom" style="margin-top:40px">C · Rangées, nom du thème en grand</h3>
+{vues('Le déroulé (validé)', themes('C'))}
+
+<h2 class="partie">2 · Guides et REX{N}: c’est vous qui choisissez</h2>
+<div class="reponse"><p><b>Oui, document par document.</b> Chaque situation contient une liste réglée sur «{N}Guides et REX{N}». Dans «{N}Documents choisis{N}», une ligne = un document{N}: vous l’ajoutez, le retirez ou le glissez (l’ordre des lignes = l’ordre sur la page).</p>
+<p>La liste déroulante propose tous vos guides et REX publiés, avec recherche. Autant de documents que vous voulez (1 à 3 conseillé). Un document dépublié disparaît de la carte, le texte de la situation reste.</p></div>
+{demo_choix()}
+</main></body></html>'''
+
+(ICI / 'pages-texte-3.html').write_text(html3)
+print(ICI / 'pages-texte-3.html')

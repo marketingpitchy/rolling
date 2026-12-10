@@ -161,3 +161,91 @@
   .format .petit { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .image-article img { transition: none; } .format:hover .image-article img { transform: none; } }
+
+/* Tour 3 · Webinars : thèmes */
+.bloc-themes .sous-titre { margin-top: 0; }
+.themes-v { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+@container (max-width: 900px) { .themes-v { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.picto-theme svg, .ecran-theme svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* A */
+.theme-a { display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+.texte-theme { display: flex; flex-direction: column; gap: 6px; }
+.picto-theme { flex: none; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: #fff; background-color: #5B3BEA; background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55), rgba(255,255,255,0) 48%), linear-gradient(150deg, #8C6CF5, #4A2BB8); box-shadow: 0 14px 26px -12px rgba(74,43,184,.7), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -6px 12px rgba(40,20,120,.35); }
+.picto-peche { background-color: #E0562A; background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,.6), rgba(255,255,255,0) 48%), linear-gradient(150deg, #FFB089, #E0562A); box-shadow: 0 14px 26px -12px rgba(224,86,42,.65), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -6px 12px rgba(160,50,10,.3); }
+.picto-theme svg { width: 28px; height: 28px; }
+@container (max-width: 500px) {
+  .themes-v.v-a { grid-template-columns: 1fr; gap: 10px; }
+  .theme-a { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px 18px; }
+  .picto-theme { width: 48px; height: 48px; border-radius: 15px; }
+  .picto-theme svg { width: 24px; height: 24px; }
+}
+/* B */
+.theme-b { display: flex; flex-direction: column; gap: 12px; padding: 10px 10px 16px; }
+.theme-b .petit { padding: 0 8px; }
+.ecran-theme { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+.ecran-theme::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 88% 8%, rgba(255,255,255,.3), rgba(255,255,255,0) 46%), repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 3px); }
+.ecran-theme::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 -50px 60px -34px rgba(0,0,0,.4); pointer-events: none; }
+.ecran-ia { background-color: #4434E2; background-image: linear-gradient(140deg, #5B3BEA, #3434E0); }
+.ecran-interne { background-color: #803AAA; background-image: linear-gradient(140deg, #6E3FD0, #923784); }
+.ecran-formation { background-color: #2E2366; background-image: linear-gradient(140deg, #1C1730, #4A2BB8); }
+.ecran-marketing { background-color: #B8400F; background-image: linear-gradient(140deg, #A63C14, #C94A1E); }
+.haut-ecran { display: flex; justify-content: space-between; align-items: center; }
+.ch { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.3); }
+.ecran-theme svg { width: 26px; height: 26px; }
+.nom-ecran { font-family: 'Bricolage Grotesque'; font-weight: 650; font-size: 24px; letter-spacing: -.03em; line-height: 1.05; }
+.theme-b:hover .ecran-theme::before { background: radial-gradient(circle at 70% 20%, rgba(255,255,255,.38), rgba(255,255,255,0) 52%), repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 3px); }
+@container (max-width: 500px) {
+  .themes-v.v-b { gap: 10px; }
+  .theme-b { padding: 8px 8px 12px; border-radius: 20px; gap: 10px; }
+  .ecran-theme { aspect-ratio: 4 / 3; padding: 10px 12px; border-radius: 13px; }
+  .nom-ecran { font-size: 18px; }
+  .ecran-theme svg { width: 22px; height: 22px; }
+  .theme-b .petit { padding: 0 4px; font-size: 14px; }
+}
+/* C */
+.rangs-themes { margin-top: 18px; padding: 6px 30px; list-style: none; }
+.rang-theme { display: grid; grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(91,59,234,.14); }
+.rang-theme:last-child { border-bottom: 0; }
+.num-theme { font-family: 'Caveat'; font-size: 36px; font-weight: 700; line-height: 1; color: #B8400F; }
+.nom-rang { font-size: 30px; }
+@container (max-width: 500px) {
+  .rangs-themes { padding: 4px 18px; }
+  .rang-theme { grid-template-columns: 38px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; }
+  .rang-theme .petit { grid-column: 2; }
+  .nom-rang { font-size: 23px; }
+  .num-theme { font-size: 29px; }
+}
+
+/* Tour 3 · Guides : choix dans Elementor */
+.demo-choix { display: grid; grid-template-columns: minmax(0, 360px) auto minmax(0, 380px); gap: 22px; align-items: center; justify-content: start; margin-top: 24px; }
+.fleche-demo { font-family: 'Caveat'; font-size: 30px; font-weight: 700; color: #B8400F; white-space: nowrap; }
+.fleche-demo::after { content: ' →'; }
+@media (max-width: 900px) { .demo-choix { grid-template-columns: minmax(0, 1fr); } .fleche-demo { justify-self: center; } .fleche-demo::after { content: ' ↓'; } }
+.carte-demo { max-width: 380px; }
+.demo-choix > .panneau-el { width: min(360px, 100%); margin: 0; box-sizing: border-box; }
+.panneau-el { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #1F2124; background: #fff; border: 1px solid #DCDDE1; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -30px rgba(15,15,18,.45); }
+.tete-el { padding: 12px 16px; border-bottom: 1px solid #E6E7EA; font-size: 14px; }
+.onglets-el { display: flex; border-bottom: 1px solid #E6E7EA; }
+.onglets-el span { flex: 1; padding: 10px 0; text-align: center; color: #555A61; }
+.onglets-el .actif { color: #1F2124; font-weight: 600; box-shadow: inset 0 -2px 0 #1F2124; }
+.corps-el { padding: 6px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+.section-el { font-weight: 700; padding: 10px 0 0; }
+.champ-el { display: flex; flex-direction: column; gap: 6px; }
+.libelle-el { font-size: 12px; font-weight: 600; color: #3F444B; }
+.select-el { display: block; padding: 7px 28px 7px 10px; border: 1px solid #C9CBD0; border-radius: 6px; background: #fff linear-gradient(45deg, rgba(0,0,0,0) 50%, #555A61 50%) no-repeat calc(100% - 13px) 50% / 5px 5px; position: relative; }
+.rep-el { list-style: none; border: 1px solid #DCDDE1; border-radius: 8px; overflow: hidden; }
+.ligne-rep { display: grid; grid-template-columns: 14px minmax(0, 1fr) 12px; gap: 8px; align-items: center; padding: 9px 10px; background: #F6F6F8; border-bottom: 1px solid #E6E7EA; }
+.ligne-rep.ouverte { background: #EFEFF2; font-weight: 600; }
+.poignee { width: 8px; height: 12px; background: radial-gradient(circle, #9DA0A6 1.2px, rgba(0,0,0,0) 1.4px) 0 0 / 4px 4px; }
+.chevron { width: 7px; height: 7px; border-right: 1.5px solid #555A61; border-bottom: 1.5px solid #555A61; transform: rotate(45deg) translateY(-2px); }
+.ligne-rep.ouverte .chevron { transform: rotate(-135deg); }
+.nom-ligne { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.champ-ligne { padding: 10px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid #E6E7EA; }
+.liste-el { border: 1px solid #C9CBD0; border-radius: 6px; box-shadow: 0 10px 24px -14px rgba(15,15,18,.4); overflow: hidden; }
+.recherche-el { display: block; padding: 7px 10px; color: #6B7078; border-bottom: 1px solid #E6E7EA; }
+.liste-el ul { list-style: none; }
+.option { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; }
+.option.choisie { background: #EDE6FF; font-weight: 600; }
+.tag-rex { flex: none; font-size: 12px; font-weight: 700; color: #9A3412; }
+.ajout-el { align-self: flex-start; padding: 6px 12px; border-radius: 6px; background: #1F2124; color: #fff; font-weight: 600; }
+.panneau-el figcaption { padding: 10px 16px; border-top: 1px solid #E6E7EA; font-size: 12px; color: #555A61; background: #FAFAFB; }
