@@ -1235,6 +1235,16 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   vidéo, en détail. » (4 parties + feuille décorative) ; Réalisations « Les vidéos que nous produisons. » (6 formats, liens écrits à
   la main vers des articles de fond). Textes du site en ligne à reprendre dans blocs.py avant construction (webinars « 30 minutes »,
   FAQ remplies : Guides, Webinars, Replays, Témoignages, Contact, H1 Guides « Guides et Retours d'expérience, à télécharger. »).
+- **Pages à compléter, tour 2** (même générateur, copie maquette-pages-texte-2.html, **à valider**) : **Témoignages B validé**
+  (rangées), **Replays validé** (dernier replay en grand + programme). Contact : **pas de feuille de route** chez Rolling (refusé)
+  ⇒ A « Une autre demande ? Le bon contact, directement. » (candidatures, clients Pitchy, projet en cours, presse ; adresses à
+  confirmer ; conseil) / B « Les personnes que vous allez rencontrer. » (Marion, Thomas) ; l'intro actuelle de Contact promet encore
+  « une feuille de route vidéo » (question posée). Webinars : déroulé de la cliente Intro / Inspirations & bonnes pratiques /
+  Rolling / Q&A (00:00, 03:00, 20:00, 24:00 à confirmer). Guides : vignette = couverture du guide (image à la une), REX = photo du
+  projet ; situations dynamiques (liste déroulante des guides dans Elementor). Réalisations : bouton lecture répété jugé lourd ⇒
+  chaque format relié à un article choisi dans Elementor (image, titre, temps de lecture, lien lus dans l'article ; sans article =
+  texte seul) ; tout automatique impossible (2 catégories seulement), possible plus tard avec une étiquette par format.
+  Thème : étendre le répéteur `choisies` du widget Liste aux guides et aux articles.
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente

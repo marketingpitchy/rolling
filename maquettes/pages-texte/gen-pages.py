@@ -1,4 +1,4 @@
-"""Maquette « Pages à compléter : textes utiles » (Guides et REX, Témoignages, Webinars, Replays, Contact, Réalisations).
+"""Maquette « Pages à compléter » (tour 2) (Guides et REX, Témoignages, Webinars, Replays, Contact, Réalisations).
 Lancer : python3 -I maquettes/pages-texte/gen-pages.py (écrit pages-texte.html à côté).
 Textes vérifiés contre outils/blocs.py et le site en ligne : aucune phrase reprise d'une autre page."""
 import re
@@ -36,20 +36,37 @@ def vues(nom_avant, bloc):
 
 
 # ------------------------------------------------------------------ Guides et REX
+UP = SITE + '/wp-content/uploads/'
+# (titre, type, image) : image = couverture du guide (image à la une), photo du projet pour un REX
+DOCS = {
+    'cal-marketing': ('Le Calendrier Marketing 2027', 'guide', UP + '2026/12/Couverture@1x-1-300x212.webp'),
+    'cal-interne': ('Le Calendrier de la Com’ interne 2027', 'guide', UP + '2026/12/Couverture@1x-300x212.webp'),
+    'brief': ('Brief motion design à compléter', 'guide', UP + '2026/11/Votre-brief-motion-design-a-completer-212x300.webp'),
+    'lexique': ('Le lexique vidéo', 'guide', UP + '2026/11/Le-lexique-de-la-video-Rolling-1-300x212.webp'),
+    'freelance': ('Freelance ou agence vidéo : le comparatif en 1 tableau', 'guide', UP + '2026/11/Freelance-vs-agence-le-comparatif-en-1-tableau-2-212x300.webp'),
+    'rex-sncf': ('Un module e-learning noté 4,2/5, livré en moins de 3 mois', 'rex', UP + '2026/11/capture_ecran_extraitSNCF-1-768x429.webp'),
+    'rex-mousquetaires': ('3 vidéos témoignages produites en 3 semaines', 'rex', UP + '2026/11/Conversation-dans-un-salon-rustique-chaleureux-768x500.webp'),
+}
 SITUATIONS = [
     ('Vous préparez votre année.', 'Repérez les temps forts où une vidéo aura le plus d’effet, puis calez vos sujets mois par mois.',
-     [('Le Calendrier Marketing 2027', '/guides-video/', ''), ('Le Calendrier de la Com’ interne 2027', '/guides-video/', '')], 'Planifier'),
+     ['cal-marketing', 'cal-interne'], 'Planifier'),
     ('Vous lancez un projet.', 'Fixez l’objectif, le public et le message avant le premier rendez-vous : vous éviterez bien des allers-retours.',
-     [('Brief motion design à compléter', '/guides-video/', ''), ('Le lexique vidéo', '/guides-video/', '')], 'Cadrer'),
+     ['brief', 'lexique'], 'Cadrer'),
     ('Vous choisissez un prestataire.', 'Freelance ou agence : comparez budget, délais et suivi selon la taille de votre projet.',
-     [('Freelance ou agence vidéo : le comparatif', '/guides-video/', '')], 'Choisir'),
+     ['freelance'], 'Choisir'),
     ('Vous devez convaincre en interne.', 'Montrez à votre direction ce que d’autres grandes entreprises ont obtenu, chiffres à l’appui.',
-     [('REX SNCF : un e-learning noté 4,2/5', '/guides-video/', 'rex'), ('REX Groupement Mousquetaires', '/guides-video/', 'rex')], 'Convaincre'),
+     ['rex-sncf', 'rex-mousquetaires'], 'Convaincre'),
 ]
 
 
-def docs(liste):
-    return ''.join(f'<a class="doc {c}" href="{SITE}{u}">{t(x)}</a>' for x, u, c in liste)
+def docs(cles):
+    lignes = []
+    for c in cles:
+        titre, genre, img = DOCS[c]
+        sous = 'Retour d’expérience' if genre == 'rex' else 'Guide · PDF'
+        lignes.append(f'''<a class="doc-ligne doc-{genre}" href="{SITE}/guides-video/"><span class="vignette-doc" style="--img:url('{img}')" aria-hidden="true"><img src="{img}" alt="" loading="lazy"></span>
+  <span class="doc-texte"><span class="doc-titre">{t(titre)}</span><span class="doc-sous">{sous}</span></span></a>''')
+    return '<div class="docs">' + ''.join(lignes) + '</div>'
 
 
 def guides(variante):
@@ -57,10 +74,10 @@ def guides(variante):
                   'Chaque document répond à un moment précis d’un projet vidéo. Trouvez le vôtre en dix secondes.')
     if variante == 'A':
         corps = '<ul class="grille-4">' + ''.join(f'''<li class="verre situation"><span class="label">Situation 0{i}</span>
-  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p><div class="docs">{docs(d)}</div></li>''' for i, (h, p, d, _) in enumerate(SITUATIONS, 1)) + '</ul>'
+  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p>{docs(d)}</li>''' for i, (h, p, d, _) in enumerate(SITUATIONS, 1)) + '</ul>'
     else:
         corps = '<ol class="frise">' + ''.join(f'''<li class="etape"><span class="clip" aria-hidden="true">{c}</span><span class="tc">0{i}:00</span>
-  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p><div class="docs">{docs(d)}</div></li>''' for i, (h, p, d, c) in enumerate(SITUATIONS, 1)) + '</ol>'
+  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p>{docs(d)}</li>''' for i, (h, p, d, c) in enumerate(SITUATIONS, 1)) + '</ol>'
     pied = f'<div class="pied-regles"><p class="petit">Votre cas n’est pas dans la liste{N}? Posons-le à plat ensemble.</p>{a("Réserver un échange", "/contact/", "bouton")}</div>'
     return f'<section class="bloc">{tete}{corps}{pied}</section>'
 
@@ -90,10 +107,10 @@ def temoignages(variante):
 
 # ------------------------------------------------------------------ Webinars
 MOMENTS = [
-    ('00:00', 'Le sujet du jour.', 'Un constat, un chiffre, une question à laquelle le webinar répond.'),
-    ('05:00', 'Des cas réels, écran partagé.', 'Le contenu de départ d’un client, puis les vidéos que nous en avons tirées.'),
-    ('20:00', 'Vos questions.', 'Au micro ou par écrit. Nos intervenants répondent en direct, sans filtre.'),
-    ('28:00', 'Une idée à appliquer.', 'Une action simple à lancer dès le lendemain dans vos équipes.'),
+    ('00:00', 'Intro.', 'Le sujet du jour, les intervenants et ce que vous allez retenir.'),
+    ('03:00', 'Inspirations &amp; bonnes pratiques.', 'Des vidéos qui ont marché chez d’autres entreprises, et ce que vos équipes peuvent en reprendre.'),
+    ('20:00', 'Rolling.', 'Quelques minutes pour voir comment notre agence vidéo produit ce type de vidéos pour ses clients.'),
+    ('24:00', 'Q&amp;A.', 'Vos questions, au micro ou par écrit. Nos intervenants répondent en direct.'),
 ]
 THEMES = [
     ('IA & vidéo', 'Ce que l’IA change dans la production et dans la visibilité de vos vidéos.'),
@@ -146,90 +163,106 @@ def replay_mobile():
 
 
 # ------------------------------------------------------------------ Contact
-PARTIES = [
-    ('Vos contenus à fort potentiel', 'Ceux que vous avez déjà et qui feront les meilleures vidéos, classés par priorité.'),
-    ('Vos 3 premières vidéos', 'Pour chacune : le sujet, le public visé, le format et la durée.'),
-    ('Votre calendrier', 'Les dates de diffusion des trois premiers mois, calées sur vos temps forts.'),
-    ('Votre équipe Rolling', 'Les personnes qui travailleront sur vos vidéos et la façon de les joindre.'),
+DEMANDES = [
+    ('Vous êtes motion designer, cadreur ou monteur ?', 'Notre réseau de talents s’agrandit. Envoyez-nous votre bande démo et vos disponibilités.', 'Envoyer ma candidature', '[adresse à confirmer]'),
+    ('Vous utilisez déjà Pitchy ?', 'Pour une question sur la plateforme, votre compte ou votre abonnement, l’équipe Pitchy vous répond directement.', 'Contacter Pitchy', '[lien à confirmer]'),
+    ('Un projet en cours avec nous ?', 'Votre chef de projet reste votre contact direct. Écrivez-lui, ou à l’équipe si vous ne savez pas à qui vous adresser.', 'Écrire à l’équipe', 'contact@agence-rolling.fr'),
+    ('Presse, partenariat, événement ?', 'Une interview, une intervention, un projet commun : écrivez-nous, nous revenons vers vous rapidement.', 'Nous écrire', '[adresse à confirmer]'),
+]
+PERSONNES = [
+    ('M', 'Marion', 'Responsable Agence vidéo', 'Je fais le point avec vous sur vos contenus et vos priorités, puis je reste votre contact toute l’année.'),
+    ('T', 'Thomas', 'Directeur Artistique', 'Je vous montre des vidéos de votre métier et je vous propose les premiers sujets à produire.'),
 ]
 
 
-def contact():
-    tete = entete('Après l’échange', 'Votre feuille de route vidéo, <em>en détail.</em>',
-                  'Un document court, que vous pouvez partager tel quel avec vos équipes et votre direction. [Délai d’envoi à confirmer]')
-    parties = '<ol class="parties">' + ''.join(f'''<li class="partie-route"><span class="num" aria-hidden="true">0{i}</span>
-  <div><h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p></div></li>''' for i, (h, p) in enumerate(PARTIES, 1)) + '</ol>'
-    cal = ''.join('<span class="on"></span>' if i in (1, 4, 7) else '<span class="o2"></span>' if i in (10,) else '<span></span>' for i in range(12))
-    feuille = f'''<div class="feuille" aria-hidden="true"><div class="ligne-tete"><span class="logo-f">rolling<b>.</b></span><span class="label">Feuille de route</span></div>
-  <div class="barre v"></div><div class="barre"></div><div class="barre m"></div><div class="barre c"></div>
-  <div class="barre v"></div><div class="mini-videos"><span></span><span></span><span></span></div>
-  <div class="barre v"></div><div class="cal">{cal}</div><div class="barre v"></div><div class="barre m"></div><div class="barre c"></div></div>'''
-    return f'<section class="bloc">{tete}<div class="route">{parties}{feuille}</div></section>'
+def contact(variante):
+    if variante == 'A':
+        tete = entete('Autres demandes', 'Une autre demande ? <em>Le bon contact, directement.</em>',
+                      'Le calendrier sert aux nouveaux projets. Pour tout le reste, voici à qui écrire.')
+        corps = '<ul class="grille-4">' + ''.join(f'''<li class="verre situation demande"><h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p>
+  <p class="contact-demande"><a class="lien" href="#">{t(l)}</a><span class="adresse">{a_}</span></p></li>''' for h, p, l, a_ in DEMANDES) + '</ul>'
+    else:
+        tete = entete('Qui vous répond', 'Les personnes <em>que vous allez rencontrer.</em>',
+                      'Vous échangez avec l’équipe qui suivra vos vidéos, pas avec un intermédiaire. [Noms et phrases à confirmer]')
+        corps = '<ul class="personnes">' + ''.join(f'''<li class="verre personne"><span class="initiale" aria-hidden="true">{i}</span>
+  <div><h3 class="titre t-xs">{n}</h3><p class="label">{p}</p><p class="citation-perso">«{N}{t(c)}{N}»</p></div></li>''' for i, n, p, c in PERSONNES) + '</ul>'
+    return f'<section class="bloc">{tete}{corps}</section>'
 
 
 # ------------------------------------------------------------------ Réalisations
+# (format, texte du format, article choisi : titre, minutes, image) ; None = aucun article choisi
 TYPES = [
-    ('Vidéo corporate', 'Présenter votre entreprise, un dirigeant ou un projet, en interne comme en externe.', 'Quelle vidéo corporate créer en priorité', '/quelle-video-corporate-creer-en-priorite/'),
-    ('Aftermovie', 'Prolonger un événement et donner envie d’y revenir l’année suivante.', 'C’est quoi un aftermovie', '/cest-quoi-un-aftermovie/'),
-    ('Vidéo événementielle', 'Annoncer, couvrir puis résumer vos temps forts, du teaser au bilan.', 'Réussir sa vidéo événementielle', '/comment-reussir-sa-video-evenementielle/'),
-    ('Motion design', 'Expliquer une idée complexe en une minute, sans tournage.', 'Simplifier vos messages', '/agence-motion-design-comment-simplifier-vos-messages/'),
-    ('Vidéo rétrospective', 'Raconter une année entière en trois minutes.', 'Le guide de la rétrospective', '/video-retrospective-le-guide/'),
-    ('Module e-learning', 'Former vos équipes avec des modules courts, suivis jusqu’au bout.', 'Le cas SNCF', '/temoignages/module-e-learning-scorm-pour-sncf/'),
+    ('Vidéo corporate', 'Présenter votre entreprise, un dirigeant ou un projet, en interne comme en externe.',
+     ('Quelles vidéos corporate créer en priorité ? Les 7 formats les plus utiles', 12, UP + '2026/11/Video-corporate-300x195.webp')),
+    ('Aftermovie', 'Prolonger un événement et donner envie d’y revenir l’année suivante.',
+     ('C’est quoi un aftermovie : 5 raisons d’en réaliser un pour votre événement ?', 9, UP + '2026/12/video-5-768x576.webp')),
+    ('Vidéo événementielle', 'Annoncer, couvrir puis résumer vos temps forts, du teaser au bilan.',
+     ('Comment réussir sa vidéo événementielle ? Les 7 étapes, de la préparation à la diffusion', 12, UP + '2026/11/close-up-man-holding-camera-768x512.webp')),
+    ('Motion design', 'Expliquer une idée complexe en une minute, sans tournage.',
+     ('Agence motion design : comment faire passer votre message grâce à l’animation ?', 9, UP + '2026/11/unnamed-300x224.webp')),
+    ('Vidéo rétrospective', 'Raconter une année entière en trois minutes.',
+     ('Vidéo rétrospective : comment raconter une année en 3 minutes ?', 12, UP + '2026/11/colleagues-celebrating-christmas-party-office-smiling-giving-presents-768x512.webp')),
+    ('Module e-learning', 'Former vos équipes avec des modules courts, suivis jusqu’au bout.', None),
 ]
 
 
 def realisations():
     tete = entete('Nos formats', 'Les vidéos <em>que nous produisons.</em>',
                   'Six formats qui reviennent dans nos projets. Pour chacun, un article du blog explique quand l’utiliser.')
-    corps = '<ul class="grille-regles">' + ''.join(f'''<li class="verre regle"><div class="regle-tete"><span class="icone-format" aria-hidden="true"></span><span class="label">Format</span></div>
-  <h3 class="titre t-xs">{h}</h3><p class="petit">{t(p)}</p>{a(l, u)}</li>''' for h, p, l, u in TYPES) + '</ul>'
-    return f'<section class="bloc">{tete}{corps}</section>'
+    cartes = []
+    for h, p, art in TYPES:
+        if art:
+            titre, minutes, img = art
+            haut = f'<div class="image-article"><img src="{img}" alt="" loading="lazy"><span class="duree-article">{minutes} min</span></div>'
+            bas = f'<a class="article-lie" href="#"><span class="label">Notre article</span><span class="titre-article">{t(titre)}</span></a>'
+        else:
+            haut = '<div class="image-article sans-article" aria-hidden="true"></div>'
+            bas = '<p class="annot annot-carte">Aucun article choisi : pas de lien, le texte reste</p>'
+        cartes.append(f'''<li class="verre format">{haut}<div class="corps-format"><span class="label">Format</span>
+  <h3 class="titre t-xs">{h}</h3><p class="petit">{t(p)}</p>{bas}</div></li>''')
+    return f'<section class="bloc">{tete}<ul class="grille-3 grille-formats">{"".join(cartes)}</ul></section>'
 
 
 CSS = (ICI.parent / 'blog-conseils' / 'style.css').read_text() + (ICI / 'style-pages.css').read_text()
 
 html = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rolling · Pages à compléter</title>
+<title>Rolling · Pages à compléter (tour 2)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@500;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><main class="page">
 <header class="intro">
-  <h1>Pages à compléter{N}: des textes utiles, sans doublon</h1>
-  <p>Un bloc par page, placé entre la liste et la FAQ. Chaque texte est nouveau{N}: j’ai vérifié qu’aucune phrase ne reprend une autre page du site (accueil, landing, Contact, FAQ, fiches). Les liens pointent vers des pages qui existent déjà. Tout sera modifiable dans Elementor, chaque carte supprimable.</p>
+  <h1>Pages à compléter, tour 2</h1>
+  <p>Tes retours appliqués{N}: couvertures des guides, version dynamique des formats (Réalisations), ton déroulé des webinars, deux nouvelles idées pour Contact. Témoignages (B) et Replays sont rappelés tels quels. Les images viennent de ton site en ligne.</p>
 </header>
 
-<h2 class="partie">1 · Guides et REX{N}: «{N}Quel guide vidéo choisir en premier{N}?{N}»</h2>
-<p class="desc">4 situations, chacune vers le bon document. Mot-clé «{N}guide vidéo{N}». Environ 170 mots. Les noms des documents seront de simples liens (modifiables), pas une liste automatique.</p>
+<h2 class="partie">1 · Guides et REX{N}: les vraies couvertures</h2>
+<div class="reponse"><p><b>Image d’aperçu = la couverture du guide</b> (son image à la une), comme sur les cartes de la page. Pour un REX{N}: la photo du projet, avec «{N}Retour d’expérience{N}» en pêche.</p>
+<p>C’est dynamique{N}: dans Elementor, chaque situation a une liste déroulante de tes guides. Couverture, titre et lien HubSpot sont lus dans le guide. Un guide dépublié disparaît tout seul de la carte{N}; le texte de la situation reste.</p></div>
 <h3 class="vue-nom" style="margin-top:22px">A · Quatre cartes en verre (conseil)</h3>
 {vues('Liste des guides et REX', guides('A'))}
-<h3 class="vue-nom" style="margin-top:40px">B · Frise de montage (un clip par étape)</h3>
+<h3 class="vue-nom" style="margin-top:40px">B · Frise de montage</h3>
 {vues('Liste des guides et REX', guides('B'))}
 
-<h2 class="partie">2 · Témoignages{N}: «{N}Des projets vidéo dans chaque secteur{N}»</h2>
-<p class="desc">6 secteurs, une phrase chacun et le lien vers le cas. Environ 160 mots. Les phrases décrivent le projet, elles ne reprennent ni les citations ni les titres des fiches.</p>
-<h3 class="vue-nom" style="margin-top:22px">A · Six cartes (conseil)</h3>
-{vues('Mur des témoignages', temoignages('A'))}
-<h3 class="vue-nom" style="margin-top:40px">B · Un panneau en rangées, plus sobre</h3>
-{vues('Mur des témoignages', temoignages('B'))}
+<h2 class="partie">2 · Réalisations{N}: version dynamique</h2>
+<div class="reponse"><p><b>Oui{N}: chaque format est relié à un article choisi dans Elementor</b> (liste déroulante de tes articles). L’image, le titre, le temps de lecture et le lien sont lus dans l’article{N}: s’il change, la carte suit{N}; s’il est dépublié, la partie article disparaît et le texte du format reste. L’image de l’article remplace le bouton lecture répété.</p>
+<p>Tout automatique (le dernier article d’une catégorie){N}: pas possible proprement aujourd’hui, ton blog n’a que 2 catégories («{N}Production vidéo{N}», «{N}Vidéo pour entreprise{N}»). Possible plus tard avec une étiquette par format (Aftermovie, Motion design…){N}: le dernier article de l’étiquette s’afficherait seul.</p></div>
+{vues('Mur des réalisations', realisations())}
 
-<h2 class="partie">3 · Webinars{N}: le déroulé + les thèmes</h2>
-<p class="desc">Ce que la FAQ ne dit pas{N}: comment les 30 minutes sont construites, puis vos 4 thèmes. Environ 150 mots. Le bloc reste utile quand aucun webinar n’est programmé (page jamais vide).</p>
+<h2 class="partie">3 · Webinars{N}: ton déroulé</h2>
+<p class="desc">Intro, Inspirations &amp; bonnes pratiques, Rolling, Q&amp;A. Les phrases sont nouvelles (rien de repris de la FAQ). Minutage à confirmer.</p>
 {vues('Prochain webinar', webinars())}
 
-<h2 class="partie">4 · Replays{N}: indexée, et plus de texte dans la carte</h2>
-<div class="reponse"><p><b>Pas de noindex, c’est noté</b>{N}: la page reste indexée telle quelle, rien à régler dans Yoast.</p>
-<p>Pour lui donner du texte sans doublon, le plus utile est le contenu de chaque replay lui-même{N}: le dernier replay s’affiche en grand avec un résumé et «{N}Au programme{N}» (le champ «{N}Programme{N}» existe déjà dans la fiche du webinar, une ligne par point). Chaque nouveau replay apporte ainsi son propre texte, automatiquement. Les suivants gardent la carte actuelle.</p></div>
-<div class="duo">{replay_actuel()}{replay_une()}</div>
-{replay_mobile()}
+<h2 class="partie">4 · Contact{N}: deux autres idées</h2>
+<div class="reponse"><p><b>A · «{N}Une autre demande{N}?{N}» (conseil)</b>{N}: sous la FAQ de l’échange, les demandes qui ne sont pas un nouveau projet (candidatures, clients Pitchy, projet en cours, presse). Utile aux visiteurs, et le calendrier reste réservé aux vrais projets. Aucun texte repris ailleurs. Adresses à confirmer.</p>
+<p><b>B · «{N}Les personnes que vous allez rencontrer{N}»</b>{N}: 2 personnes de l’équipe, en une phrase chacune. Plus chaleureux, mais la question de FAQ «{N}Qui sera présent de votre côté{N}?{N}» ferait doublon (à retirer si B).</p>
+<p>Au passage{N}: l’intro de ta page Contact dit encore «{N}Vous repartez avec une feuille de route vidéo et les 3 premières vidéos à produire{N}». À changer{N}?</p></div>
+<h3 class="vue-nom" style="margin-top:22px">A · Une autre demande ? (conseil)</h3>
+{vues('FAQ de l’échange', contact('A'))}
+<h3 class="vue-nom" style="margin-top:40px">B · Qui vous répond</h3>
+{vues('Échange et calendrier', contact('B'))}
 
-<h2 class="partie">5 · Contact{N}: «{N}Votre feuille de route vidéo, en détail{N}»</h2>
-<div class="reponse"><p>Plus de frise des offres. À la place, un texte propre à Contact{N}: ce que contient la feuille de route reçue après l’échange. La page l’annonce déjà en une phrase, sans la détailler. Environ 110 mots, sous le calendrier.</p>
-<p>Autre gain sans nouveau bloc{N}: une 5e question de FAQ si vous voulez, ex. «{N}Pouvons-nous venir à plusieurs{N}?{N}».</p></div>
-{vues('Échange et calendrier', contact())}
-
-<h2 class="partie">6 · Réalisations{N}: «{N}Les vidéos que nous produisons{N}»</h2>
-<div class="reponse"><p><b>Oui, des articles qui ne bougent pas.</b> Les liens sont écrits à la main dans le bloc (pas une liste automatique){N}: chacun vise un article «{N}de fond{N}» (c’est quoi un aftermovie, quelle vidéo corporate…) qui reste vrai dans le temps. Si un article change d’adresse ou disparaît, vous modifiez ou supprimez le lien dans Elementor.</p>
-<p>Le texte du bloc reste sur la page, donc il compte pour Google même si vous retirez un lien.</p></div>
-{vues('Mur des réalisations', realisations())}
+<h2 class="partie">Rappel · Témoignages (B validé) et Replays (validé)</h2>
+{vues('Mur des témoignages', temoignages('B'))}
+<div class="duo" style="margin-top:28px">{replay_actuel()}{replay_une()}</div>
 </main></body></html>'''
 
 (ICI / 'pages-texte.html').write_text(html)
