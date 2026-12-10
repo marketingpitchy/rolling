@@ -1,0 +1,340 @@
+{
+ "cle": "p-blog-25-conseils",
+ "titre": "Rolling · Blog · 00:01 Nos conseils vidéo, en 6 règles",
+ "type": "e-flexbox",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Blog · conseils\"><e-flexbox configuration-id=\"Blog · conseils · contenu\"><e-flexbox configuration-id=\"Blog · conseils · en-tête\"><e-flexbox configuration-id=\"Blog · conseils · repère\"><e-paragraph configuration-id=\"Blog · conseils · timecode\"></e-paragraph><e-paragraph configuration-id=\"Blog · conseils · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Blog · conseils · titre\"></e-heading><e-paragraph configuration-id=\"Blog · conseils · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Blog · conseils · règles\"><e-flexbox configuration-id=\"Conseils · règle 1\"><e-flexbox configuration-id=\"Conseils · règle 1 · haut\"><e-image configuration-id=\"Conseils · règle 1 · coche\"></e-image><e-paragraph configuration-id=\"Conseils · règle 1 · numéro\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Conseils · règle 1 · titre\"></e-heading><e-paragraph configuration-id=\"Conseils · règle 1 · texte\"></e-paragraph><e-button configuration-id=\"Conseils · règle 1 · lien\"></e-button></e-flexbox><e-flexbox configuration-id=\"Conseils · règle 2\"><e-flexbox configuration-id=\"Conseils · règle 2 · haut\"><e-image configuration-id=\"Conseils · règle 2 · coche\"></e-image><e-paragraph configuration-id=\"Conseils · règle 2 · numéro\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Conseils · règle 2 · titre\"></e-heading><e-paragraph configuration-id=\"Conseils · règle 2 · texte\"></e-paragraph><e-button configuration-id=\"Conseils · règle 2 · lien\"></e-button></e-flexbox><e-flexbox configuration-id=\"Conseils · règle 3\"><e-flexbox configuration-id=\"Conseils · règle 3 · haut\"><e-image configuration-id=\"Conseils · règle 3 · coche\"></e-image><e-paragraph configuration-id=\"Conseils · règle 3 · numéro\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Conseils · règle 3 · titre\"></e-heading><e-paragraph configuration-id=\"Conseils · règle 3 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Conseils · règle 4\"><e-flexbox configuration-id=\"Conseils · règle 4 · haut\"><e-image configuration-id=\"Conseils · règle 4 · coche\"></e-image><e-paragraph configuration-id=\"Conseils · règle 4 · numéro\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Conseils · règle 4 · titre\"></e-heading><e-paragraph configuration-id=\"Conseils · règle 4 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Conseils · règle 5\"><e-flexbox configuration-id=\"Conseils · règle 5 · haut\"><e-image configuration-id=\"Conseils · règle 5 · coche\"></e-image><e-paragraph configuration-id=\"Conseils · règle 5 · numéro\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Conseils · règle 5 · titre\"></e-heading><e-paragraph configuration-id=\"Conseils · règle 5 · texte\"></e-paragraph><e-button configuration-id=\"Conseils · règle 5 · lien\"></e-button></e-flexbox><e-flexbox configuration-id=\"Conseils · règle 6\"><e-flexbox configuration-id=\"Conseils · règle 6 · haut\"><e-image configuration-id=\"Conseils · règle 6 · coche\"></e-image><e-paragraph configuration-id=\"Conseils · règle 6 · numéro\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Conseils · règle 6 · titre\"></e-heading><e-paragraph configuration-id=\"Conseils · règle 6 · texte\"></e-paragraph><e-button configuration-id=\"Conseils · règle 6 · lien\"></e-button></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Blog · conseils · bas\"><e-paragraph configuration-id=\"Blog · conseils · bas · texte\"></e-paragraph><e-button configuration-id=\"Blog · conseils · bas · réserver\"></e-button></e-flexbox></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Blog · conseils": {
+    "tag": "section"
+   },
+   "Blog · conseils · timecode": {
+    "paragraph": "00:01"
+   },
+   "Blog · conseils · sur-titre": {
+    "paragraph": "Nos règles de base"
+   },
+   "Blog · conseils · titre": {
+    "tag": "h2",
+    "title": "Nos conseils vidéo, <em>en 6 règles.</em>"
+   },
+   "Blog · conseils · introduction": {
+    "paragraph": "Ce que nous rappelons à chaque équipe avant un projet. Six règles simples, valables pour une vidéo comme pour cent."
+   },
+   "Conseils · règle 1 · coche": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/coche-verre.png"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Conseils · règle 1 · numéro": {
+    "paragraph": "Règle 01"
+   },
+   "Conseils · règle 1 · titre": {
+    "tag": "h3",
+    "title": "Un message par vidéo."
+   },
+   "Conseils · règle 1 · texte": {
+    "paragraph": "Une idée claire vaut mieux que trois idées survolées. Trois messages&nbsp;? Faites trois vidéos courtes."
+   },
+   "Conseils · règle 1 · lien": {
+    "text": "Simplifier vos messages",
+    "link": {
+     "destination": "/agence-motion-design-comment-simplifier-vos-messages/"
+    }
+   },
+   "Conseils · règle 2 · coche": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/coche-verre.png"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Conseils · règle 2 · numéro": {
+    "paragraph": "Règle 02"
+   },
+   "Conseils · règle 2 · titre": {
+    "tag": "h3",
+    "title": "Un brief d’une page."
+   },
+   "Conseils · règle 2 · texte": {
+    "paragraph": "Objectif, public, message, durée, date de diffusion. Si tout tient sur une page, la vidéo sera claire."
+   },
+   "Conseils · règle 2 · lien": {
+    "text": "Les 5 points d’un bon brief",
+    "link": {
+     "destination": "/motion-design-brief/"
+    }
+   },
+   "Conseils · règle 3 · coche": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/coche-verre.png"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Conseils · règle 3 · numéro": {
+    "paragraph": "Règle 03"
+   },
+   "Conseils · règle 3 · titre": {
+    "tag": "h3",
+    "title": "Tout se joue au début."
+   },
+   "Conseils · règle 3 · texte": {
+    "paragraph": "Les premières secondes décident si l’on regarde la suite. Montrez le résultat d’abord, le logo à la fin."
+   },
+   "Conseils · règle 4 · coche": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/coche-verre.png"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Conseils · règle 4 · numéro": {
+    "paragraph": "Règle 04"
+   },
+   "Conseils · règle 4 · titre": {
+    "tag": "h3",
+    "title": "Pensez sans le son."
+   },
+   "Conseils · règle 4 · texte": {
+    "paragraph": "Sur les réseaux comme en open space, beaucoup de vidéos démarrent en muet. Sous-titrez toujours."
+   },
+   "Conseils · règle 5 · coche": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/coche-verre.png"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Conseils · règle 5 · numéro": {
+    "paragraph": "Règle 05"
+   },
+   "Conseils · règle 5 · titre": {
+    "tag": "h3",
+    "title": "Un format par canal."
+   },
+   "Conseils · règle 5 · texte": {
+    "paragraph": "16:9 pour le site, 9:16 pour les stories, 1:1 ou 4:5 pour LinkedIn. Prévoyez-les dès le tournage."
+   },
+   "Conseils · règle 5 · lien": {
+    "text": "Les 7 formats les plus utiles",
+    "link": {
+     "destination": "/quelle-video-corporate-creer-en-priorite/"
+    }
+   },
+   "Conseils · règle 6 · coche": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/coche-verre.png"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Conseils · règle 6 · numéro": {
+    "paragraph": "Règle 06"
+   },
+   "Conseils · règle 6 · titre": {
+    "tag": "h3",
+    "title": "Partez de ce que vous avez."
+   },
+   "Conseils · règle 6 · texte": {
+    "paragraph": "Un article, un PowerPoint ou un webinar contient déjà votre prochaine vidéo. Rien à réécrire."
+   },
+   "Conseils · règle 6 · lien": {
+    "text": "Vos contenus en vidéo",
+    "link": {
+     "destination": "/vos-contenus-en-video-content-repurposing/"
+    }
+   },
+   "Blog · conseils · bas · texte": {
+    "paragraph": "Un doute sur un mot&nbsp;? <a href=\"/lexique-audiovisuel-les-mots-cles/\">Notre lexique audiovisuel</a>"
+   },
+   "Blog · conseils · bas · réserver": {
+    "text": "Réserver un échange",
+    "link": {
+     "destination": "/contact/"
+    }
+   }
+  },
+  "classes": {
+   "Blog · conseils": [
+    "section",
+    "section-suite"
+   ],
+   "Blog · conseils · contenu": [
+    "conteneur"
+   ],
+   "Blog · conseils · en-tête": [
+    "entete-section"
+   ],
+   "Blog · conseils · repère": [
+    "sur-titre"
+   ],
+   "Blog · conseils · timecode": [
+    "timecode"
+   ],
+   "Blog · conseils · titre": [
+    "titre-md"
+   ],
+   "Blog · conseils · introduction": [
+    "texte-intro"
+   ],
+   "Blog · conseils · règles": [
+    "grille-3"
+   ],
+   "Conseils · règle 1": [
+    "carte-verre",
+    "carte-regle"
+   ],
+   "Conseils · règle 1 · haut": [
+    "tete-regle"
+   ],
+   "Conseils · règle 1 · coche": [
+    "coche"
+   ],
+   "Conseils · règle 1 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Conseils · règle 1 · titre": [
+    "titre-xs"
+   ],
+   "Conseils · règle 1 · texte": [
+    "texte-petit"
+   ],
+   "Conseils · règle 1 · lien": [
+    "temoin-lien"
+   ],
+   "Conseils · règle 2": [
+    "carte-verre",
+    "carte-regle"
+   ],
+   "Conseils · règle 2 · haut": [
+    "tete-regle"
+   ],
+   "Conseils · règle 2 · coche": [
+    "coche"
+   ],
+   "Conseils · règle 2 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Conseils · règle 2 · titre": [
+    "titre-xs"
+   ],
+   "Conseils · règle 2 · texte": [
+    "texte-petit"
+   ],
+   "Conseils · règle 2 · lien": [
+    "temoin-lien"
+   ],
+   "Conseils · règle 3": [
+    "carte-verre",
+    "carte-regle"
+   ],
+   "Conseils · règle 3 · haut": [
+    "tete-regle"
+   ],
+   "Conseils · règle 3 · coche": [
+    "coche"
+   ],
+   "Conseils · règle 3 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Conseils · règle 3 · titre": [
+    "titre-xs"
+   ],
+   "Conseils · règle 3 · texte": [
+    "texte-petit"
+   ],
+   "Conseils · règle 4": [
+    "carte-verre",
+    "carte-regle"
+   ],
+   "Conseils · règle 4 · haut": [
+    "tete-regle"
+   ],
+   "Conseils · règle 4 · coche": [
+    "coche"
+   ],
+   "Conseils · règle 4 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Conseils · règle 4 · titre": [
+    "titre-xs"
+   ],
+   "Conseils · règle 4 · texte": [
+    "texte-petit"
+   ],
+   "Conseils · règle 5": [
+    "carte-verre",
+    "carte-regle"
+   ],
+   "Conseils · règle 5 · haut": [
+    "tete-regle"
+   ],
+   "Conseils · règle 5 · coche": [
+    "coche"
+   ],
+   "Conseils · règle 5 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Conseils · règle 5 · titre": [
+    "titre-xs"
+   ],
+   "Conseils · règle 5 · texte": [
+    "texte-petit"
+   ],
+   "Conseils · règle 5 · lien": [
+    "temoin-lien"
+   ],
+   "Conseils · règle 6": [
+    "carte-verre",
+    "carte-regle"
+   ],
+   "Conseils · règle 6 · haut": [
+    "tete-regle"
+   ],
+   "Conseils · règle 6 · coche": [
+    "coche"
+   ],
+   "Conseils · règle 6 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Conseils · règle 6 · titre": [
+    "titre-xs"
+   ],
+   "Conseils · règle 6 · texte": [
+    "texte-petit"
+   ],
+   "Conseils · règle 6 · lien": [
+    "temoin-lien"
+   ],
+   "Blog · conseils · bas": [
+    "pied-section"
+   ],
+   "Blog · conseils · bas · texte": [
+    "texte-petit"
+   ],
+   "Blog · conseils · bas · réserver": [
+    "bouton-principal"
+   ]
+  },
+  "style": {
+   "Blog · conseils · contenu": "display: flex; flex-direction: column; gap: 0;",
+   "Blog · conseils · introduction": "max-width: 820px;"
+  }
+ },
+ "brut": {}
+}

@@ -89,6 +89,58 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 				'condition'     => array( 'contenu' => 'realisations' ),
 			)
 		);
+		$this->add_control(
+			'choisis_guides',
+			array(
+				'label'         => __( 'Documents choisis (facultatif)', 'rolling' ),
+				'description'   => __( 'Une ligne par guide ou REX, dans l’ordre voulu (glissez les lignes pour changer l’ordre). Vide : les derniers documents publiés.', 'rolling' ),
+				'type'          => Controls_Manager::REPEATER,
+				'fields'        => array(
+					array(
+						'name'    => 'document',
+						'label'   => __( 'Document', 'rolling' ),
+						'type'    => Controls_Manager::SELECT2,
+						'options' => self::liste_choix( 'rolling_guide', 'g' ),
+						'default' => '',
+					),
+				),
+				'default'       => array(),
+				'title_field'   => '{{{ ( window.rollingEditeur && rollingEditeur.guides && rollingEditeur.guides[ document ] ) || document }}}',
+				'prevent_empty' => false,
+				'condition'     => array( 'contenu' => 'guides' ),
+			)
+		);
+		$this->add_control(
+			'choisis_articles',
+			array(
+				'label'         => __( 'Articles choisis (facultatif)', 'rolling' ),
+				'description'   => __( 'Une ligne par article, dans l’ordre voulu. Vide : les derniers articles publiés.', 'rolling' ),
+				'type'          => Controls_Manager::REPEATER,
+				'fields'        => array(
+					array(
+						'name'    => 'article',
+						'label'   => __( 'Article', 'rolling' ),
+						'type'    => Controls_Manager::SELECT2,
+						'options' => self::liste_choix( 'post', 'a' ),
+						'default' => '',
+					),
+				),
+				'default'       => array(),
+				'title_field'   => '{{{ ( window.rollingEditeur && rollingEditeur.articles && rollingEditeur.articles[ article ] ) || article }}}',
+				'prevent_empty' => false,
+				'condition'     => array( 'contenu' => 'articles' ),
+			)
+		);
+		$this->add_control(
+			'choisis_seuls',
+			array(
+				'label'       => __( 'Rien si aucun n’est choisi', 'rolling' ),
+				'description' => __( 'Ex. : l’article d’un format sur la page Réalisations. Sans choix, la liste n’affiche rien (au lieu des derniers contenus).', 'rolling' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => '',
+				'condition'   => array( 'contenu' => array( 'realisations', 'guides', 'articles' ) ),
+			)
+		);
 		$metiers = array( '' => __( 'Tous', 'rolling' ) );
 		$termes  = taxonomy_exists( 'rolling_metier' ) ? get_terms(
 			array(
@@ -140,6 +192,8 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 				'une'     => __( 'À la une (grande carte)', 'rolling' ),
 				'bulle'   => __( 'Bulle de citation (témoignages)', 'rolling' ),
 				'exemple' => __( 'Façon Avant → Après de l’accueil (réalisations)', 'rolling' ),
+				'ligne'   => __( 'Ligne avec petite couverture (guides et REX)', 'rolling' ),
+				'format'  => __( 'Article d’un format (page Réalisations)', 'rolling' ),
 			)
 		);
 		$this->choix( 'modele', __( 'Modèle de carte', 'rolling' ), self::modeles( __( 'Carte du thème', 'rolling' ) ), '0' );
@@ -242,23 +296,58 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 	 * @return array « r<id> » => titre
 	 */
 	public static function liste_realisations() {
+		return self::liste_choix( 'rolling_realisation', 'r' );
+	}
+
+	/**
+	 * Contenus publiés d'un type, pour les listes « … choisis ».
+	 *
+	 * @param string $type    Type de contenu.
+	 * @param string $prefixe Préfixe des clés (« r », « g », « a »).
+	 * @return array « <préfixe><id> » => titre
+	 */
+	public static function liste_choix( $type, $prefixe ) {
 		$choix = array( '' => __( 'Choisir…', 'rolling' ) );
-		if ( ! post_type_exists( 'rolling_realisation' ) ) {
+		if ( ! post_type_exists( $type ) ) {
 			return $choix;
 		}
 		foreach ( get_posts(
 			array(
-				'post_type'      => 'rolling_realisation',
+				'post_type'      => $type,
 				'posts_per_page' => 300,
 				'orderby'        => 'title',
 				'order'          => 'ASC',
 			)
-		) as $realisation ) {
+		) as $contenu ) {
 			// Clé « r123 » : une clé numérique serait retriée par numéro dans l'éditeur (objet JavaScript).
-			$choix[ 'r' . $realisation->ID ] = get_the_title( $realisation );
+			$titre = get_the_title( $contenu );
+			if ( 'rolling_guide' === $type && Rolling_Contenus::valeur( 'retour_experience', $contenu->ID ) ) {
+				$titre .= ' (REX)';
+			}
+			$choix[ $prefixe . $contenu->ID ] = $titre;
 		}
 
 		return $choix;
+	}
+
+	/**
+	 * Contenus choisis dans un répéteur, publiés, sans doublon.
+	 *
+	 * @param array  $lignes Lignes du répéteur.
+	 * @param string $champ  Champ de la ligne.
+	 * @param string $type   Type de contenu attendu.
+	 * @return int[]
+	 */
+	private static function ids_choisis( $lignes, $champ, $type ) {
+		$ids = array();
+		foreach ( (array) $lignes as $ligne ) {
+			$id = absint( preg_replace( '/\D/', '', (string) ( $ligne[ $champ ] ?? '' ) ) );
+			if ( $id && get_post_type( $id ) === $type && 'publish' === get_post_status( $id ) && ! in_array( $id, $ids, true ) ) {
+				$ids[] = $id;
+			}
+		}
+
+		return $ids;
 	}
 
 	/**
@@ -278,6 +367,9 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 			'c6-carte-webinar-vide'        => 'c10-aucun-webinar',
 			'c2-carte-temoignage-bulle'    => 'c12-carte-bulle',
 			'c1-carte-realisation-exemple' => 'c14-carte-exemple',
+			'c5-carte-guide-ligne'         => 'c15-carte-guide-ligne',
+			'c4-carte-article-format'      => 'c16-carte-article-format',
+			'c8-carte-replay-une'          => 'c17-carte-replay-une',
 		);
 		$cle   = $cles[ $cle ] ?? $cle;
 
@@ -418,17 +510,23 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 			}
 		}
 
-		if ( 'realisations' === $r['contenu'] ) {
-			$choisies = array();
-			foreach ( (array) ( $r['choisies'] ?? array() ) as $ligne ) {
-				$id = absint( preg_replace( '/\D/', '', (string) ( $ligne['realisation'] ?? '' ) ) );
-				if ( $id && 'rolling_realisation' === get_post_type( $id ) && 'publish' === get_post_status( $id ) && ! in_array( $id, $choisies, true ) ) {
-					$choisies[] = $id;
-				}
-			}
+		$repeteurs = array(
+			'realisations' => array( 'choisies', 'realisation', 'rolling_realisation' ),
+			'guides'       => array( 'choisis_guides', 'document', 'rolling_guide' ),
+			'articles'     => array( 'choisis_articles', 'article', 'post' ),
+		);
+		if ( isset( $repeteurs[ $r['contenu'] ] ) ) {
+			list( $repeteur, $champ, $type ) = $repeteurs[ $r['contenu'] ];
+			$choisies                        = self::ids_choisis( $r[ $repeteur ] ?? array(), $champ, $type );
 			if ( $choisies ) {
 				return array( array_slice( $choisies, $decalage, $total ), count( $choisies ) > $decalage + $total );
 			}
+			if ( 'yes' === ( $r['choisis_seuls'] ?? '' ) ) {
+				return array( array(), false );
+			}
+		}
+
+		if ( 'realisations' === $r['contenu'] ) {
 			if ( ! empty( $r['metier'] ) ) {
 				$args['tax_query'][] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 					'taxonomy' => 'rolling_metier',
@@ -502,7 +600,7 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 	protected function render() {
 		$r                   = $this->get_settings_for_display();
 		list( $ids, $reste ) = $this->contenus( $r );
-		$variante            = in_array( $r['carte_theme'] ?? '', array( 'une', 'bulle', 'exemple' ), true ) ? '-' . $r['carte_theme'] : '';
+		$variante            = in_array( $r['carte_theme'] ?? '', array( 'une', 'bulle', 'exemple', 'ligne', 'format' ), true ) ? '-' . $r['carte_theme'] : '';
 		$modele              = (int) $r['modele'] ? (int) $r['modele'] : self::modele_du_theme( $r['contenu'], $variante );
 		$modele              = $modele ? $modele : self::modele_du_theme( $r['contenu'] );
 		$modele_une          = (int) $r['modele_une'];
@@ -516,6 +614,20 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 		}
 
 		$this->afficher_filtres( $r );
+
+		if ( ! $ids && 'yes' === ( $r['choisis_seuls'] ?? '' ) ) {
+			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+				$listes = array(
+					'realisations' => __( 'Réalisations choisies', 'rolling' ),
+					'guides'       => __( 'Documents choisis', 'rolling' ),
+					'articles'     => __( 'Articles choisis', 'rolling' ),
+				);
+				$liste  = $listes[ $r['contenu'] ?? '' ] ?? __( 'contenus choisis', 'rolling' );
+				/* translators: %s : nom du réglage (« Articles choisis »). */
+				echo '<p class="rl-rappel-choix">' . esc_html( sprintf( __( 'Choisissez un contenu dans le panneau de ce widget (« %s »). Rien ne s’affiche sur le site tant qu’il n’y en a pas.', 'rolling' ), $liste ) ) . '</p>';
+			}
+			return;
+		}
 
 		if ( ! $ids ) {
 			$vide = (int) $r['modele_vide'] ? (int) $r['modele_vide'] : ( 'webinars' === $r['contenu'] && ! (int) $r['decalage'] ? self::modele_du_theme( 'webinars', '-vide' ) : 0 );

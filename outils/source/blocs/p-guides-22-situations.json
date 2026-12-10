@@ -1,0 +1,196 @@
+{
+ "cle": "p-guides-22-situations",
+ "titre": "Rolling · Guides · 00:01 Quel guide vidéo choisir en premier",
+ "type": "e-flexbox",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Guides · situations\"><e-flexbox configuration-id=\"Guides · situations · contenu\"><e-flexbox configuration-id=\"Guides · situations · en-tête\"><e-flexbox configuration-id=\"Guides · situations · repère\"><e-paragraph configuration-id=\"Guides · situations · timecode\"></e-paragraph><e-paragraph configuration-id=\"Guides · situations · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Guides · situations · titre\"></e-heading><e-paragraph configuration-id=\"Guides · situations · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Guides · situations · cartes\"><e-flexbox configuration-id=\"Guides · situation 1\"><e-paragraph configuration-id=\"Guides · situation 1 · numéro\"></e-paragraph><e-heading configuration-id=\"Guides · situation 1 · titre\"></e-heading><e-paragraph configuration-id=\"Guides · situation 1 · texte\"></e-paragraph><e-flexbox configuration-id=\"Guides · situation 1 · documents\"><e-paragraph configuration-id=\"Guides · situation 1 · documents choisis\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Guides · situation 2\"><e-paragraph configuration-id=\"Guides · situation 2 · numéro\"></e-paragraph><e-heading configuration-id=\"Guides · situation 2 · titre\"></e-heading><e-paragraph configuration-id=\"Guides · situation 2 · texte\"></e-paragraph><e-flexbox configuration-id=\"Guides · situation 2 · documents\"><e-paragraph configuration-id=\"Guides · situation 2 · documents choisis\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Guides · situation 3\"><e-paragraph configuration-id=\"Guides · situation 3 · numéro\"></e-paragraph><e-heading configuration-id=\"Guides · situation 3 · titre\"></e-heading><e-paragraph configuration-id=\"Guides · situation 3 · texte\"></e-paragraph><e-flexbox configuration-id=\"Guides · situation 3 · documents\"><e-paragraph configuration-id=\"Guides · situation 3 · documents choisis\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Guides · situation 4\"><e-paragraph configuration-id=\"Guides · situation 4 · numéro\"></e-paragraph><e-heading configuration-id=\"Guides · situation 4 · titre\"></e-heading><e-paragraph configuration-id=\"Guides · situation 4 · texte\"></e-paragraph><e-flexbox configuration-id=\"Guides · situation 4 · documents\"><e-paragraph configuration-id=\"Guides · situation 4 · documents choisis\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Guides · situations · bas\"><e-paragraph configuration-id=\"Guides · situations · bas · texte\"></e-paragraph><e-button configuration-id=\"Guides · situations · bas · réserver\"></e-button></e-flexbox></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Guides · situations": {
+    "tag": "section"
+   },
+   "Guides · situations · timecode": {
+    "paragraph": "00:01"
+   },
+   "Guides · situations · sur-titre": {
+    "paragraph": "Par où commencer"
+   },
+   "Guides · situations · titre": {
+    "tag": "h2",
+    "title": "Quel guide vidéo <em>choisir en premier&nbsp;?</em>"
+   },
+   "Guides · situations · introduction": {
+    "paragraph": "Chaque document répond à un moment précis d’un projet vidéo. Trouvez le vôtre en dix secondes."
+   },
+   "Guides · situation 1 · numéro": {
+    "paragraph": "Situation 01"
+   },
+   "Guides · situation 1 · titre": {
+    "tag": "h3",
+    "title": "Vous préparez votre année."
+   },
+   "Guides · situation 1 · texte": {
+    "paragraph": "Repérez les temps forts où une vidéo aura le plus d’effet, puis calez vos sujets mois par mois."
+   },
+   "Guides · situation 1 · documents choisis": {
+    "paragraph": "⟦widget:rolling-liste|contenu=guides|carte_theme=ligne|classe=liste-docs|nombre=4|choisis_seuls=yes⟧"
+   },
+   "Guides · situation 2 · numéro": {
+    "paragraph": "Situation 02"
+   },
+   "Guides · situation 2 · titre": {
+    "tag": "h3",
+    "title": "Vous lancez un projet."
+   },
+   "Guides · situation 2 · texte": {
+    "paragraph": "Fixez l’objectif, le public et le message avant le premier rendez-vous&nbsp;: vous éviterez bien des allers-retours."
+   },
+   "Guides · situation 2 · documents choisis": {
+    "paragraph": "⟦widget:rolling-liste|contenu=guides|carte_theme=ligne|classe=liste-docs|nombre=4|choisis_seuls=yes⟧"
+   },
+   "Guides · situation 3 · numéro": {
+    "paragraph": "Situation 03"
+   },
+   "Guides · situation 3 · titre": {
+    "tag": "h3",
+    "title": "Vous choisissez un prestataire."
+   },
+   "Guides · situation 3 · texte": {
+    "paragraph": "Freelance ou agence&nbsp;: comparez budget, délais et suivi selon la taille de votre projet."
+   },
+   "Guides · situation 3 · documents choisis": {
+    "paragraph": "⟦widget:rolling-liste|contenu=guides|carte_theme=ligne|classe=liste-docs|nombre=4|choisis_seuls=yes⟧"
+   },
+   "Guides · situation 4 · numéro": {
+    "paragraph": "Situation 04"
+   },
+   "Guides · situation 4 · titre": {
+    "tag": "h3",
+    "title": "Vous devez convaincre en interne."
+   },
+   "Guides · situation 4 · texte": {
+    "paragraph": "Montrez à votre direction ce que d’autres grandes entreprises ont obtenu, chiffres à l’appui."
+   },
+   "Guides · situation 4 · documents choisis": {
+    "paragraph": "⟦widget:rolling-liste|contenu=guides|carte_theme=ligne|classe=liste-docs|nombre=4|choisis_seuls=yes⟧"
+   },
+   "Guides · situations · bas · texte": {
+    "paragraph": "Votre cas n’est pas dans la liste&nbsp;? Posons-le à plat ensemble."
+   },
+   "Guides · situations · bas · réserver": {
+    "text": "Réserver un échange",
+    "link": {
+     "destination": "/contact/"
+    }
+   }
+  },
+  "classes": {
+   "Guides · situations": [
+    "section",
+    "section-suite"
+   ],
+   "Guides · situations · contenu": [
+    "conteneur"
+   ],
+   "Guides · situations · en-tête": [
+    "entete-section"
+   ],
+   "Guides · situations · repère": [
+    "sur-titre"
+   ],
+   "Guides · situations · timecode": [
+    "timecode"
+   ],
+   "Guides · situations · titre": [
+    "titre-md"
+   ],
+   "Guides · situations · introduction": [
+    "texte-intro"
+   ],
+   "Guides · situations · cartes": [
+    "grille-4"
+   ],
+   "Guides · situation 1": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Guides · situation 1 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Guides · situation 1 · titre": [
+    "titre-xs"
+   ],
+   "Guides · situation 1 · texte": [
+    "texte-petit"
+   ],
+   "Guides · situation 1 · documents": [
+    "pied-carte"
+   ],
+   "Guides · situation 2": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Guides · situation 2 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Guides · situation 2 · titre": [
+    "titre-xs"
+   ],
+   "Guides · situation 2 · texte": [
+    "texte-petit"
+   ],
+   "Guides · situation 2 · documents": [
+    "pied-carte"
+   ],
+   "Guides · situation 3": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Guides · situation 3 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Guides · situation 3 · titre": [
+    "titre-xs"
+   ],
+   "Guides · situation 3 · texte": [
+    "texte-petit"
+   ],
+   "Guides · situation 3 · documents": [
+    "pied-carte"
+   ],
+   "Guides · situation 4": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Guides · situation 4 · numéro": [
+    "label",
+    "label-violet"
+   ],
+   "Guides · situation 4 · titre": [
+    "titre-xs"
+   ],
+   "Guides · situation 4 · texte": [
+    "texte-petit"
+   ],
+   "Guides · situation 4 · documents": [
+    "pied-carte"
+   ],
+   "Guides · situations · bas": [
+    "pied-section"
+   ],
+   "Guides · situations · bas · texte": [
+    "texte-petit"
+   ],
+   "Guides · situations · bas · réserver": [
+    "bouton-principal"
+   ]
+  },
+  "style": {
+   "Guides · situations · contenu": "display: flex; flex-direction: column; gap: 0;",
+   "Guides · situations · introduction": "max-width: 820px;"
+  }
+ },
+ "brut": {}
+}

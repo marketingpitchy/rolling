@@ -1,0 +1,60 @@
+{
+ "cle": "c16-carte-article-format",
+ "titre": "Rolling · Article d’un format (page Réalisations)",
+ "type": "e-flexbox",
+ "apercu": "post",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Article d’un format\"><e-div-block configuration-id=\"Format · image\"><e-image configuration-id=\"Format · image de l’article\"></e-image><e-paragraph configuration-id=\"Format · lecture\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Format · lien\"><e-paragraph configuration-id=\"Format · label\"></e-paragraph><e-paragraph configuration-id=\"Format · titre de l’article\"></e-paragraph></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Format · image de l’article": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium_large"
+    }
+   },
+   "Format · lecture": {
+    "paragraph": "⟦rolling-article|info=lecture_c⟧"
+   },
+   "Format · lien": {
+    "link": {
+     "destination": "⟦rolling-lien|lien=fiche⟧"
+    }
+   },
+   "Format · label": {
+    "paragraph": "Notre article"
+   },
+   "Format · titre de l’article": {
+    "paragraph": "⟦rolling-article|info=titre⟧"
+   }
+  },
+  "classes": {
+   "Article d’un format": [
+    "article-format"
+   ],
+   "Format · image": [
+    "image-format",
+    "si-image"
+   ],
+   "Format · image de l’article": [
+    "image-couvrante"
+   ],
+   "Format · lecture": [
+    "duree-format"
+   ],
+   "Format · lien": [
+    "lien-format"
+   ],
+   "Format · label": [
+    "label",
+    "label-violet"
+   ],
+   "Format · titre de l’article": [
+    "titre-lien-format"
+   ]
+  },
+  "style": {}
+ },
+ "brut": {}
+}

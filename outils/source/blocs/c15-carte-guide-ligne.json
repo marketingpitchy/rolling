@@ -1,0 +1,117 @@
+{
+ "cle": "c15-carte-guide-ligne",
+ "titre": "Rolling · Carte guide et REX en ligne (documents choisis)",
+ "type": "e-flexbox",
+ "apercu": "rolling_guide",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Ligne de document\"><e-div-block configuration-id=\"Ligne · vignette du guide\"><e-image configuration-id=\"Ligne · halo\"></e-image><e-image configuration-id=\"Ligne · couverture\"></e-image><e-image configuration-id=\"Ligne · picto (sans image)\"></e-image></e-div-block><e-div-block configuration-id=\"Ligne · vignette du REX\"><e-image configuration-id=\"Ligne · photo du projet\"></e-image><e-image configuration-id=\"Ligne · logo du client\"></e-image></e-div-block><e-flexbox configuration-id=\"Ligne · textes\"><e-paragraph configuration-id=\"Ligne · titre\"></e-paragraph><e-paragraph configuration-id=\"Ligne · type du guide\"></e-paragraph><e-paragraph configuration-id=\"Ligne · type du REX\"></e-paragraph></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Ligne de document": {
+    "link": {
+     "destination": "⟦rolling-lien|lien=lien⟧"
+    }
+   },
+   "Ligne · halo": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Ligne · couverture": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Ligne · picto (sans image)": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/picto-guides.webp"
+     },
+     "size": "medium"
+    }
+   },
+   "Ligne · photo du projet": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Ligne · logo du client": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=logo.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Ligne · titre": {
+    "paragraph": "⟦rolling-article|info=titre⟧"
+   },
+   "Ligne · type du guide": {
+    "paragraph": "Guide · PDF"
+   },
+   "Ligne · type du REX": {
+    "paragraph": "Retour d’expérience"
+   }
+  },
+  "classes": {
+   "Ligne de document": [
+    "doc-ligne"
+   ],
+   "Ligne · vignette du guide": [
+    "vignette-doc",
+    "sans-retour-experience"
+   ],
+   "Ligne · halo": [
+    "halo-doc",
+    "si-image"
+   ],
+   "Ligne · couverture": [
+    "couverture-doc",
+    "si-image"
+   ],
+   "Ligne · picto (sans image)": [
+    "picto-doc",
+    "sans-image"
+   ],
+   "Ligne · vignette du REX": [
+    "vignette-doc",
+    "vignette-doc-rex",
+    "si-retour-experience"
+   ],
+   "Ligne · photo du projet": [
+    "photo-doc",
+    "si-image"
+   ],
+   "Ligne · logo du client": [
+    "logo-doc",
+    "sans-image",
+    "si-logo"
+   ],
+   "Ligne · textes": [
+    "textes-doc-ligne"
+   ],
+   "Ligne · titre": [
+    "titre-doc-ligne"
+   ],
+   "Ligne · type du guide": [
+    "type-doc-ligne",
+    "sans-retour-experience"
+   ],
+   "Ligne · type du REX": [
+    "type-doc-ligne",
+    "type-doc-rex",
+    "si-retour-experience"
+   ]
+  },
+  "style": {}
+ },
+ "brut": {}
+}

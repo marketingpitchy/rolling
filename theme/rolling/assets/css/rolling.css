@@ -249,3 +249,6 @@ html.rl-barre-joue .rl-barre-page { display: block; position: fixed; z-index: 10
 /* Encart glissé dans une liste (newsletter du blog) : toute la largeur de la grille */
 .rl-liste > .rl-encart-liste { grid-column: 1 / -1; }
 .rl-encart-liste > .elementor { display: contents; }
+
+/* Liste « Rien si aucun n'est choisi » : rappel dans l'éditeur seulement (le widget n'écrit rien sur le site). */
+.rl-rappel-choix { margin: 0; padding: 12px 14px; border: 1.5px dashed #8F89A8; border-radius: 14px; font: 600 13px/1.4 'Hanken Grotesk', sans-serif; color: #4A4858; background: rgba(255,255,255,.6); }

@@ -16,7 +16,7 @@
     "title": "Parlons de <em>vos vidéos.</em>"
    },
    "Contact · introduction": {
-    "paragraph": "Un premier contact pour faire le point sur vos contenus et vos projets. Vous repartez avec une feuille de route vidéo et les 3&nbsp;premières vidéos à produire."
+    "paragraph": "Un premier contact pour faire le point sur vos contenus et vos projets. Vous repartez avec votre stratégie vidéo et vos 3&nbsp;premières vidéos à produire."
    },
    "Contact · pendant": {
     "tag": "h2",
@@ -31,7 +31,7 @@
     }
    },
    "Contact · texte 1": {
-    "paragraph": "Nous passons en revue vos contenus et vos projets"
+    "paragraph": "Ensemble, nous passons en revue vos contenus et vos projets"
    },
    "Contact · coche 2": {
     "image": {
@@ -42,7 +42,7 @@
     }
    },
    "Contact · texte 2": {
-    "paragraph": "Nous choisissons ensemble vos 3 premières vidéos"
+    "paragraph": "Puis nous choisissons ensemble vos 3 premières vidéos"
    },
    "Contact · coche 3": {
     "image": {
@@ -53,7 +53,7 @@
     }
    },
    "Contact · texte 3": {
-    "paragraph": "Nous vous montrons des exemples de votre métier"
+    "paragraph": "Nous vous montrerons des cas d'usages de votre métier"
    },
    "Contact · coche 4": {
     "image": {
@@ -64,7 +64,7 @@
     }
    },
    "Contact · texte 4": {
-    "paragraph": "Vous connaissez le prix dès la fin de l'échange"
+    "paragraph": "Enfin, nous choisirons la formule qui vous conviendrait le mieux"
    },
    "Contact · visage 1": {
     "image": {
@@ -91,7 +91,7 @@
     }
    },
    "Contact · preuve · texte": {
-    "paragraph": "Par les équipes de <strong>Pitchy</strong> - 13 ans de vidéo, +500 grandes entreprises."
+    "paragraph": "Par les <a href=\"https://www.pitchy.fr\" target=\"_blank\">équipes de <strong>Pitchy</strong></a> - 13 ans de vidéo, +500 grandes entreprises."
    },
    "Contact · écrire · titre": {
     "tag": "h2",

@@ -1,0 +1,238 @@
+{
+ "cle": "p-rea-26-formats",
+ "titre": "Rolling · Réalisations · 00:01 Les vidéos que nous produisons",
+ "type": "e-flexbox",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Réalisations · formats\"><e-flexbox configuration-id=\"Réalisations · formats · contenu\"><e-flexbox configuration-id=\"Réalisations · formats · en-tête\"><e-flexbox configuration-id=\"Réalisations · formats · repère\"><e-paragraph configuration-id=\"Réalisations · formats · timecode\"></e-paragraph><e-paragraph configuration-id=\"Réalisations · formats · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Réalisations · formats · titre\"></e-heading><e-paragraph configuration-id=\"Réalisations · formats · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Réalisations · formats · cartes\"><e-flexbox configuration-id=\"Réalisations · format 1\"><e-paragraph configuration-id=\"Réalisations · format 1 · article choisi\"></e-paragraph><e-flexbox configuration-id=\"Réalisations · format 1 · textes\"><e-paragraph configuration-id=\"Réalisations · format 1 · label\"></e-paragraph><e-heading configuration-id=\"Réalisations · format 1 · nom\"></e-heading><e-paragraph configuration-id=\"Réalisations · format 1 · texte\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Réalisations · format 2\"><e-paragraph configuration-id=\"Réalisations · format 2 · article choisi\"></e-paragraph><e-flexbox configuration-id=\"Réalisations · format 2 · textes\"><e-paragraph configuration-id=\"Réalisations · format 2 · label\"></e-paragraph><e-heading configuration-id=\"Réalisations · format 2 · nom\"></e-heading><e-paragraph configuration-id=\"Réalisations · format 2 · texte\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Réalisations · format 3\"><e-paragraph configuration-id=\"Réalisations · format 3 · article choisi\"></e-paragraph><e-flexbox configuration-id=\"Réalisations · format 3 · textes\"><e-paragraph configuration-id=\"Réalisations · format 3 · label\"></e-paragraph><e-heading configuration-id=\"Réalisations · format 3 · nom\"></e-heading><e-paragraph configuration-id=\"Réalisations · format 3 · texte\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Réalisations · format 4\"><e-paragraph configuration-id=\"Réalisations · format 4 · article choisi\"></e-paragraph><e-flexbox configuration-id=\"Réalisations · format 4 · textes\"><e-paragraph configuration-id=\"Réalisations · format 4 · label\"></e-paragraph><e-heading configuration-id=\"Réalisations · format 4 · nom\"></e-heading><e-paragraph configuration-id=\"Réalisations · format 4 · texte\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Réalisations · format 5\"><e-paragraph configuration-id=\"Réalisations · format 5 · article choisi\"></e-paragraph><e-flexbox configuration-id=\"Réalisations · format 5 · textes\"><e-paragraph configuration-id=\"Réalisations · format 5 · label\"></e-paragraph><e-heading configuration-id=\"Réalisations · format 5 · nom\"></e-heading><e-paragraph configuration-id=\"Réalisations · format 5 · texte\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Réalisations · format 6\"><e-paragraph configuration-id=\"Réalisations · format 6 · article choisi\"></e-paragraph><e-flexbox configuration-id=\"Réalisations · format 6 · textes\"><e-paragraph configuration-id=\"Réalisations · format 6 · label\"></e-paragraph><e-heading configuration-id=\"Réalisations · format 6 · nom\"></e-heading><e-paragraph configuration-id=\"Réalisations · format 6 · texte\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Réalisations · formats": {
+    "tag": "section"
+   },
+   "Réalisations · formats · timecode": {
+    "paragraph": "00:01"
+   },
+   "Réalisations · formats · sur-titre": {
+    "paragraph": "Nos formats"
+   },
+   "Réalisations · formats · titre": {
+    "tag": "h2",
+    "title": "Les vidéos <em>que nous produisons.</em>"
+   },
+   "Réalisations · formats · introduction": {
+    "paragraph": "Six formats qui reviennent dans nos projets. Pour chacun, un article du blog explique quand l’utiliser."
+   },
+   "Réalisations · format 1 · article choisi": {
+    "paragraph": "⟦widget:rolling-liste|contenu=articles|carte_theme=format|classe=liste-format|nombre=1|choisis_seuls=yes⟧"
+   },
+   "Réalisations · format 1 · label": {
+    "paragraph": "Format"
+   },
+   "Réalisations · format 1 · nom": {
+    "tag": "h3",
+    "title": "Vidéo corporate"
+   },
+   "Réalisations · format 1 · texte": {
+    "paragraph": "Présenter votre entreprise, un dirigeant ou un projet, en interne comme en externe."
+   },
+   "Réalisations · format 2 · article choisi": {
+    "paragraph": "⟦widget:rolling-liste|contenu=articles|carte_theme=format|classe=liste-format|nombre=1|choisis_seuls=yes⟧"
+   },
+   "Réalisations · format 2 · label": {
+    "paragraph": "Format"
+   },
+   "Réalisations · format 2 · nom": {
+    "tag": "h3",
+    "title": "Aftermovie"
+   },
+   "Réalisations · format 2 · texte": {
+    "paragraph": "Prolonger un événement et donner envie d’y revenir l’année suivante."
+   },
+   "Réalisations · format 3 · article choisi": {
+    "paragraph": "⟦widget:rolling-liste|contenu=articles|carte_theme=format|classe=liste-format|nombre=1|choisis_seuls=yes⟧"
+   },
+   "Réalisations · format 3 · label": {
+    "paragraph": "Format"
+   },
+   "Réalisations · format 3 · nom": {
+    "tag": "h3",
+    "title": "Vidéo événementielle"
+   },
+   "Réalisations · format 3 · texte": {
+    "paragraph": "Annoncer, couvrir puis résumer vos temps forts, du teaser au bilan."
+   },
+   "Réalisations · format 4 · article choisi": {
+    "paragraph": "⟦widget:rolling-liste|contenu=articles|carte_theme=format|classe=liste-format|nombre=1|choisis_seuls=yes⟧"
+   },
+   "Réalisations · format 4 · label": {
+    "paragraph": "Format"
+   },
+   "Réalisations · format 4 · nom": {
+    "tag": "h3",
+    "title": "Motion design"
+   },
+   "Réalisations · format 4 · texte": {
+    "paragraph": "Expliquer une idée complexe en une minute, sans tournage."
+   },
+   "Réalisations · format 5 · article choisi": {
+    "paragraph": "⟦widget:rolling-liste|contenu=articles|carte_theme=format|classe=liste-format|nombre=1|choisis_seuls=yes⟧"
+   },
+   "Réalisations · format 5 · label": {
+    "paragraph": "Format"
+   },
+   "Réalisations · format 5 · nom": {
+    "tag": "h3",
+    "title": "Vidéo rétrospective"
+   },
+   "Réalisations · format 5 · texte": {
+    "paragraph": "Raconter une année entière en trois minutes."
+   },
+   "Réalisations · format 6 · article choisi": {
+    "paragraph": "⟦widget:rolling-liste|contenu=articles|carte_theme=format|classe=liste-format|nombre=1|choisis_seuls=yes⟧"
+   },
+   "Réalisations · format 6 · label": {
+    "paragraph": "Format"
+   },
+   "Réalisations · format 6 · nom": {
+    "tag": "h3",
+    "title": "Module e-learning"
+   },
+   "Réalisations · format 6 · texte": {
+    "paragraph": "Former vos équipes avec des modules courts, suivis jusqu’au bout."
+   }
+  },
+  "classes": {
+   "Réalisations · formats": [
+    "section",
+    "section-suite"
+   ],
+   "Réalisations · formats · contenu": [
+    "conteneur"
+   ],
+   "Réalisations · formats · en-tête": [
+    "entete-section"
+   ],
+   "Réalisations · formats · repère": [
+    "sur-titre"
+   ],
+   "Réalisations · formats · timecode": [
+    "timecode"
+   ],
+   "Réalisations · formats · titre": [
+    "titre-md"
+   ],
+   "Réalisations · formats · introduction": [
+    "texte-intro"
+   ],
+   "Réalisations · formats · cartes": [
+    "grille-3"
+   ],
+   "Réalisations · format 1": [
+    "carte-verre",
+    "carte-format"
+   ],
+   "Réalisations · format 1 · textes": [
+    "corps-format"
+   ],
+   "Réalisations · format 1 · label": [
+    "label",
+    "label-violet"
+   ],
+   "Réalisations · format 1 · nom": [
+    "titre-xs"
+   ],
+   "Réalisations · format 1 · texte": [
+    "texte-petit"
+   ],
+   "Réalisations · format 2": [
+    "carte-verre",
+    "carte-format"
+   ],
+   "Réalisations · format 2 · textes": [
+    "corps-format"
+   ],
+   "Réalisations · format 2 · label": [
+    "label",
+    "label-violet"
+   ],
+   "Réalisations · format 2 · nom": [
+    "titre-xs"
+   ],
+   "Réalisations · format 2 · texte": [
+    "texte-petit"
+   ],
+   "Réalisations · format 3": [
+    "carte-verre",
+    "carte-format"
+   ],
+   "Réalisations · format 3 · textes": [
+    "corps-format"
+   ],
+   "Réalisations · format 3 · label": [
+    "label",
+    "label-violet"
+   ],
+   "Réalisations · format 3 · nom": [
+    "titre-xs"
+   ],
+   "Réalisations · format 3 · texte": [
+    "texte-petit"
+   ],
+   "Réalisations · format 4": [
+    "carte-verre",
+    "carte-format"
+   ],
+   "Réalisations · format 4 · textes": [
+    "corps-format"
+   ],
+   "Réalisations · format 4 · label": [
+    "label",
+    "label-violet"
+   ],
+   "Réalisations · format 4 · nom": [
+    "titre-xs"
+   ],
+   "Réalisations · format 4 · texte": [
+    "texte-petit"
+   ],
+   "Réalisations · format 5": [
+    "carte-verre",
+    "carte-format"
+   ],
+   "Réalisations · format 5 · textes": [
+    "corps-format"
+   ],
+   "Réalisations · format 5 · label": [
+    "label",
+    "label-violet"
+   ],
+   "Réalisations · format 5 · nom": [
+    "titre-xs"
+   ],
+   "Réalisations · format 5 · texte": [
+    "texte-petit"
+   ],
+   "Réalisations · format 6": [
+    "carte-verre",
+    "carte-format"
+   ],
+   "Réalisations · format 6 · textes": [
+    "corps-format"
+   ],
+   "Réalisations · format 6 · label": [
+    "label",
+    "label-violet"
+   ],
+   "Réalisations · format 6 · nom": [
+    "titre-xs"
+   ],
+   "Réalisations · format 6 · texte": [
+    "texte-petit"
+   ]
+  },
+  "style": {
+   "Réalisations · formats · contenu": "display: flex; flex-direction: column; gap: 0;",
+   "Réalisations · formats · introduction": "max-width: 820px;"
+  }
+ },
+ "brut": {}
+}

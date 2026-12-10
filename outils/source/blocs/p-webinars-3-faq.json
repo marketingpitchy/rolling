@@ -24,21 +24,21 @@
     "title": "Combien de temps durent-ils&nbsp;?"
    },
    "Webinars · FAQ · question 2 · réponse": {
-    "paragraph": "45 minutes en général, questions comprises."
+    "paragraph": "30 minutes en général, questions comprises."
    },
    "Webinars · FAQ · question 3 · titre": {
     "tag": "h3",
     "title": "Et si nous ne sommes pas disponibles le jour J&nbsp;?"
    },
    "Webinars · FAQ · question 3 · réponse": {
-    "paragraph": "Inscrivez-vous quand même&nbsp;: le replay est publié sur la page Replays après le direct. [À confirmer&nbsp;: envoi du replay aux inscrits.]"
+    "paragraph": "Inscrivez-vous quand même&nbsp;: le replay est publié sur la page Replays après le direct et est envoyé directement aux inscrits."
    },
    "Webinars · FAQ · question 4 · titre": {
     "tag": "h3",
     "title": "Faut-il installer un logiciel&nbsp;?"
    },
    "Webinars · FAQ · question 4 · réponse": {
-    "paragraph": "Non, le webinar se suit depuis votre navigateur. [À confirmer selon l'outil&nbsp;: Livestorm ou HubSpot.]"
+    "paragraph": "Non, le webinar se suit depuis votre navigateur via <a href=\"https://livestorm.co/fr\" target=\"_blank\">Livestorm</a>."
    }
   },
   "classes": {

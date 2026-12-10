@@ -95,6 +95,8 @@ class Rolling_Ressources {
 		$donnees = array(
 			'classes'      => $ids,
 			'realisations' => class_exists( 'Rolling_Widget_Liste' ) ? Rolling_Widget_Liste::liste_realisations() : array(),
+			'guides'       => class_exists( 'Rolling_Widget_Liste' ) ? Rolling_Widget_Liste::liste_choix( 'rolling_guide', 'g' ) : array(),
+			'articles'     => class_exists( 'Rolling_Widget_Liste' ) ? Rolling_Widget_Liste::liste_choix( 'post', 'a' ) : array(),
 		);
 		wp_add_inline_script( 'rolling-editeur', 'window.rollingEditeur = ' . wp_json_encode( $donnees ) . ';', 'before' );
 	}

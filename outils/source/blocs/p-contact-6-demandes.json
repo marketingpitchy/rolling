@@ -1,0 +1,199 @@
+{
+ "cle": "p-contact-6-demandes",
+ "titre": "Rolling · Contact · 00:03 Une autre demande",
+ "type": "e-flexbox",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Contact · demandes\"><e-flexbox configuration-id=\"Contact · demandes · contenu\"><e-flexbox configuration-id=\"Contact · demandes · en-tête\"><e-flexbox configuration-id=\"Contact · demandes · repère\"><e-paragraph configuration-id=\"Contact · demandes · timecode\"></e-paragraph><e-paragraph configuration-id=\"Contact · demandes · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Contact · demandes · titre\"></e-heading><e-paragraph configuration-id=\"Contact · demandes · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Contact · demandes · cartes\"><e-flexbox configuration-id=\"Contact · demande 1\"><e-heading configuration-id=\"Contact · demande 1 · titre\"></e-heading><e-paragraph configuration-id=\"Contact · demande 1 · texte\"></e-paragraph><e-flexbox configuration-id=\"Contact · demande 1 · contact\"><e-button configuration-id=\"Contact · demande 1 · lien\"></e-button><e-paragraph configuration-id=\"Contact · demande 1 · adresse\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contact · demande 2\"><e-heading configuration-id=\"Contact · demande 2 · titre\"></e-heading><e-paragraph configuration-id=\"Contact · demande 2 · texte\"></e-paragraph><e-flexbox configuration-id=\"Contact · demande 2 · contact\"><e-button configuration-id=\"Contact · demande 2 · lien\"></e-button><e-paragraph configuration-id=\"Contact · demande 2 · adresse\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contact · demande 3\"><e-heading configuration-id=\"Contact · demande 3 · titre\"></e-heading><e-paragraph configuration-id=\"Contact · demande 3 · texte\"></e-paragraph><e-flexbox configuration-id=\"Contact · demande 3 · contact\"><e-button configuration-id=\"Contact · demande 3 · lien\"></e-button><e-paragraph configuration-id=\"Contact · demande 3 · adresse\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contact · demande 4\"><e-heading configuration-id=\"Contact · demande 4 · titre\"></e-heading><e-paragraph configuration-id=\"Contact · demande 4 · texte\"></e-paragraph><e-flexbox configuration-id=\"Contact · demande 4 · contact\"><e-button configuration-id=\"Contact · demande 4 · lien\"></e-button><e-paragraph configuration-id=\"Contact · demande 4 · adresse\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Contact · demandes": {
+    "tag": "section"
+   },
+   "Contact · demandes · timecode": {
+    "paragraph": "00:03"
+   },
+   "Contact · demandes · sur-titre": {
+    "paragraph": "Autres demandes"
+   },
+   "Contact · demandes · titre": {
+    "tag": "h2",
+    "title": "Une autre demande&nbsp;? <em>Le bon contact, directement.</em>"
+   },
+   "Contact · demandes · introduction": {
+    "paragraph": "Le calendrier sert aux nouveaux projets. Pour tout le reste, voici à qui écrire."
+   },
+   "Contact · demande 1 · titre": {
+    "tag": "h3",
+    "title": "Vous êtes motion designer, cadreur ou monteur&nbsp;?"
+   },
+   "Contact · demande 1 · texte": {
+    "paragraph": "Notre réseau de talents s’agrandit. Envoyez-nous votre bande démo et vos disponibilités."
+   },
+   "Contact · demande 1 · lien": {
+    "text": "Envoyer ma candidature",
+    "link": {
+     "destination": "mailto:contact@agence-rolling.fr"
+    }
+   },
+   "Contact · demande 1 · adresse": {
+    "paragraph": "contact@agence-rolling.fr"
+   },
+   "Contact · demande 2 · titre": {
+    "tag": "h3",
+    "title": "Vous utilisez déjà Pitchy&nbsp;?"
+   },
+   "Contact · demande 2 · texte": {
+    "paragraph": "Pour une question sur la plateforme, votre compte ou votre abonnement, l’équipe Pitchy vous répond directement."
+   },
+   "Contact · demande 2 · lien": {
+    "text": "Contacter Pitchy",
+    "link": {
+     "destination": "https://www.pitchy.fr",
+     "isTargetBlank": true
+    }
+   },
+   "Contact · demande 2 · adresse": {
+    "paragraph": "pitchy.fr"
+   },
+   "Contact · demande 3 · titre": {
+    "tag": "h3",
+    "title": "Un projet en cours avec nous&nbsp;?"
+   },
+   "Contact · demande 3 · texte": {
+    "paragraph": "Votre chef de projet reste votre contact direct. Écrivez-lui, ou à l’équipe si vous ne savez pas à qui vous adresser."
+   },
+   "Contact · demande 3 · lien": {
+    "text": "Écrire à l’équipe",
+    "link": {
+     "destination": "mailto:contact@agence-rolling.fr"
+    }
+   },
+   "Contact · demande 3 · adresse": {
+    "paragraph": "contact@agence-rolling.fr"
+   },
+   "Contact · demande 4 · titre": {
+    "tag": "h3",
+    "title": "Presse, partenariat, événement&nbsp;?"
+   },
+   "Contact · demande 4 · texte": {
+    "paragraph": "Une interview, une intervention, un projet commun&nbsp;: écrivez-nous, nous revenons vers vous rapidement."
+   },
+   "Contact · demande 4 · lien": {
+    "text": "Nous écrire",
+    "link": {
+     "destination": "mailto:contact@agence-rolling.fr"
+    }
+   },
+   "Contact · demande 4 · adresse": {
+    "paragraph": "contact@agence-rolling.fr"
+   }
+  },
+  "classes": {
+   "Contact · demandes": [
+    "section",
+    "section-suite"
+   ],
+   "Contact · demandes · contenu": [
+    "conteneur"
+   ],
+   "Contact · demandes · en-tête": [
+    "entete-section"
+   ],
+   "Contact · demandes · repère": [
+    "sur-titre"
+   ],
+   "Contact · demandes · timecode": [
+    "timecode"
+   ],
+   "Contact · demandes · titre": [
+    "titre-md"
+   ],
+   "Contact · demandes · introduction": [
+    "texte-intro"
+   ],
+   "Contact · demandes · cartes": [
+    "grille-4"
+   ],
+   "Contact · demande 1": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Contact · demande 1 · titre": [
+    "titre-xs"
+   ],
+   "Contact · demande 1 · texte": [
+    "texte-petit"
+   ],
+   "Contact · demande 1 · contact": [
+    "pied-carte"
+   ],
+   "Contact · demande 1 · lien": [
+    "temoin-lien"
+   ],
+   "Contact · demande 1 · adresse": [
+    "info-doc"
+   ],
+   "Contact · demande 2": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Contact · demande 2 · titre": [
+    "titre-xs"
+   ],
+   "Contact · demande 2 · texte": [
+    "texte-petit"
+   ],
+   "Contact · demande 2 · contact": [
+    "pied-carte"
+   ],
+   "Contact · demande 2 · lien": [
+    "temoin-lien"
+   ],
+   "Contact · demande 2 · adresse": [
+    "info-doc"
+   ],
+   "Contact · demande 3": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Contact · demande 3 · titre": [
+    "titre-xs"
+   ],
+   "Contact · demande 3 · texte": [
+    "texte-petit"
+   ],
+   "Contact · demande 3 · contact": [
+    "pied-carte"
+   ],
+   "Contact · demande 3 · lien": [
+    "temoin-lien"
+   ],
+   "Contact · demande 3 · adresse": [
+    "info-doc"
+   ],
+   "Contact · demande 4": [
+    "carte-verre",
+    "carte-situation"
+   ],
+   "Contact · demande 4 · titre": [
+    "titre-xs"
+   ],
+   "Contact · demande 4 · texte": [
+    "texte-petit"
+   ],
+   "Contact · demande 4 · contact": [
+    "pied-carte"
+   ],
+   "Contact · demande 4 · lien": [
+    "temoin-lien"
+   ],
+   "Contact · demande 4 · adresse": [
+    "info-doc"
+   ]
+  },
+  "style": {
+   "Contact · demandes · contenu": "display: flex; flex-direction: column; gap: 0;",
+   "Contact · demandes · introduction": "max-width: 820px;"
+  }
+ },
+ "brut": {}
+}

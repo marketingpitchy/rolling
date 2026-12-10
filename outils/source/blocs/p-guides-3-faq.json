@@ -10,35 +10,35 @@
    },
    "Guides · FAQ · titre": {
     "tag": "h2",
-    "title": "Vos questions <em>sur nos guides.</em>"
+    "title": "Vos questions <em>sur nos guides vidéo et REX.</em>"
    },
    "Guides · FAQ · question 1 · titre": {
     "tag": "h3",
-    "title": "Les guides sont-ils gratuits&nbsp;?"
+    "title": "Les guides vidéo et les REX sont-ils gratuits&nbsp;?"
    },
    "Guides · FAQ · question 1 · réponse": {
-    "paragraph": "Oui. Laissez simplement votre adresse e-mail pour recevoir le guide."
+    "paragraph": "Tout à fait&nbsp;! Laissez simplement votre adresse e-mail pour recevoir le guide."
    },
    "Guides · FAQ · question 2 · titre": {
     "tag": "h3",
-    "title": "Que devient notre adresse e-mail&nbsp;?"
+    "title": "Pouvons-nous partager un guide avec nos équipes&nbsp;?"
    },
    "Guides · FAQ · question 2 · réponse": {
-    "paragraph": "[À confirmer&nbsp;: usage des données, désinscription.]"
+    "paragraph": "Oui, partagez-le librement en interne."
    },
    "Guides · FAQ · question 3 · titre": {
     "tag": "h3",
-    "title": "Pouvons-nous partager un guide avec nos équipes&nbsp;?"
+    "title": "Publiez-vous souvent de nouveaux guides&nbsp;?"
    },
    "Guides · FAQ · question 3 · réponse": {
-    "paragraph": "Oui, partagez-le librement en interne."
+    "paragraph": "Environ tous les mois ou deux mois."
    },
    "Guides · FAQ · question 4 · titre": {
     "tag": "h3",
-    "title": "Publiez-vous souvent de nouveaux guides&nbsp;?"
+    "title": "Qu’est-ce qu’un REX&nbsp;?"
    },
    "Guides · FAQ · question 4 · réponse": {
-    "paragraph": "[À confirmer.]"
+    "paragraph": "Un retour d’expérience&nbsp;: un client raconte son projet vidéo avec nous, du besoin de départ aux résultats. Vous y trouvez la méthode, les vidéos produites et ce que ça a changé pour ses équipes."
    }
   },
   "classes": {

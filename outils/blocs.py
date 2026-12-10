@@ -824,7 +824,7 @@ final = F('Appel final', ['section', 'section-sombre', 'section-finale', 'halo-c
     I('Final · verre cannelé', 'final-verre-cannele.webp', cls=['decor-flottant'], taille='medium_large'),
     F('Final · contenu', ['conteneur'], COLONNE + ' align-items: center; z-index: 1;', enfants=[
         H('Final · titre', 'Vos vidéos&nbsp;? Nous nous en occupons.<br><em>Sans limite.</em>', 'h2', ['titre-lg', 'titre-souligne']),
-        P('Final · texte', 'Un premier contact pour faire le point sur vos contenus et vos projets. Vous repartez avec une feuille de route vidéo et les 3&nbsp;premières vidéos à produire.', ['texte-intro'], 'margin-top: 34px; max-width: 600px;'),
+        P('Final · texte', '30 minutes pour passer en revue vos contenus et vos projets. Vous repartez avec votre stratégie vidéo et vos 3&nbsp;premières vidéos à produire.', ['texte-intro'], 'margin-top: 34px; max-width: 600px;'),
         F('Final · bouton', None, 'display: flex; justify-content: center; margin-top: 38px; padding: 0;', enfants=[
             B('Final · réserver', 'Réserver un échange', '/contact/', ['bouton-soleil']),
         ]),
@@ -954,7 +954,7 @@ carte_realisation = F('Carte réalisation', ['carte-liste'], tag='article', enfa
 # 0.7.4 : carte réalisation au format des Avant → Après de l'accueil (nom du client sur l'image, flèche vers la fiche).
 carte_exemple = F('Carte réalisation (Avant → Après)', ['carte-verre', 'carte-exemple'], lien=FICHE, enfants=[
     D('Réalisation exemple · image', ['cadre-exemple'], enfants=[
-        I('Réalisation exemple · vignette', DYN('rolling-image', image='une'), cls=['image-vignette'], taille='medium_large'),
+        I('Réalisation exemple · vignette', DYN('rolling-image', image='une'), cls=['image-vignette', 'si-image'], taille='medium_large'),
         P('Réalisation exemple · client', DYN('rolling-champ', champ='client'), ['pastille-client', 'si-client']),
         P('Réalisation exemple · sans son', 'Extrait · sans son', ['pastille-sans-son', 'si-sans-son']),
     ]),
@@ -1202,6 +1202,72 @@ carte_replay = F('Carte replay', ['carte-replay'], tag='article', enfants=[
         ]),
     ]),
 ])
+
+# 0.8.0 : dernier replay en grand (première carte de la liste Replays, réglage « Première carte à la une »).
+carte_replay_une = F('Replay en grand', ['replay-une'], tag='article', enfants=[
+    F('Replay en grand · vignette', ['vignette-video', 'vignette-lien', 'si-image'], lien=REPLAY, enfants=[
+        D('Replay en grand · cadre', ['cadre-photo', 'cadre-16-9'], enfants=[
+            I('Replay en grand · image', DYN('rolling-image', image='une'), cls=['image-couvrante'], taille='large'),
+            lecture('Replay en grand · lecture'),
+            P('Replay en grand · durée', DYN('rolling-webinar', info='timecode'), ['duree']),
+        ]),
+    ]),
+    F('Replay en grand · affiche (sans image)', ['webinar-affiche', 'affiche-replay', 'sans-image'], enfants=[
+        P('Replay en grand · affiche · jour', DYN('rolling-webinar', info='jour'), ['affiche-jour']),
+        P('Replay en grand · affiche · mois', DYN('rolling-webinar', info='mois'), ['affiche-mois-nom']),
+        P('Replay en grand · affiche · durée', DYN('rolling-webinar', info='timecode'), ['duree']),
+    ]),
+    F('Replay en grand · textes', ['corps-replay-une'], enfants=[
+        P('Replay en grand · étiquette', 'Dernier replay', ['etiquette-une']),
+        F('Replay en grand · infos', ['rangee'], enfants=[
+            P('Replay en grand · thème', DYN('rolling-terme', taxonomie='rolling_theme'), ['tag-orange', 'si-theme']),
+            P('Replay en grand · date', DYN('rolling-webinar', info='date'), ['texte-petit']),
+        ]),
+        H('Replay en grand · titre', DYN('rolling-article', info='titre'), 'h3', ['titre-xs', 'lien-titre'], lien=REPLAY),
+        P('Replay en grand · résumé', DYN('rolling-champ', champ='resume'), ['texte-petit', 'si-resume']),
+        F('Replay en grand · programme', ['programme-webinar', 'si-programme'], enfants=[
+            P('Replay en grand · programme · titre', 'Au programme', ['label', 'label-violet']),
+            W('Replay en grand · programme · liste', 'rolling-coches', champ='programme'),
+        ]),
+        B('Replay en grand · bouton', 'Voir le replay', REPLAY, ['bouton-replay']),
+        F('Replay en grand · sous le bouton', ['sous-doc'], enfants=[
+            P('Replay en grand · minutes', DYN('rolling-webinar', info='minutes'), ['info-doc']),
+            P('Replay en grand · point', '·', ['info-doc', 'si-intervenants']),
+            P('Replay en grand · avec', DYN('rolling-webinar', info='avec'), ['info-doc', 'si-intervenants']),
+        ]),
+    ]),
+])
+
+# 0.8.0 : ligne d'un guide ou d'un REX (documents choisis dans les situations de la page Guides).
+carte_guide_ligne = F('Ligne de document', ['doc-ligne'], lien=HUBSPOT, enfants=[
+    D('Ligne · vignette du guide', ['vignette-doc', 'sans-retour-experience'], enfants=[
+        I('Ligne · halo', DYN('rolling-image', image='une'), cls=['halo-doc', 'si-image'], taille='medium'),
+        I('Ligne · couverture', DYN('rolling-image', image='une'), cls=['couverture-doc', 'si-image'], taille='medium'),
+        I('Ligne · picto (sans image)', 'picto-guides.webp', cls=['picto-doc', 'sans-image'], taille='medium'),
+    ]),
+    D('Ligne · vignette du REX', ['vignette-doc', 'vignette-doc-rex', 'si-retour-experience'], enfants=[
+        I('Ligne · photo du projet', DYN('rolling-image', image='une'), cls=['photo-doc', 'si-image'], taille='medium'),
+        I('Ligne · logo du client', DYN('rolling-image', image='logo'), cls=['logo-doc', 'sans-image', 'si-logo'], taille='medium'),
+    ]),
+    F('Ligne · textes', ['textes-doc-ligne'], enfants=[
+        P('Ligne · titre', DYN('rolling-article', info='titre'), ['titre-doc-ligne']),
+        P('Ligne · type du guide', 'Guide · PDF', ['type-doc-ligne', 'sans-retour-experience']),
+        P('Ligne · type du REX', 'Retour d’expérience', ['type-doc-ligne', 'type-doc-rex', 'si-retour-experience']),
+    ]),
+])
+
+# 0.8.0 : article choisi pour un format (cartes « Les vidéos que nous produisons » de la page Réalisations).
+carte_article_format = F('Article d’un format', ['article-format'], enfants=[
+    D('Format · image', ['image-format', 'si-image'], enfants=[
+        I('Format · image de l’article', DYN('rolling-image', image='une'), cls=['image-couvrante'], taille='medium_large'),
+        P('Format · lecture', DYN('rolling-article', info='lecture_c'), ['duree-format']),
+    ]),
+    F('Format · lien', ['lien-format'], lien=FICHE, enfants=[
+        P('Format · label', 'Notre article', ['label', 'label-violet']),
+        P('Format · titre de l’article', DYN('rolling-article', info='titre'), ['titre-lien-format']),
+    ]),
+])
+
 
 def bandeau_chaine(p, style=None):
     """Bandeau « Voir la chaîne YouTube » (lien rempli dans Personnaliser ; masqué tant qu'il est vide)."""
@@ -1607,7 +1673,7 @@ def appel_milieu(nom, titre, style=None):
 
 
 rea_haut = haut_page('Réalisations · haut', 'Réalisations', [], 'Nos réalisations, <em>du contenu à la vidéo.</em>',
-                     "Articles, modules de formation, événements, lancements : voici ce que nos clients nous ont confié, et ce que notre <strong>agence vidéo</strong> en a fait. Chaque vidéo indique son contenu de départ.",
+                     "Articles, modules de formation, événements, lancements&nbsp;: voici ce que nos clients nous ont confié, et les réalisations que notre agence vidéo a produites.",
                      note='ce que nous faisons, en vrai', largeur='880px')
 rea_liste = section_liste('Réalisations · liste', [
     H('Réalisations · liste · titre masqué', 'Toutes nos réalisations vidéo', 'h2', ['texte-masque']),
@@ -1625,30 +1691,206 @@ tem_liste = section_liste('Témoignages · liste', [
 ])
 
 blog_haut = haut_page('Blog · haut', 'Le blog', ['pastille-bleue'], 'Des conseils vidéo <em>pour vos équipes.</em>',
-                      'Communication interne, RH, formation, marketing : nos méthodes pour que vos contenus soient enfin regardés.')
+                      'Communication interne, RH, formation, marketing&nbsp;: nos conseils vidéo et méthodes pour que vos contenus soient enfin regardés dans notre blog.')
 blog_liste = section_liste('Blog · liste', [
     W('Blog · cartes', 'rolling-liste', contenu='articles', classe='grille-3', filtres='category', tous='Tous les articles', texte_aucun='Aucun article dans cette catégorie.', nombre='10', premiere_une='yes', plus='yes', plus_texte='Articles suivants'),
 ])
 
-guides_haut = haut_page('Guides · haut', 'Ressources · Guides et REX', ['pastille-bleue'], 'Guides et REX, <em>à télécharger.</em>',
-                        'Méthodes, check-lists et retours d’expérience (REX) de nos clients, pour faire de la vidéo votre meilleur canal. Gratuits, prêts à partager avec vos équipes.')
+guides_haut = haut_page('Guides · haut', 'Ressources · Guides et REX', ['pastille-bleue'], 'Guides et Retours d’expérience, <em>à télécharger.</em>',
+                        'Méthodes, check-lists, guides vidéo et retours d’expérience (REX) de nos clients, pour faire de la vidéo votre meilleur canal. Gratuits, prêts à partager avec vos équipes.')
 guides_liste = section_liste('Guides · liste', [
     H('Guides · liste · titre masqué', 'Tous nos guides et REX', 'h2', ['texte-masque']),
     W('Guides · cartes', 'rolling-liste', contenu='guides', classe='grille-3', filtres='rolling_theme', texte_aucun='Aucun document sur ce thème.', tous='Tout voir', nombre='12', plus='yes', plus_texte='Voir plus'),
 ])
 
 webinars_haut = haut_page('Webinars · haut', 'Ressources · Webinars', ['pastille-bleue'], 'Nos webinars, <em>en direct avec nos équipes.</em>',
-                          '45 minutes pour voir des cas concrets, poser vos questions et repartir avec des idées de vidéos pour vos équipes.')
+                          '30 minutes pour voir des cas concrets, poser vos questions et repartir avec des idées de vidéos pour vos équipes.')
 webinars_liste = section_liste('Webinars · liste', [
     W('Webinars · prochain', 'rolling-liste', contenu='webinars', nombre='1', classe='pile', carte_theme='une', titre='Le prochain webinar'),
     W('Webinars · suivants', 'rolling-liste', contenu='webinars', decalage='1', nombre='12', classe='pile', titre='Les suivants'),
 ])
 
 replays_haut = haut_page('Replays · haut', 'Ressources · Replays', ['pastille-bleue'], 'Nos webinars, <em>à revoir quand vous voulez.</em>',
-                         'Tous nos rendez-vous en direct, disponibles en replay. Choisissez un thème, regardez à votre rythme.')
+                         'Tous nos rendez-vous en direct, disponibles en replay. Choisissez un thème, regardez nos replays à votre rythme.')
 replays_liste = section_liste('Replays · liste', [
     H('Replays · liste · titre masqué', 'Tous nos replays', 'h2', ['texte-masque']),
-    W('Replays · cartes', 'rolling-liste', contenu='replays', classe='grille-3', filtres='rolling_theme', texte_aucun='Aucun replay sur ce thème.', tous='Tous les replays', nombre='12', plus='yes', plus_texte='Voir plus de replays'),
+    W('Replays · cartes', 'rolling-liste', contenu='replays', classe='grille-3', premiere_une='yes', filtres='rolling_theme', texte_aucun='Aucun replay sur ce thème.', tous='Tous les replays', nombre='12', plus='yes', plus_texte='Voir plus de replays'),
+])
+
+
+# --------------------------------------------------------------------------------------------
+# 0.8.0 : blocs de texte des pages (maquette « Pages à compléter », validée). Un bloc entre la liste et la FAQ.
+# Textes propres à chaque page (vérifiés contre les autres blocs et le site en ligne : aucun doublon).
+# --------------------------------------------------------------------------------------------
+
+def section_texte(nom, timecode, surtitre, titre, intro, enfants):
+    """Section d'un bloc de texte : en-tête (timecode, sur-titre, H2, introduction), puis le contenu."""
+    return F(nom, ['section', 'section-suite'], tag='section', enfants=[
+        F(nom + ' · contenu', ['conteneur'], COLONNE, enfants=[
+            entete(nom, timecode, surtitre, [(titre, 'h2', ['titre-md'])], intro=intro),
+        ] + enfants),
+    ])
+
+
+def pied_section(nom, texte):
+    return F(nom + ' · bas', ['pied-section'], enfants=[
+        P(nom + ' · bas · texte', texte, ['texte-petit']),
+        B(nom + ' · bas · réserver', 'Réserver un échange', '/contact/', ['bouton-principal']),
+    ])
+
+
+# Blog : « Nos conseils vidéo, en 6 règles. » (mot-clé « conseils vidéo »). Le lien d'une règle est facultatif.
+REGLES_BLOG = [
+    ('Un message par vidéo.', 'Une idée claire vaut mieux que trois idées survolées. Trois messages&nbsp;? Faites trois vidéos courtes.',
+     'Simplifier vos messages', '/agence-motion-design-comment-simplifier-vos-messages/'),
+    ('Un brief d’une page.', 'Objectif, public, message, durée, date de diffusion. Si tout tient sur une page, la vidéo sera claire.',
+     'Les 5 points d’un bon brief', '/motion-design-brief/'),
+    ('Tout se joue au début.', 'Les premières secondes décident si l’on regarde la suite. Montrez le résultat d’abord, le logo à la fin.', None, None),
+    ('Pensez sans le son.', 'Sur les réseaux comme en open space, beaucoup de vidéos démarrent en muet. Sous-titrez toujours.', None, None),
+    ('Un format par canal.', '16:9 pour le site, 9:16 pour les stories, 1:1 ou 4:5 pour LinkedIn. Prévoyez-les dès le tournage.',
+     'Les 7 formats les plus utiles', '/quelle-video-corporate-creer-en-priorite/'),
+    ('Partez de ce que vous avez.', 'Un article, un PowerPoint ou un webinar contient déjà votre prochaine vidéo. Rien à réécrire.',
+     'Vos contenus en vidéo', '/vos-contenus-en-video-content-repurposing/'),
+]
+
+
+def carte_regle(n, titre, texte, lien_texte, lien):
+    p = 'Conseils · règle %d' % n
+    enfants = [
+        F(p + ' · haut', ['tete-regle'], enfants=[
+            I(p + ' · coche', 'coche-verre.png', cls=['coche'], taille='thumbnail'),
+            P(p + ' · numéro', 'Règle %02d' % n, ['label', 'label-violet']),
+        ]),
+        H(p + ' · titre', titre, 'h3', ['titre-xs']),
+        P(p + ' · texte', texte, ['texte-petit']),
+    ]
+    if lien:
+        enfants.append(B(p + ' · lien', lien_texte, lien, ['temoin-lien']))
+    return F(p, ['carte-verre', 'carte-regle'], enfants=enfants)
+
+
+blog_conseils = section_texte('Blog · conseils', '00:01', 'Nos règles de base', 'Nos conseils vidéo, <em>en 6 règles.</em>',
+                              'Ce que nous rappelons à chaque équipe avant un projet. Six règles simples, valables pour une vidéo comme pour cent.', [
+    F('Blog · conseils · règles', ['grille-3'], enfants=[carte_regle(n, *r) for n, r in enumerate(REGLES_BLOG, 1)]),
+    pied_section('Blog · conseils', 'Un doute sur un mot&nbsp;? <a href="/lexique-audiovisuel-les-mots-cles/">Notre lexique audiovisuel</a>'),
+])
+
+# Guides et REX : « Quel guide vidéo choisir en premier ? » : 4 situations, documents choisis dans Elementor
+# (widget Liste, « Documents choisis » ; rien d'affiché tant qu'aucun document n'est choisi).
+SITUATIONS_GUIDES = [
+    ('Vous préparez votre année.', 'Repérez les temps forts où une vidéo aura le plus d’effet, puis calez vos sujets mois par mois.'),
+    ('Vous lancez un projet.', 'Fixez l’objectif, le public et le message avant le premier rendez-vous&nbsp;: vous éviterez bien des allers-retours.'),
+    ('Vous choisissez un prestataire.', 'Freelance ou agence&nbsp;: comparez budget, délais et suivi selon la taille de votre projet.'),
+    ('Vous devez convaincre en interne.', 'Montrez à votre direction ce que d’autres grandes entreprises ont obtenu, chiffres à l’appui.'),
+]
+
+
+def carte_situation(n, titre, texte):
+    p = 'Guides · situation %d' % n
+    return F(p, ['carte-verre', 'carte-situation'], enfants=[
+        P(p + ' · numéro', 'Situation %02d' % n, ['label', 'label-violet']),
+        H(p + ' · titre', titre, 'h3', ['titre-xs']),
+        P(p + ' · texte', texte, ['texte-petit']),
+        F(p + ' · documents', ['pied-carte'], enfants=[
+            W(p + ' · documents choisis', 'rolling-liste', contenu='guides', carte_theme='ligne', classe='liste-docs', nombre='4', choisis_seuls='yes'),
+        ]),
+    ])
+
+
+guides_situations = section_texte('Guides · situations', '00:01', 'Par où commencer', 'Quel guide vidéo <em>choisir en premier&nbsp;?</em>',
+                                  'Chaque document répond à un moment précis d’un projet vidéo. Trouvez le vôtre en dix secondes.', [
+    F('Guides · situations · cartes', ['grille-4'], enfants=[carte_situation(n, *s) for n, s in enumerate(SITUATIONS_GUIDES, 1)]),
+    pied_section('Guides · situations', 'Votre cas n’est pas dans la liste&nbsp;? Posons-le à plat ensemble.'),
+])
+
+# Témoignages : « Des projets vidéo dans chaque secteur. » (rangées ; liens écrits à la main vers les cas).
+SECTEURS_TEMOIGNAGES = [
+    ('Transport', 'SNCF', 'Former des milliers de managers avec un module e-learning, sans s’écarter d’une charte très stricte.', 'Lire le cas SNCF', '/temoignages/module-e-learning-scorm-pour-sncf/'),
+    ('Distribution', 'Groupement Mousquetaires, Fnac Darty', 'Donner la parole aux équipes de terrain et faire revivre les grands rendez-vous internes.', 'Lire le cas Mousquetaires', '/temoignages/3-videos-temoignages-produites-en-3-semaines/'),
+    ('Beauté', 'L’Oréal', 'Respecter l’univers de chaque marque du groupe, même quand le délai se compte en jours.', 'Lire le cas L’Oréal', '/temoignages/4-capsules-de-marque-livrees-en-deux-semaines-pour-un-live-interne/'),
+    ('Environnement', 'Veolia', 'Présenter une nouvelle dirigeante à des équipes réparties dans le monde entier.', 'Lire le cas Veolia', '/temoignages/une-video-corporate-de-prise-de-poste-livree-en-une-semaine/'),
+    ('Assurance', 'Groupama', 'Rendre une expertise lisible par tous&nbsp;: économie, marchés, conseils, en quelques minutes.', 'Voir la vidéo Groupama', '/realisations/groupama-interview-dexpert-economie/'),
+    ('Sport', '[Nom du client]', 'Faire vivre une compétition sur les réseaux sociaux, match après match.', 'Voir la réalisation', '/realisations/promouvoir-les-matchs-et-valoriser-les-competitions-en-video/'),
+]
+
+
+def rang_secteur(n, secteur, clients, texte, lien_texte, lien):
+    p = 'Témoignages · secteur %d' % n
+    return F(p, ['rang-secteur'], enfants=[
+        F(p + ' · nom', None, COLONNE + ' padding: 0;', enfants=[
+            H(p + ' · titre', secteur, 'h3', ['nom-secteur']),
+            P(p + ' · clients', clients, ['clients-secteur']),
+        ]),
+        P(p + ' · texte', texte, ['texte-petit']),
+        B(p + ' · lien', lien_texte, lien, ['temoin-lien']),
+    ])
+
+
+tem_secteurs = section_texte('Témoignages · secteurs', '00:01', 'Leurs secteurs', 'Des projets vidéo <em>dans chaque secteur.</em>',
+                             'Grands groupes et ETI nous confient des projets très différents. Voici ce que nous faisons pour chacun.', [
+    F('Témoignages · secteurs · rangées', ['carte-verre', 'rangs-secteurs'], enfants=[rang_secteur(n, *s) for n, s in enumerate(SECTEURS_TEMOIGNAGES, 1)]),
+])
+
+# Webinars : le déroulé (4 moments, minutage à confirmer par la cliente) et les thèmes en rangées (option C).
+MOMENTS_WEBINAR = [
+    ('00:00', 'Intro.', 'Le sujet du jour, les intervenants et ce que vous allez retenir.'),
+    ('03:00', 'Inspirations &amp; bonnes pratiques.', 'Des vidéos qui ont marché chez d’autres entreprises, et ce que vos équipes peuvent en reprendre.'),
+    ('20:00', 'Rolling.', 'Quelques minutes pour voir comment notre agence vidéo produit ce type de vidéos pour ses clients.'),
+    ('24:00', 'Q&amp;A.', 'Vos questions, au micro ou par écrit. Nos intervenants répondent en direct.'),
+]
+THEMES_WEBINAR = [
+    ('IA &amp; vidéo', 'Ce que l’IA change dans la production et dans la visibilité de vos vidéos.'),
+    ('Communication interne', 'Faire passer les messages de la direction, des RH et des projets.'),
+    ('Formation', 'Des modules courts que vos équipes suivent jusqu’au bout.'),
+    ('Marketing', 'Lancements, réseaux sociaux, salons&nbsp;: plus de vidéos, plus souvent.'),
+]
+
+webinars_deroule = section_texte('Webinars · déroulé', '00:01', 'Le déroulé', 'Comment se passe <em>un webinar Rolling.</em>',
+                                 'Trente minutes construites comme un épisode&nbsp;: peu de théorie, beaucoup d’exemples.', [
+    F('Webinars · moments', ['grille-4'], enfants=[
+        F('Webinars · moment %d' % n, ['carte-verre', 'carte-moment'], enfants=[
+            P('Webinars · moment %d · timecode' % n, tc, ['tc-moment']),
+            H('Webinars · moment %d · titre' % n, titre, 'h3', ['titre-xs']),
+            P('Webinars · moment %d · texte' % n, texte, ['texte-petit']),
+        ]) for n, (tc, titre, texte) in enumerate(MOMENTS_WEBINAR, 1)
+    ]),
+    H('Webinars · thèmes · titre', 'Nos thèmes de webinars.', 'h3', ['sous-titre-section']),
+    F('Webinars · thèmes', ['carte-verre', 'rangs-themes'], enfants=[
+        F('Webinars · thème %d' % n, ['rang-theme'], enfants=[
+            P('Webinars · thème %d · numéro' % n, '%02d' % n, ['num-theme']),
+            H('Webinars · thème %d · nom' % n, '<em>%s</em>' % nom, 'h4', ['nom-theme']),
+            P('Webinars · thème %d · texte' % n, texte, ['texte-petit']),
+        ]) for n, (nom, texte) in enumerate(THEMES_WEBINAR, 1)
+    ]),
+])
+
+# Réalisations : « Les vidéos que nous produisons. » : 6 formats ; l'article de chaque format est choisi dans
+# Elementor (widget Liste, « Articles choisis » ; sans article, la carte garde son texte et un visuel en dégradé).
+FORMATS_REALISATIONS = [
+    ('Vidéo corporate', 'Présenter votre entreprise, un dirigeant ou un projet, en interne comme en externe.'),
+    ('Aftermovie', 'Prolonger un événement et donner envie d’y revenir l’année suivante.'),
+    ('Vidéo événementielle', 'Annoncer, couvrir puis résumer vos temps forts, du teaser au bilan.'),
+    ('Motion design', 'Expliquer une idée complexe en une minute, sans tournage.'),
+    ('Vidéo rétrospective', 'Raconter une année entière en trois minutes.'),
+    ('Module e-learning', 'Former vos équipes avec des modules courts, suivis jusqu’au bout.'),
+]
+
+
+def carte_format(n, nom, texte):
+    p = 'Réalisations · format %d' % n
+    return F(p, ['carte-verre', 'carte-format'], enfants=[
+        W(p + ' · article choisi', 'rolling-liste', contenu='articles', carte_theme='format', classe='liste-format', nombre='1', choisis_seuls='yes'),
+        F(p + ' · textes', ['corps-format'], enfants=[
+            P(p + ' · label', 'Format', ['label', 'label-violet']),
+            H(p + ' · nom', nom, 'h3', ['titre-xs']),
+            P(p + ' · texte', texte, ['texte-petit']),
+        ]),
+    ])
+
+
+rea_formats = section_texte('Réalisations · formats', '00:01', 'Nos formats', 'Les vidéos <em>que nous produisons.</em>',
+                            'Six formats qui reviennent dans nos projets. Pour chacun, un article du blog explique quand l’utiliser.', [
+    F('Réalisations · formats · cartes', ['grille-3'], enfants=[carte_format(n, *f) for n, f in enumerate(FORMATS_REALISATIONS, 1)]),
 ])
 
 
@@ -1902,11 +2144,10 @@ offres_faq = bloc_faq('Offres · FAQ', '00:04', "L'abonnement", 'Vos questions <
 
 
 QUESTIONS_CONTACT = [
-    ("Combien de temps dure l'échange&nbsp;?", '30 minutes, en visio. Vous choisissez le créneau dans le calendrier.'),
-    ('Faut-il préparer quelque chose&nbsp;?', 'Non. Si vous le pouvez, gardez sous la main 2 ou 3 contenus que vous aimeriez voir en vidéo : un article, un module de formation, une présentation.'),
-    ("L'échange est-il payant ou engageant&nbsp;?", "[À confirmer] Non : l'échange est gratuit et sans engagement."),
-    ('Qui sera présent de votre côté&nbsp;?', '[À confirmer] Un membre de notre équipe, chef de projet ou directeur artistique.'),
-    ("Et après l'échange&nbsp;?", 'Vous recevez votre stratégie vidéo et le prix de la formule adaptée. [À confirmer : délai de démarrage de la première vidéo.]'),
+    ('Faut-il préparer quelque chose avant de prendre contact&nbsp;?', 'Non. Si vous le pouvez, gardez sous la main 2 ou 3 contenus que vous aimeriez voir en vidéo&nbsp;: un article, un module de formation, une présentation.'),
+    ("L'échange est-il payant ou engageant&nbsp;?", "Non, l'échange est gratuit et sans engagement."),
+    ('Qui sera présent de votre côté&nbsp;?', 'Un membre de notre équipe, chef de projet ou directeur artistique.'),
+    ("Et après l'échange&nbsp;?", 'Vous serez recontacté et recevrez votre stratégie vidéo et le prix de la formule adaptée.'),
 ]
 
 contact_haut = F('Contact · échange', ['section', 'section-entete', 'entete-page', 'halos-haut'], tag='section', enfants=[
@@ -1914,14 +2155,14 @@ contact_haut = F('Contact · échange', ['section', 'section-entete', 'entete-pa
         F('Contact · textes', None, COLONNE, enfants=[
             F('Contact · pastille', ['pastille'], enfants=[P('Contact · pastille · texte', '30 minutes, sans engagement')]),
             H('Contact · titre', 'Parlons de <em>vos vidéos.</em>', 'h1', ['titre-lg'], 'margin-top: 26px;'),
-            P('Contact · introduction', 'Un premier contact pour faire le point sur vos contenus et vos projets. Vous repartez avec une feuille de route vidéo et les 3&nbsp;premières vidéos à produire.', ['texte-intro'], 'margin-top: 22px;'),
+            P('Contact · introduction', 'Un premier contact pour faire le point sur vos contenus et vos projets. Vous repartez avec votre stratégie vidéo et vos 3&nbsp;premières vidéos à produire.', ['texte-intro'], 'margin-top: 22px;'),
             H('Contact · pendant', "Pendant l'échange", 'h2', ['label'], 'margin-top: 36px;'),
             F('Contact · coches', None, 'margin-top: 14px; padding: 0;', enfants=[liste_coches('Contact', [
-                'Nous passons en revue vos contenus et vos projets', 'Nous choisissons ensemble vos 3 premières vidéos',
-                'Nous vous montrons des exemples de votre métier', "Vous connaissez le prix dès la fin de l'échange"])]),
+                'Ensemble, nous passons en revue vos contenus et vos projets', 'Puis nous choisissons ensemble vos 3 premières vidéos',
+                "Nous vous montrerons des cas d'usages de votre métier", 'Enfin, nous choisirons la formule qui vous conviendrait le mieux'])]),
             F('Contact · preuve', ['rangee'], 'margin-top: 32px;', enfants=[
                 F('Contact · visages', ['visages'], enfants=[I('Contact · visage %d' % n, 'visage-%d.jpg' % n, taille='thumbnail') for n in (1, 2, 3)]),
-                P('Contact · preuve · texte', 'Par les équipes de <strong>Pitchy</strong> - 13 ans de vidéo, +500 grandes entreprises.', ['texte-petit']),
+                P('Contact · preuve · texte', 'Par les <a href="https://www.pitchy.fr" target="_blank">équipes de <strong>Pitchy</strong></a> - 13 ans de vidéo, +500 grandes entreprises.', ['texte-petit']),
             ]),
             F('Contact · écrire', ['carte-pleine'], 'margin-top: 36px;', enfants=[
                 H('Contact · écrire · titre', 'Vous préférez écrire&nbsp;?', 'h2', ['titre-xs']),
@@ -2417,7 +2658,7 @@ landing_final = F('Landing · appel final', ['section', 'section-sombre', 'secti
     I('Landing · final · verre cannelé', 'final-verre-cannele.webp', cls=['decor-flottant'], taille='medium_large'),
     F('Landing · final · contenu', ['conteneur'], COLONNE + ' align-items: center; z-index: 1;', enfants=[
         H('Landing · final · titre', 'Vos vidéos&nbsp;? Nous nous en occupons.<br><em>Sans limite.</em>', 'h2', ['titre-lg', 'titre-souligne']),
-        P('Landing · final · texte', 'Un premier contact pour faire le point sur vos contenus et vos projets. Vous repartez avec une feuille de route vidéo et les 3&nbsp;premières vidéos à produire.', ['texte-intro'], 'margin-top: 34px; max-width: 600px;'),
+        P('Landing · final · texte', '30 minutes pour passer en revue vos contenus et vos projets. Vous repartez avec votre stratégie vidéo et vos 3&nbsp;premières vidéos à produire.', ['texte-intro'], 'margin-top: 34px; max-width: 600px;'),
         F('Landing · final · bouton', None, 'display: flex; justify-content: center; margin-top: 38px; padding: 0;', enfants=[
             B('Landing · final · réserver', 'Réserver un échange', '#landing-rdv', ['bouton-soleil']),
         ]),
@@ -2433,41 +2674,41 @@ def typo(t):
 
 FAQ_PAGES = {
     'rea': ('Vos questions <em>sur nos réalisations.</em>', [
-        ('Quels types de vidéos réalisez-vous ?', 'Motion design, tournages, interviews, démos produit, avatars et voix off, formats courts pour les réseaux. Chaque réalisation indique son contenu de départ et le format livré.'),
-        ('Pouvez-vous partir de nos contenus existants ?', "Oui, c'est notre point de départ le plus fréquent : articles, modules de formation, présentations, notes internes. Nous en tirons des vidéos courtes, prêtes à diffuser."),
-        ('Combien de temps faut-il pour produire une vidéo ?', '[À confirmer : délai moyen entre le brief et la première version.]'),
-        ('Les vidéos respectent-elles notre charte graphique ?', "Oui. Votre directeur artistique s'appuie sur votre charte (couleurs, typographies, logo) pour chaque vidéo."),
-        ('Pouvons-nous voir des vidéos de notre secteur ?', "Oui : filtrez les réalisations par métier ou par format, ou demandez-nous des exemples pendant l'échange."),
+        ('Quels types de vidéos réalisez-vous&nbsp;?', 'Motion design, tournages, interviews, démos produit, avatars IA et voix off, formats courts pour les réseaux. Toutes nos réalisations vidéo indiquent leur contenu de départ et le format livré.'),
+        ('Pouvez-vous partir de nos contenus existants pour vos réalisations&nbsp;?', "Oui, c'est notre point de départ le plus fréquent&nbsp;: articles, modules de formation, présentations, notes internes. Nous en tirons des vidéos courtes, prêtes à diffuser."),
+        ('Combien de temps faut-il pour produire une vidéo&nbsp;?', "Le temps moyen dépend de l'ampleur du projet en question, pour 1 vidéo interview avec des inserts motion cela peut prendre 1 semaine, et 1 module de formation full motion peut prendre quelques semaines. Notre expérience de +13 ans avec <a href=\"https://www.pitchy.fr\" target=\"_blank\">Pitchy Solutions</a> nous permet aujourd'hui d'être très efficaces."),
+        ('Vos réalisations vidéo respectent-elles notre charte graphique&nbsp;?', "Bien sûr&nbsp;! Votre directeur artistique s'appuie sur votre charte (couleurs, typographies, logo) pour chaque vidéo."),
+        ('Pouvons-nous voir des vidéos de notre secteur&nbsp;?', "Tout à fait, filtrez les réalisations par métier ou par format, ou demandez-nous des exemples pendant l'<a href=\"/contact/\">échange</a>."),
     ]),
-    'tem': ('Vos questions <em>sur nos clients.</em>', [
+    'tem': ('Vos questions <em>sur nos témoignages clients.</em>', [
         ('Qui sont vos clients ?', "Des équipes communication interne, RH, formation et marketing de grandes entreprises et d'ETI. Beaucoup nous connaissent depuis Pitchy."),
-        ("Pouvons-nous parler à l'un de vos clients ?", '[À confirmer : mise en relation avec un client référent.]'),
-        ('Travaillez-vous avec des entreprises de toutes tailles ?', '[À confirmer.]'),
-        ("Comment commence une collaboration ?", "Par un échange de 30 minutes. Nous définissons ensemble votre stratégie vidéo de l'année et vos 3 premières vidéos."),
+        ('Travaillez-vous avec des entreprises de toutes tailles&nbsp;?', 'Nous travaillons principalement avec des ETI et grands groupes.'),
+        ("Comment commence une collaboration&nbsp;?", "Par un <a href=\"/contact/\">échange de 30 minutes</a>. Nous définissons ensemble votre stratégie vidéo de l'année et vos 3 premières vidéos."),
     ]),
-    'blog': ('Vos questions <em>sur le blog.</em>', [
+    'blog': ('Vos questions <em>sur le blog et nos conseils vidéo.</em>', [
+        ('Par où commencer quand vous débutez en vidéo&nbsp;?', 'Choisissez un seul message et un seul public, écrivez un brief d’une page, puis partez d’un contenu que vous avez déjà. Nos 6 règles résument l’essentiel&nbsp;: chaque article du blog en détaille une.'),
         ("À qui s'adressent vos articles ?", "Aux équipes communication interne, RH, formation et marketing qui veulent faire plus de vidéos, sans y passer leurs journées."),
-        ('Pouvons-nous reprendre vos conseils dans nos équipes ?', "Oui, c'est fait pour. Citez simplement la source."),
-        ('À quel rythme publiez-vous ?', '[À confirmer : rythme de publication.]'),
-        ('Pouvons-nous vous proposer un sujet ?', 'Oui : écrivez-nous depuis la page Contact.'),
+        ('Pouvons-nous reprendre vos conseils vidéo dans nos équipes&nbsp;?', "C'est fait pour&nbsp;! Citez simplement la source."),
+        ('À quel rythme publiez-vous&nbsp;?', 'Nous publions environ chaque semaine.'),
+        ('Pouvons-nous vous proposer un sujet&nbsp;?', 'Oui&nbsp;: écrivez-nous depuis la page <a href="/contact/">Contact</a> ou écrivez-nous à cet e-mail&nbsp;: <a href="mailto:contact@agence-rolling.fr">contact@agence-rolling.fr</a>.'),
     ]),
-    'guides': ('Vos questions <em>sur nos guides.</em>', [
-        ('Les guides sont-ils gratuits ?', 'Oui. Laissez simplement votre adresse e-mail pour recevoir le guide.'),
-        ('Que devient notre adresse e-mail ?', '[À confirmer : usage des données, désinscription.]'),
+    'guides': ('Vos questions <em>sur nos guides vidéo et REX.</em>', [
+        ('Les guides vidéo et les REX sont-ils gratuits&nbsp;?', 'Tout à fait&nbsp;! Laissez simplement votre adresse e-mail pour recevoir le guide.'),
         ('Pouvons-nous partager un guide avec nos équipes ?', 'Oui, partagez-le librement en interne.'),
-        ('Publiez-vous souvent de nouveaux guides ?', '[À confirmer.]'),
+        ('Publiez-vous souvent de nouveaux guides&nbsp;?', 'Environ tous les mois ou deux mois.'),
+        ('Qu’est-ce qu’un REX&nbsp;?', 'Un retour d’expérience&nbsp;: un client raconte son projet vidéo avec nous, du besoin de départ aux résultats. Vous y trouvez la méthode, les vidéos produites et ce que ça a changé pour ses équipes.'),
     ]),
     'webinars': ('Vos questions <em>sur nos webinars.</em>', [
         ('Les webinars sont-ils gratuits ?', "Oui, il suffit de s'inscrire."),
-        ('Combien de temps durent-ils ?', '45 minutes en général, questions comprises.'),
-        ('Et si nous ne sommes pas disponibles le jour J ?', 'Inscrivez-vous quand même : le replay est publié sur la page Replays après le direct. [À confirmer : envoi du replay aux inscrits.]'),
-        ('Faut-il installer un logiciel ?', "Non, le webinar se suit depuis votre navigateur. [À confirmer selon l'outil : Livestorm ou HubSpot.]"),
+        ('Combien de temps durent-ils&nbsp;?', '30 minutes en général, questions comprises.'),
+        ('Et si nous ne sommes pas disponibles le jour J&nbsp;?', 'Inscrivez-vous quand même&nbsp;: le replay est publié sur la page Replays après le direct et est envoyé directement aux inscrits.'),
+        ('Faut-il installer un logiciel&nbsp;?', 'Non, le webinar se suit depuis votre navigateur via <a href="https://livestorm.co/fr" target="_blank">Livestorm</a>.'),
     ]),
     'replays': ('Vos questions <em>sur nos replays.</em>', [
         ('Les replays sont-ils gratuits ?', 'Oui.'),
-        ('Combien de temps restent-ils en ligne ?', '[À confirmer.]'),
-        ('Pouvons-nous poser une question sur un replay ?', 'Oui : réservez un échange, nous y répondons avec plaisir.'),
-        ('Comment être prévenus des prochains webinars ?', '[À confirmer : newsletter ou page Webinars.]'),
+        ('Combien de temps restent-ils en ligne&nbsp;?', 'Pas de date de fin&nbsp;!'),
+        ('Pouvons-nous poser une question sur un replay&nbsp;?', 'Oui&nbsp;: <a href="/contact/">réservez un échange</a>, nous y répondons avec plaisir.'),
+        ('Comment être prévenus des prochains webinars&nbsp;?', 'Soyez abonnés à notre newsletter La lettre Rolling ou rendez-vous sur notre page <a href="/webinars/">Webinars</a>.'),
     ]),
     'agence': ('Vos questions <em>sur Rolling.</em>', [
         ('Quel est le lien entre Rolling et Pitchy ?', 'Rolling est née chez Pitchy, avec les mêmes fondateurs. Pitchy équipe les équipes qui créent leurs vidéos elles-mêmes ; Rolling produit pour celles qui veulent déléguer.'),
@@ -2671,12 +2912,43 @@ contenu_final = F('Contenu · appel final', ['section', 'section-sombre', 'secti
     ]),
 ])
 
+# Contact : « Une autre demande ? » (option A) : à qui écrire pour tout ce qui n'est pas un nouveau projet.
+DEMANDES_CONTACT = [
+    ('Vous êtes motion designer, cadreur ou monteur&nbsp;?', 'Notre réseau de talents s’agrandit. Envoyez-nous votre bande démo et vos disponibilités.',
+     'Envoyer ma candidature', 'mailto:contact@agence-rolling.fr', 'contact@agence-rolling.fr', False),
+    ('Vous utilisez déjà Pitchy&nbsp;?', 'Pour une question sur la plateforme, votre compte ou votre abonnement, l’équipe Pitchy vous répond directement.',
+     'Contacter Pitchy', 'https://www.pitchy.fr', 'pitchy.fr', True),
+    ('Un projet en cours avec nous&nbsp;?', 'Votre chef de projet reste votre contact direct. Écrivez-lui, ou à l’équipe si vous ne savez pas à qui vous adresser.',
+     'Écrire à l’équipe', 'mailto:contact@agence-rolling.fr', 'contact@agence-rolling.fr', False),
+    ('Presse, partenariat, événement&nbsp;?', 'Une interview, une intervention, un projet commun&nbsp;: écrivez-nous, nous revenons vers vous rapidement.',
+     'Nous écrire', 'mailto:contact@agence-rolling.fr', 'contact@agence-rolling.fr', False),
+]
+
+
+def carte_demande(n, titre, texte, lien_texte, lien, adresse, onglet):
+    p = 'Contact · demande %d' % n
+    return F(p, ['carte-verre', 'carte-situation'], enfants=[
+        H(p + ' · titre', titre, 'h3', ['titre-xs']),
+        P(p + ' · texte', texte, ['texte-petit']),
+        F(p + ' · contact', ['pied-carte'], enfants=[
+            B(p + ' · lien', lien_texte, lien, ['temoin-lien'], onglet=onglet),
+            P(p + ' · adresse', adresse, ['info-doc']),
+        ]),
+    ])
+
+
+contact_demandes = section_texte('Contact · demandes', '00:03', 'Autres demandes', 'Une autre demande&nbsp;? <em>Le bon contact, directement.</em>',
+                                 'Le calendrier sert aux nouveaux projets. Pour tout le reste, voici à qui écrire.', [
+    F('Contact · demandes · cartes', ['grille-4'], enfants=[carte_demande(n, *d) for n, d in enumerate(DEMANDES_CONTACT, 1)]),
+])
+
+
 PAGES = [
-    ('Réalisations', [('p-rea-1-haut', 'Haut de page', rea_haut), ('p-rea-2-liste', 'Liste', rea_liste), ('p-rea-25-youtube', 'Bandeau YouTube', rea_youtube), ('p-rea-3-faq', 'FAQ', FAQ_BLOCS['rea'])]),
-    ('Témoignages', [('p-tem-1-haut', 'Haut de page', tem_haut), ('p-tem-2-liste', 'Liste', tem_liste), ('p-tem-3-faq', 'FAQ', FAQ_BLOCS['tem'])]),
-    ('Blog', [('p-blog-1-haut', 'Haut de page', blog_haut), ('p-blog-2-liste', 'Liste', blog_liste), ('p-blog-3-faq', 'FAQ', FAQ_BLOCS['blog'])]),
-    ('Guides', [('p-guides-1-haut', 'Haut de page', guides_haut), ('p-guides-2-liste', 'Liste', guides_liste), ('p-guides-25-newsletter', 'Newsletter', section_newsletter('Guides · newsletter')), ('p-guides-3-faq', 'FAQ', FAQ_BLOCS['guides'])]),
-    ('Webinars', [('p-webinars-1-haut', 'Haut de page', webinars_haut), ('p-webinars-2-liste', 'Liste', webinars_liste), ('p-webinars-25-newsletter', 'Newsletter', section_newsletter('Webinars · newsletter')), ('p-webinars-3-faq', 'FAQ', FAQ_BLOCS['webinars'])]),
+    ('Réalisations', [('p-rea-1-haut', 'Haut de page', rea_haut), ('p-rea-2-liste', 'Liste', rea_liste), ('p-rea-25-youtube', 'Bandeau YouTube', rea_youtube), ('p-rea-26-formats', '00:01 Les vidéos que nous produisons', rea_formats), ('p-rea-3-faq', 'FAQ', FAQ_BLOCS['rea'])]),
+    ('Témoignages', [('p-tem-1-haut', 'Haut de page', tem_haut), ('p-tem-2-liste', 'Liste', tem_liste), ('p-tem-25-secteurs', '00:01 Des projets vidéo dans chaque secteur', tem_secteurs), ('p-tem-3-faq', 'FAQ', FAQ_BLOCS['tem'])]),
+    ('Blog', [('p-blog-1-haut', 'Haut de page', blog_haut), ('p-blog-2-liste', 'Liste', blog_liste), ('p-blog-25-conseils', '00:01 Nos conseils vidéo, en 6 règles', blog_conseils), ('p-blog-3-faq', 'FAQ', FAQ_BLOCS['blog'])]),
+    ('Guides', [('p-guides-1-haut', 'Haut de page', guides_haut), ('p-guides-2-liste', 'Liste', guides_liste), ('p-guides-22-situations', '00:01 Quel guide vidéo choisir en premier', guides_situations), ('p-guides-25-newsletter', 'Newsletter', section_newsletter('Guides · newsletter')), ('p-guides-3-faq', 'FAQ', FAQ_BLOCS['guides'])]),
+    ('Webinars', [('p-webinars-1-haut', 'Haut de page', webinars_haut), ('p-webinars-2-liste', 'Liste', webinars_liste), ('p-webinars-22-deroule', '00:01 Le déroulé et les thèmes', webinars_deroule), ('p-webinars-25-newsletter', 'Newsletter', section_newsletter('Webinars · newsletter')), ('p-webinars-3-faq', 'FAQ', FAQ_BLOCS['webinars'])]),
     ('Replays', [('p-replays-1-haut', 'Haut de page', replays_haut), ('p-replays-2-liste', 'Liste', replays_liste), ('p-replays-25-newsletter', 'Newsletter', section_newsletter('Replays · newsletter')), ('p-replays-3-faq', 'FAQ', FAQ_BLOCS['replays'])]),
     ('Offres', [('p-offres-1-haut', 'Haut de page', offres_haut), ('p-offres-2-formules', '00:01 Les formules', offres_tableau),
                 ('p-offres-3-tournage', '00:02 Création + Tournage', offres_ajout), ('p-offres-4-ensuite', '00:03 Et ensuite', offres_ensuite),
@@ -2691,7 +2963,8 @@ PAGES = [
                  ('p-landing-4-preuve', '00:07 Née chez Pitchy (preuve sociale)', landing_preuve), ('p-landing-6-objections', '00:08 Vos questions', landing_objections),
                  ('p-landing-7-final', 'Appel final', landing_final)]),
     ('Contact', [('p-contact-1-echange', "L'échange et le calendrier", contact_haut), ('p-contact-2-formules', 'Rappel des formules', contact_offres), ('p-contact-3-faq', "FAQ de l'échange", contact_faq),
-                 ('p-contact-4-showreel', '00:01 Le showreel et les citations', contact_showreel), ('p-contact-5-realisations', '00:02 Chiffres et dernières réalisations', contact_realisations)]),
+                 ('p-contact-4-showreel', '00:01 Le showreel et les citations', contact_showreel), ('p-contact-5-realisations', '00:02 Chiffres et dernières réalisations', contact_realisations),
+                 ('p-contact-6-demandes', '00:03 Une autre demande', contact_demandes)]),
     ('Du contenu à la vidéo', [('p-contenu-01-haut', 'Haut de page', contenu_haut), ('p-contenu-02-types', '00:01 Ce que nous transformons', contenu_types),
                                ('p-contenu-03-schema', '00:02 Un document, plusieurs vidéos', contenu_schema), ('p-contenu-04-methode', '00:03 La méthode', contenu_methode),
                                ('p-contenu-05-cas', '00:04 Un cas client', contenu_cas), ('p-contenu-06-exemples', '00:05 Avant → Après et prix', contenu_exemples),
@@ -2730,6 +3003,9 @@ MODELES_SITE = [
     ('c11-encart-article', 'Rolling · Encart au milieu des articles', encart_article, 'post'),
     ('c12-carte-bulle', 'Rolling · Bulle de citation (autour du showreel)', carte_bulle, 'rolling_temoignage'),
     ('c14-carte-exemple', 'Rolling · Carte réalisation façon Avant → Après (page Contact)', carte_exemple, 'rolling_realisation'),
+    ('c15-carte-guide-ligne', 'Rolling · Carte guide et REX en ligne (documents choisis)', carte_guide_ligne, 'rolling_guide'),
+    ('c16-carte-article-format', 'Rolling · Article d’un format (page Réalisations)', carte_article_format, 'post'),
+    ('c17-carte-replay-une', 'Rolling · Dernier replay en grand', carte_replay_une, 'rolling_webinar'),
     ('c13-bandeau-newsletter', 'Rolling · Encart newsletter (glissé dans la liste du blog)', encart_newsletter, ''),
     ('f1-fiche-realisation', 'Rolling · Fiche réalisation', fiche_realisation, 'rolling_realisation'),
     ('f2-fiche-temoignage', 'Rolling · Fiche témoignage', fiche_temoignage, 'rolling_temoignage'),

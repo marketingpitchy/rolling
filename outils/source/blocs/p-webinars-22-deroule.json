@@ -1,0 +1,249 @@
+{
+ "cle": "p-webinars-22-deroule",
+ "titre": "Rolling · Webinars · 00:01 Le déroulé et les thèmes",
+ "type": "e-flexbox",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Webinars · déroulé\"><e-flexbox configuration-id=\"Webinars · déroulé · contenu\"><e-flexbox configuration-id=\"Webinars · déroulé · en-tête\"><e-flexbox configuration-id=\"Webinars · déroulé · repère\"><e-paragraph configuration-id=\"Webinars · déroulé · timecode\"></e-paragraph><e-paragraph configuration-id=\"Webinars · déroulé · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Webinars · déroulé · titre\"></e-heading><e-paragraph configuration-id=\"Webinars · déroulé · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Webinars · moments\"><e-flexbox configuration-id=\"Webinars · moment 1\"><e-paragraph configuration-id=\"Webinars · moment 1 · timecode\"></e-paragraph><e-heading configuration-id=\"Webinars · moment 1 · titre\"></e-heading><e-paragraph configuration-id=\"Webinars · moment 1 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Webinars · moment 2\"><e-paragraph configuration-id=\"Webinars · moment 2 · timecode\"></e-paragraph><e-heading configuration-id=\"Webinars · moment 2 · titre\"></e-heading><e-paragraph configuration-id=\"Webinars · moment 2 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Webinars · moment 3\"><e-paragraph configuration-id=\"Webinars · moment 3 · timecode\"></e-paragraph><e-heading configuration-id=\"Webinars · moment 3 · titre\"></e-heading><e-paragraph configuration-id=\"Webinars · moment 3 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Webinars · moment 4\"><e-paragraph configuration-id=\"Webinars · moment 4 · timecode\"></e-paragraph><e-heading configuration-id=\"Webinars · moment 4 · titre\"></e-heading><e-paragraph configuration-id=\"Webinars · moment 4 · texte\"></e-paragraph></e-flexbox></e-flexbox><e-heading configuration-id=\"Webinars · thèmes · titre\"></e-heading><e-flexbox configuration-id=\"Webinars · thèmes\"><e-flexbox configuration-id=\"Webinars · thème 1\"><e-paragraph configuration-id=\"Webinars · thème 1 · numéro\"></e-paragraph><e-heading configuration-id=\"Webinars · thème 1 · nom\"></e-heading><e-paragraph configuration-id=\"Webinars · thème 1 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Webinars · thème 2\"><e-paragraph configuration-id=\"Webinars · thème 2 · numéro\"></e-paragraph><e-heading configuration-id=\"Webinars · thème 2 · nom\"></e-heading><e-paragraph configuration-id=\"Webinars · thème 2 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Webinars · thème 3\"><e-paragraph configuration-id=\"Webinars · thème 3 · numéro\"></e-paragraph><e-heading configuration-id=\"Webinars · thème 3 · nom\"></e-heading><e-paragraph configuration-id=\"Webinars · thème 3 · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Webinars · thème 4\"><e-paragraph configuration-id=\"Webinars · thème 4 · numéro\"></e-paragraph><e-heading configuration-id=\"Webinars · thème 4 · nom\"></e-heading><e-paragraph configuration-id=\"Webinars · thème 4 · texte\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Webinars · déroulé": {
+    "tag": "section"
+   },
+   "Webinars · déroulé · timecode": {
+    "paragraph": "00:01"
+   },
+   "Webinars · déroulé · sur-titre": {
+    "paragraph": "Le déroulé"
+   },
+   "Webinars · déroulé · titre": {
+    "tag": "h2",
+    "title": "Comment se passe <em>un webinar Rolling.</em>"
+   },
+   "Webinars · déroulé · introduction": {
+    "paragraph": "Trente minutes construites comme un épisode&nbsp;: peu de théorie, beaucoup d’exemples."
+   },
+   "Webinars · moment 1 · timecode": {
+    "paragraph": "00:00"
+   },
+   "Webinars · moment 1 · titre": {
+    "tag": "h3",
+    "title": "Intro."
+   },
+   "Webinars · moment 1 · texte": {
+    "paragraph": "Le sujet du jour, les intervenants et ce que vous allez retenir."
+   },
+   "Webinars · moment 2 · timecode": {
+    "paragraph": "03:00"
+   },
+   "Webinars · moment 2 · titre": {
+    "tag": "h3",
+    "title": "Inspirations &amp; bonnes pratiques."
+   },
+   "Webinars · moment 2 · texte": {
+    "paragraph": "Des vidéos qui ont marché chez d’autres entreprises, et ce que vos équipes peuvent en reprendre."
+   },
+   "Webinars · moment 3 · timecode": {
+    "paragraph": "20:00"
+   },
+   "Webinars · moment 3 · titre": {
+    "tag": "h3",
+    "title": "Rolling."
+   },
+   "Webinars · moment 3 · texte": {
+    "paragraph": "Quelques minutes pour voir comment notre agence vidéo produit ce type de vidéos pour ses clients."
+   },
+   "Webinars · moment 4 · timecode": {
+    "paragraph": "24:00"
+   },
+   "Webinars · moment 4 · titre": {
+    "tag": "h3",
+    "title": "Q&amp;A."
+   },
+   "Webinars · moment 4 · texte": {
+    "paragraph": "Vos questions, au micro ou par écrit. Nos intervenants répondent en direct."
+   },
+   "Webinars · thèmes · titre": {
+    "tag": "h3",
+    "title": "Nos thèmes de webinars."
+   },
+   "Webinars · thème 1 · numéro": {
+    "paragraph": "01"
+   },
+   "Webinars · thème 1 · nom": {
+    "tag": "h4",
+    "title": "<em>IA &amp; vidéo</em>"
+   },
+   "Webinars · thème 1 · texte": {
+    "paragraph": "Ce que l’IA change dans la production et dans la visibilité de vos vidéos."
+   },
+   "Webinars · thème 2 · numéro": {
+    "paragraph": "02"
+   },
+   "Webinars · thème 2 · nom": {
+    "tag": "h4",
+    "title": "<em>Communication interne</em>"
+   },
+   "Webinars · thème 2 · texte": {
+    "paragraph": "Faire passer les messages de la direction, des RH et des projets."
+   },
+   "Webinars · thème 3 · numéro": {
+    "paragraph": "03"
+   },
+   "Webinars · thème 3 · nom": {
+    "tag": "h4",
+    "title": "<em>Formation</em>"
+   },
+   "Webinars · thème 3 · texte": {
+    "paragraph": "Des modules courts que vos équipes suivent jusqu’au bout."
+   },
+   "Webinars · thème 4 · numéro": {
+    "paragraph": "04"
+   },
+   "Webinars · thème 4 · nom": {
+    "tag": "h4",
+    "title": "<em>Marketing</em>"
+   },
+   "Webinars · thème 4 · texte": {
+    "paragraph": "Lancements, réseaux sociaux, salons&nbsp;: plus de vidéos, plus souvent."
+   }
+  },
+  "classes": {
+   "Webinars · déroulé": [
+    "section",
+    "section-suite"
+   ],
+   "Webinars · déroulé · contenu": [
+    "conteneur"
+   ],
+   "Webinars · déroulé · en-tête": [
+    "entete-section"
+   ],
+   "Webinars · déroulé · repère": [
+    "sur-titre"
+   ],
+   "Webinars · déroulé · timecode": [
+    "timecode"
+   ],
+   "Webinars · déroulé · titre": [
+    "titre-md"
+   ],
+   "Webinars · déroulé · introduction": [
+    "texte-intro"
+   ],
+   "Webinars · moments": [
+    "grille-4"
+   ],
+   "Webinars · moment 1": [
+    "carte-verre",
+    "carte-moment"
+   ],
+   "Webinars · moment 1 · timecode": [
+    "tc-moment"
+   ],
+   "Webinars · moment 1 · titre": [
+    "titre-xs"
+   ],
+   "Webinars · moment 1 · texte": [
+    "texte-petit"
+   ],
+   "Webinars · moment 2": [
+    "carte-verre",
+    "carte-moment"
+   ],
+   "Webinars · moment 2 · timecode": [
+    "tc-moment"
+   ],
+   "Webinars · moment 2 · titre": [
+    "titre-xs"
+   ],
+   "Webinars · moment 2 · texte": [
+    "texte-petit"
+   ],
+   "Webinars · moment 3": [
+    "carte-verre",
+    "carte-moment"
+   ],
+   "Webinars · moment 3 · timecode": [
+    "tc-moment"
+   ],
+   "Webinars · moment 3 · titre": [
+    "titre-xs"
+   ],
+   "Webinars · moment 3 · texte": [
+    "texte-petit"
+   ],
+   "Webinars · moment 4": [
+    "carte-verre",
+    "carte-moment"
+   ],
+   "Webinars · moment 4 · timecode": [
+    "tc-moment"
+   ],
+   "Webinars · moment 4 · titre": [
+    "titre-xs"
+   ],
+   "Webinars · moment 4 · texte": [
+    "texte-petit"
+   ],
+   "Webinars · thèmes · titre": [
+    "sous-titre-section"
+   ],
+   "Webinars · thèmes": [
+    "carte-verre",
+    "rangs-themes"
+   ],
+   "Webinars · thème 1": [
+    "rang-theme"
+   ],
+   "Webinars · thème 1 · numéro": [
+    "num-theme"
+   ],
+   "Webinars · thème 1 · nom": [
+    "nom-theme"
+   ],
+   "Webinars · thème 1 · texte": [
+    "texte-petit"
+   ],
+   "Webinars · thème 2": [
+    "rang-theme"
+   ],
+   "Webinars · thème 2 · numéro": [
+    "num-theme"
+   ],
+   "Webinars · thème 2 · nom": [
+    "nom-theme"
+   ],
+   "Webinars · thème 2 · texte": [
+    "texte-petit"
+   ],
+   "Webinars · thème 3": [
+    "rang-theme"
+   ],
+   "Webinars · thème 3 · numéro": [
+    "num-theme"
+   ],
+   "Webinars · thème 3 · nom": [
+    "nom-theme"
+   ],
+   "Webinars · thème 3 · texte": [
+    "texte-petit"
+   ],
+   "Webinars · thème 4": [
+    "rang-theme"
+   ],
+   "Webinars · thème 4 · numéro": [
+    "num-theme"
+   ],
+   "Webinars · thème 4 · nom": [
+    "nom-theme"
+   ],
+   "Webinars · thème 4 · texte": [
+    "texte-petit"
+   ]
+  },
+  "style": {
+   "Webinars · déroulé · contenu": "display: flex; flex-direction: column; gap: 0;",
+   "Webinars · déroulé · introduction": "max-width: 820px;"
+  }
+ },
+ "brut": {}
+}

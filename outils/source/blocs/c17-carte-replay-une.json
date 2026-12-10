@@ -1,0 +1,175 @@
+{
+ "cle": "c17-carte-replay-une",
+ "titre": "Rolling · Dernier replay en grand",
+ "type": "e-flexbox",
+ "apercu": "rolling_webinar",
+ "composition": {
+  "xml_structure": "<e-flexbox configuration-id=\"Replay en grand\"><e-flexbox configuration-id=\"Replay en grand · vignette\"><e-div-block configuration-id=\"Replay en grand · cadre\"><e-image configuration-id=\"Replay en grand · image\"></e-image><e-image configuration-id=\"Replay en grand · lecture\"></e-image><e-paragraph configuration-id=\"Replay en grand · durée\"></e-paragraph></e-div-block></e-flexbox><e-flexbox configuration-id=\"Replay en grand · affiche (sans image)\"><e-paragraph configuration-id=\"Replay en grand · affiche · jour\"></e-paragraph><e-paragraph configuration-id=\"Replay en grand · affiche · mois\"></e-paragraph><e-paragraph configuration-id=\"Replay en grand · affiche · durée\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Replay en grand · textes\"><e-paragraph configuration-id=\"Replay en grand · étiquette\"></e-paragraph><e-flexbox configuration-id=\"Replay en grand · infos\"><e-paragraph configuration-id=\"Replay en grand · thème\"></e-paragraph><e-paragraph configuration-id=\"Replay en grand · date\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Replay en grand · titre\"></e-heading><e-paragraph configuration-id=\"Replay en grand · résumé\"></e-paragraph><e-flexbox configuration-id=\"Replay en grand · programme\"><e-paragraph configuration-id=\"Replay en grand · programme · titre\"></e-paragraph><e-paragraph configuration-id=\"Replay en grand · programme · liste\"></e-paragraph></e-flexbox><e-button configuration-id=\"Replay en grand · bouton\"></e-button><e-flexbox configuration-id=\"Replay en grand · sous le bouton\"><e-paragraph configuration-id=\"Replay en grand · minutes\"></e-paragraph><e-paragraph configuration-id=\"Replay en grand · point\"></e-paragraph><e-paragraph configuration-id=\"Replay en grand · avec\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox>",
+  "element_config": {
+   "Replay en grand": {
+    "tag": "article"
+   },
+   "Replay en grand · vignette": {
+    "link": {
+     "destination": "⟦rolling-lien|lien=replay⟧"
+    }
+   },
+   "Replay en grand · image": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "large"
+    }
+   },
+   "Replay en grand · lecture": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/bouton-lecture.png"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Replay en grand · durée": {
+    "paragraph": "⟦rolling-webinar|info=timecode⟧"
+   },
+   "Replay en grand · affiche · jour": {
+    "paragraph": "⟦rolling-webinar|info=jour⟧"
+   },
+   "Replay en grand · affiche · mois": {
+    "paragraph": "⟦rolling-webinar|info=mois⟧"
+   },
+   "Replay en grand · affiche · durée": {
+    "paragraph": "⟦rolling-webinar|info=timecode⟧"
+   },
+   "Replay en grand · étiquette": {
+    "paragraph": "Dernier replay"
+   },
+   "Replay en grand · thème": {
+    "paragraph": "⟦rolling-terme|taxonomie=rolling_theme⟧"
+   },
+   "Replay en grand · date": {
+    "paragraph": "⟦rolling-webinar|info=date⟧"
+   },
+   "Replay en grand · titre": {
+    "tag": "h3",
+    "title": "⟦rolling-article|info=titre⟧",
+    "link": {
+     "destination": "⟦rolling-lien|lien=replay⟧"
+    }
+   },
+   "Replay en grand · résumé": {
+    "paragraph": "⟦rolling-champ|champ=resume⟧"
+   },
+   "Replay en grand · programme · titre": {
+    "paragraph": "Au programme"
+   },
+   "Replay en grand · programme · liste": {
+    "paragraph": "⟦widget:rolling-coches|champ=programme⟧"
+   },
+   "Replay en grand · bouton": {
+    "text": "Voir le replay",
+    "link": {
+     "destination": "⟦rolling-lien|lien=replay⟧"
+    }
+   },
+   "Replay en grand · minutes": {
+    "paragraph": "⟦rolling-webinar|info=minutes⟧"
+   },
+   "Replay en grand · point": {
+    "paragraph": "·"
+   },
+   "Replay en grand · avec": {
+    "paragraph": "⟦rolling-webinar|info=avec⟧"
+   }
+  },
+  "classes": {
+   "Replay en grand": [
+    "replay-une"
+   ],
+   "Replay en grand · vignette": [
+    "vignette-video",
+    "vignette-lien",
+    "si-image"
+   ],
+   "Replay en grand · cadre": [
+    "cadre-photo",
+    "cadre-16-9"
+   ],
+   "Replay en grand · image": [
+    "image-couvrante"
+   ],
+   "Replay en grand · lecture": [
+    "bouton-lecture"
+   ],
+   "Replay en grand · durée": [
+    "duree"
+   ],
+   "Replay en grand · affiche (sans image)": [
+    "webinar-affiche",
+    "affiche-replay",
+    "sans-image"
+   ],
+   "Replay en grand · affiche · jour": [
+    "affiche-jour"
+   ],
+   "Replay en grand · affiche · mois": [
+    "affiche-mois-nom"
+   ],
+   "Replay en grand · affiche · durée": [
+    "duree"
+   ],
+   "Replay en grand · textes": [
+    "corps-replay-une"
+   ],
+   "Replay en grand · étiquette": [
+    "etiquette-une"
+   ],
+   "Replay en grand · infos": [
+    "rangee"
+   ],
+   "Replay en grand · thème": [
+    "tag-orange",
+    "si-theme"
+   ],
+   "Replay en grand · date": [
+    "texte-petit"
+   ],
+   "Replay en grand · titre": [
+    "titre-xs",
+    "lien-titre"
+   ],
+   "Replay en grand · résumé": [
+    "texte-petit",
+    "si-resume"
+   ],
+   "Replay en grand · programme": [
+    "programme-webinar",
+    "si-programme"
+   ],
+   "Replay en grand · programme · titre": [
+    "label",
+    "label-violet"
+   ],
+   "Replay en grand · bouton": [
+    "bouton-replay"
+   ],
+   "Replay en grand · sous le bouton": [
+    "sous-doc"
+   ],
+   "Replay en grand · minutes": [
+    "info-doc"
+   ],
+   "Replay en grand · point": [
+    "info-doc",
+    "si-intervenants"
+   ],
+   "Replay en grand · avec": [
+    "info-doc",
+    "si-intervenants"
+   ]
+  },
+  "style": {}
+ },
+ "brut": {}
+}

@@ -1251,13 +1251,34 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   C rangées, nom en grand en dégradé + numéro Caveat. Guides : la cliente demandait si elle choisit les documents ⇒ oui,
   illustration du panneau (Rolling · Liste, « Documents choisis » = une ligne par guide / REX, liste déroulante avec
   recherche, ordre des lignes = ordre sur la page). Choix A / B des guides et intro Contact (« feuille de route ») en attente.
+  B des thèmes = « un écran vide au final ? » (oui : dégradé + nom) ⇒ **thèmes C choisis** ; « ok lance le thème ».
+- **0.8.0 (pages à compléter)** : 6 blocs entre la liste et la FAQ (dans les Pages complètes) : `p-blog-25-conseils` (6 règles,
+  `carte-regle` / `tete-regle`, `pied-section` + nouvelle 1re question de la FAQ du blog), `p-guides-22-situations` (**A cartes,
+  choisi par défaut** : réponse A / B jamais donnée ; `carte-situation` + `pied-carte` > Liste `carte_theme=ligne classe=liste-docs
+  choisis_seuls=yes` ⇒ modèle `c15-carte-guide-ligne` `doc-ligne` / `vignette-doc(-rex)` / `type-doc-ligne`), `p-tem-25-secteurs`
+  (B rangées `rangs-secteurs` / `rang-secteur` ; client sport « [Nom du client] » à remplir), `p-webinars-22-deroule` (`carte-moment`
+  + `tc-moment` 00:00 / 03:00 / 20:00 / 24:00 à confirmer ; thèmes C `rangs-themes` / `rang-theme` / `num-theme` / `nom-theme`),
+  `p-rea-26-formats` (`carte-format` en subgrid : le widget Liste `carte_theme=format` ⇒ `c16-carte-article-format` place image en
+  rangée 1 et lien en rangée 3 autour des textes du format ; sans article = dégradé ; mobile = image à gauche, durée masquée ; dans
+  la subgrid `gap: inherit` sinon décalage d'une demi-gouttière), `p-contact-6-demandes` (4A « Une autre demande ? », adresses à
+  confirmer). Replays : `premiere_une` ⇒ `c17-carte-replay-une` (`replay-une`, résumé + programme). Widget Liste : répéteurs
+  `choisis_guides` (« Documents choisis ») et `choisis_articles` (« Articles choisis »), `liste_choix()` (« (REX) » ajouté),
+  `choisis_seuls` (« Rien si aucun n'est choisi » ; éditeur = rappel `rl-rappel-choix` qui nomme le réglage). c14 : vignette `si-image`
+  (réalisation sans image = plus d'`<img>` vide, axe image-alt). Textes du site en ligne repris (appel final « votre stratégie vidéo »,
+  Contact, FAQ des pages Ressources / Réalisations / Témoignages / Blog, H1 Guides) ; **pas encore** ceux de l'accueil, L'agence,
+  landing, content repurposing (à reprendre avant de retoucher ces pages).
+  Leçons : **`theme/rolling/assets/medias/` (hors git) perdu avec la session** ⇒ récupéré depuis le thème en ligne
+  (`https://www.agence-rolling.fr/wp-content/themes/rolling/assets/medias/<fichier>`, liste = data/medias.json) ; **chaque
+  construction régénère les ids de tous les blocs** ⇒ un bloc dont seuls les ids changent ferait une fausse « V2 » chez la cliente
+  pour tout modèle qu'elle a modifié : comparer sans ids (`id` + ids de style `e-<id>-<n>`) et remettre ces fichiers depuis git
+  avant le commit ; mu-plugin hors ligne : réponse `[]` pour les modèles, `types_data.block.categories` pour `/templates/info/`.
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente
 
 - WordPress 7.1.4, **Elementor 4.4.2** (27/11), Elementor Pro (One) : oui. Cache : **WP Fastest Cache**. Administration en français.
 - Site : agence-rolling.fr. Langue : fr (anglais plus tard : prévoir hreflang).
-- Copie de test (scratchpad/wp, docker compose : mariadb 11.4, wordpress:7.1.4-php8.3-apache,
+- Copie de test (scratchpad/wp port 8080 = Elementor 4.3.6 ; scratchpad/wp2 port 8081 projet `-p wp2` = Elementor 4.4.2 + WP Fastest Cache ; mariadb 11.4, wordpress:7.1.4-php8.3-apache,
   wordpress:cli-2.12.0-php8.3) : WordPress 7.1.4 fr_FR, Hello Elementor 3.5.2, Elementor 4.3.6, Elementor Pro 4.3.3
   (zips de la cliente, hors git, scratchpad/plugins), ACF 6.8.11. http://localhost:8080 (admin / admin).
   Démarrer dockerd à la main (`dockerd &`) si le socket manque. Les conteneurs n'ont pas le proxy :
