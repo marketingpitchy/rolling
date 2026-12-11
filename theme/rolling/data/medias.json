@@ -558,6 +558,30 @@
   "titre": "Portrait : Marion, Responsable Studio"
  },
  {
+  "cle": "equipe-tomasz",
+  "fichier": "equipe-tomasz.jpg",
+  "alt": "Tomasz, Motion Designer",
+  "titre": "Portrait : Tomasz, Motion Designer"
+ },
+ {
+  "cle": "equipe-angie",
+  "fichier": "equipe-angie.jpg",
+  "alt": "Angie, Motion Designer",
+  "titre": "Portrait : Angie, Motion Designer"
+ },
+ {
+  "cle": "equipe-james",
+  "fichier": "equipe-james.jpg",
+  "alt": "James, Senior Developer and Audio Engineer",
+  "titre": "Portrait : James, Senior Developer and Audio Engineer"
+ },
+ {
+  "cle": "equipe-nathaniel",
+  "fichier": "equipe-nathaniel.jpg",
+  "alt": "Nathaniel, Fullstack Javascript developer",
+  "titre": "Portrait : Nathaniel, Fullstack Javascript developer"
+ },
+ {
   "cle": "equipe-sophie",
   "fichier": "equipe-sophie.jpg",
   "alt": "Sophie, Chef de Projet",

@@ -218,7 +218,7 @@ def bloc_hero(maquette=False):
                         bandeau('Motion design · bandeau', 'Motion design', ['bandeau-clair']),
                         P('Motion design · mot', 'Résultats 2026', ['mot-motion']),
                         F('Motion design · plaque', ['plaque-verre', 'plaque-bas', 'plaque-claire'], enfants=[
-                            P('Motion design · titre', 'Vos chiffres<br><span>en motion</span>', ['titre-vignette', 'titre-vignette-sombre']),
+                            P('Motion design · titre', 'Résultats<br><span>2026</span>', ['titre-vignette', 'titre-vignette-sombre']),
                             lecture('Motion design · lecture', verre=True),
                         ]),
                     ]),
@@ -430,11 +430,13 @@ TEXTES_MARKETING = ('Marketing &amp; communication', 'picto-megaphone.png', 'Soy
     ['Vos pages produit, en démos vidéo', 'Vos articles, en vidéos de 90&nbsp;s', 'Votre étude annuelle, en série'],
     ['Lancements produit', 'Salons &amp; événements', 'Campagnes LinkedIn'],
     ['SEO', 'GEO / IA', 'YouTube', 'TikTok', 'LinkedIn'], 'chip-bleu', 'Parlons de vos vidéos marketing')
-TEXTES_INTERNE = ('Com interne · RH · Formation', 'picto-equipe.png', 'Soyez enfin <u>regardés.</u>', 'orange',
+TEXTES_INTERNE_LANDING = ('Com interne · RH · Formation', 'picto-equipe.png', 'Soyez enfin <u>regardés.</u>', 'orange',
     "Livrets d'accueil, procédures, formations, notes internes&nbsp;: vous avez des centaines de pages que personne ne lit. Le fond est déjà là, il ne lui manque que la vidéo.",
     ["Votre livret d'accueil, en série d'onboarding", 'Vos procédures, en tutoriels courts', 'Vos formations, en microlearning de 60&nbsp;s', 'Vos notes internes, en rendez-vous vidéo'],
     ['Séminaires &amp; conventions', 'Témoignages collaborateurs', 'Projets de transformation'],
     ['Onboarding', 'Microlearning', 'Marque employeur', 'Actu interne'], 'chip-orange', 'Parlons de vos contenus internes')
+# Accueil : textes revus par la cliente (la landing garde les siens).
+TEXTES_INTERNE = TEXTES_INTERNE_LANDING[:5] + (["Votre livret d'accueil, en série d'onboarding", 'Vos procédures, en tutoriels courts', 'Toutes vos formations, en microlearning de 60&nbsp;s', 'Et vos notes internes, en rendez-vous vidéo'],) + TEXTES_INTERNE_LANDING[6:]
 
 pour_qui = F('Pour qui', ['section', 'halos-cotes'], tag='section', enfants=[
     F('Pour qui · contenu', ['conteneur'], COLONNE, enfants=[
@@ -473,7 +475,7 @@ methode = F('La méthode', ['section', 'section-lilas'], tag='section', ancre='m
         entete('Méthode', '00:03', 'La méthode', [('Vous avez le fond. <em>Nous produisons la forme.</em>', 'h2', ['titre-lg'])]),
         F('Méthode · étapes', ['grille-etapes'], enfants=[
             etape(1, 'Partagez vos contenus et vos projets.', "Articles, présentations, modules de formation, vos propres rushs, mais aussi lancements ou événements à tourner&nbsp;: nous priorisons ensemble ce qui part en vidéo en premier."),
-            etape(2, 'Nous produisons, un projet à la fois.', "Motion, habillage ou tournage, selon le projet et votre formule, à votre charte, sous l'œil d'un directeur artistique dédié. Traité à fond, livré, nous enchaînons."),
+            etape(2, 'Nous produisons, un projet à la fois.', "Nous lançons du motion, habillage ou tournage, selon le projet et votre formule, à votre charte, sous l'œil d'un directeur artistique dédié. Traité à fond, livré, nous enchaînons."),
             etape(3, 'Vous diffusez. Partout.', "Des vidéos prêtes à l'emploi, déclinées dans tous les formats&nbsp;: horizontal, vertical, carré. Pour vos réseaux, vos sites, votre intranet et vos formations."),
         ]),
     ]),
@@ -483,7 +485,7 @@ methode = F('La méthode', ['section', 'section-lilas'], tag='section', ancre='m
 # 00:04 Avant → Après
 # --------------------------------------------------------------------------------------------
 
-def exemple(n, image, alt, depart, tag, resultat, prefixe='Exemple', video=False):
+def exemple(n, image, alt, depart, tag, resultat, client='', prefixe='Exemple', video=False):
     """Exemple Avant → Après : toute la carte mène à la réalisation (lien à régler dans Elementor). Le nom du client
     (pastille sur l'image) est facultatif : laissé vide, il ne s'affiche pas."""
     nom = '%s %d' % (prefixe, n)
@@ -491,7 +493,7 @@ def exemple(n, image, alt, depart, tag, resultat, prefixe='Exemple', video=False
         D(nom + ' · image', ['cadre-exemple'] + (['cadre-video-muette'] if video else []), enfants=[
             I(nom + ' · vignette', image, alt, ['image-vignette'], taille='medium_large'),
         ] + ([video_muette(nom)] if video else []) + [
-            P(nom + ' · client', '', ['pastille-client']),
+            P(nom + ' · client', client, ['pastille-client']),
         ]),
         F(nom + ' · bas', ['bas-exemple'], enfants=[
             F(nom + ' · légende', ['rangee'], enfants=[
@@ -508,13 +510,20 @@ def video_muette(nom):
     return W(nom + ' · vidéo muette', 'rolling-video', source='lien', mode='muet', titre='')
 
 
+# Textes et noms de clients repris du site (accueil) ; image, avant, couleur, après, client.
 EXEMPLES = [
     ('exemple-motion.webp', 'Exemple de vidéo en motion 2D : « 5 idées reçues sur le télétravail »', 'Article de blog', 'tag-bleu', 'vidéo de 90&nbsp;s'),
-    ('exemple-demo-produit.webp', 'Exemple de démo produit : « Composition naturelle. »', 'Page web produit', 'tag-bleu', 'démo vidéo'),
-    ('exemple-microlearning.webp', 'Exemple de microlearning vertical : « Le réflexe sécurité n°3 »', 'Module de formation', 'tag-orange', 'microlearning 60&nbsp;s'),
-    ('exemple-linkedin.webp', "Exemple d'annonce LinkedIn : « Nous ouvrons à Lisbonne. »", 'Communiqué', 'tag-bleu', 'annonce vidéo LinkedIn'),
+    ('exemple-demo-produit.webp', 'Exemple de démo produit : « Composition naturelle. »', 'Page web produit', 'tag-bleu', 'démo vidéo', "L'Oréal"),
+    ('exemple-microlearning.webp', 'Exemple de microlearning vertical : « Le réflexe sécurité n°3 »', 'Formation', 'tag-orange', 'e-learning SCORM', 'SNCF'),
+    ('exemple-linkedin.webp', "Exemple d'annonce LinkedIn : « Nous ouvrons à Lisbonne. »", 'Événement', 'tag-bleu', 'Aftermovie', 'FNAC/Darty'),
     ('exemple-serie.webp', 'Exemple de série vidéo : « Rapport RSE, épisode par épisode »', 'Rapport PPT', 'tag-bleu', 'série de 6 épisodes'),
-    ('exemple-interview.webp', "Exemple d'interview métier : « 3 questions à Julien »", 'Séminaire &amp; équipes', 'tag-orange', 'interviews &amp; rétrospectives'),
+    ('exemple-interview.webp', "Exemple d'interview métier : « 3 questions à Julien »", 'Équipes', 'tag-orange', 'interviews &amp; rétrospectives', 'Veolia'),
+]
+# Page content repurposing : ses trois exemples (textes du site).
+EXEMPLES_CONTENU = [
+    ('exemple-motion.webp', 'Exemple de vidéo en motion 2D : « 5 idées reçues sur le télétravail »', 'Interview', 'tag-bleu', 'Présentation manager', 'VEOLIA'),
+    ('exemple-demo-produit.webp', 'Exemple de démo produit : « Composition naturelle. »', 'Page web produit', 'tag-bleu', 'démo vidéo', "L'Oréal"),
+    ('exemple-microlearning.webp', 'Exemple de microlearning vertical : « Le réflexe sécurité n°3 »', 'Formation', 'tag-orange', 'E-learning SCORM', 'SNCF'),
 ]
 
 
@@ -566,7 +575,7 @@ def membre(prefixe, cle, nom, poste, sombre=False):
 
 
 entete_ia = entete('IA', '00:05', 'Sous le capot', [("Le meilleur <em>de l'IA.</em>", 'h2', ['titre-xl'])],
-                   intro='Nous orchestrons les meilleures IA du marché au sein de notre <strong>IA Factory</strong>. Pilotée par notre équipe tech, notre plateforme génère des pistes de scénarios, des storyboards et des premières versions. <strong>Nos créas choisissent, corrigent, adaptent… et perfectionnent chaque vidéo.</strong>')
+                   intro='Nous orchestrons les meilleures IA du marché au sein de notre <strong>IA Factory</strong>. Pilotée par notre équipe tech, notre plateforme agence vidéo génère des pistes de scénarios, des storyboards et des premières versions. <strong>Nos créas choisissent, corrigent, adaptent… et perfectionnent chaque vidéo.</strong>')
 def badges(prefixe, style, clair=False):
     return F(prefixe + ' · badges', ['rangee'] + (['badges-clairs'] if clair else []), style, enfants=[
         F(prefixe + ' · badge · ' + texte, ['badge-securite'], enfants=[
@@ -637,6 +646,8 @@ ia = F("Le meilleur de l'IA", ['section', 'section-sombre', 'fond-grille', 'halo
                 membre('Experts', 'ines', 'Inès', 'DevOps', True),
                 membre('Experts', 'hakim', 'Hakim', 'Développeur Back-End', True),
                 membre('Experts', 'maxime', 'Maxime', 'Product Manager Senior', True),
+                membre('Experts', 'james', 'James', 'Senior Developer and Audio Engineer', True),
+                membre('Experts', 'nathaniel', 'Nathaniel', 'Fullstack Javascript developer', True),
             ]),
         ]),
     ]),
@@ -649,12 +660,14 @@ ia = F("Le meilleur de l'IA", ['section', 'section-sombre', 'fond-grille', 'halo
 def portraits_equipe(defile=False):
     """Portraits de « Le réseau de talents » : en grille centrée, ou en bande qui défile (comme les logos)."""
     membres = [
+        membre('Équipe', 'tomasz', 'Tomasz', 'Motion Designer'),
         membre('Équipe', 'thomas', 'Thomas', 'Directeur Artistique'),
         membre('Équipe', 'alex', 'Alex', 'Responsable Équipe Motion Design'),
         membre('Équipe', 'victor', 'Victor', 'Motion Designer'),
         membre('Équipe', 'vincent', 'Vincent', 'Cadreur'),
-        membre('Équipe', 'sophie', 'Sophie', 'Chef de Projet'),
+        membre('Équipe', 'sophie', 'Sophie', 'Cheffe de Projet'),
         membre('Équipe', 'marion-t', 'Marion', 'Responsable Agence vidéo'),
+        membre('Équipe', 'angie', 'Angie', 'Motion Designer'),
     ]
     if not defile:
         return F('Équipe · portraits', ['grille-equipe', 'defile-partout'], 'margin-top: 36px;', enfants=membres)
@@ -667,7 +680,7 @@ def bloc_humain(defile=False):
     return F("Le meilleur de l'humain", ['section', 'section-chaude', 'halos-chauds'], tag='section', ancre='humain', enfants=[
     F('Humain · contenu', ['conteneur'], COLONNE, enfants=[
         entete('Humain', '00:06', 'Derrière chaque vidéo', [("Le meilleur <em>de l'humain.</em>", 'h2', ['titre-xl'])],
-               intro="<strong>L'IA va vite. Nos créatifs font la différence.</strong> Une équipe créa derrière chaque vidéo pour un résultat qui accroche et respecte votre charte."),
+               intro="<strong>L'IA va vite. Les créatifs de notre agence vidéo font la différence.</strong> Une équipe créa derrière chaque vidéo pour un résultat qui accroche et respecte votre charte."),
         F('Humain · direction artistique', ['colonnes-media'], 'margin-top: 14px;', enfants=[
             D('DA · visuel', None, 'position: relative; padding: 50px 0 60px; @media(--tablet) { padding: 0; }', enfants=[
                 P('DA · note accroche', 'accroche dès la 1<sup>re</sup> seconde', ['note-main'], 'position: absolute; left: 6px; top: 0; z-index: 2;'),
@@ -680,7 +693,7 @@ def bloc_humain(defile=False):
                 P('DA · étiquette', 'Direction artistique', ['pilule-label']),
                 H('DA · titre', 'Votre directeur artistique <b>dédié.</b>', 'h3', ['titre-sm'], 'margin-top: 18px;'),
                 P('DA · texte', "Il connaît votre charte par cœur et la fait vivre&nbsp;: chaque vidéo accroche dès la première seconde, garde le rythme et reste fidèle à votre marque.", ['texte'], 'margin-top: 14px;'),
-                F('DA · liste wrap', None, 'padding: 0; margin-top: 20px;', enfants=[liste_coches('DA · liste', ['Un directeur artistique dédié à votre compte', 'Une direction créative exigeante sur chaque livrable', 'Un interlocuteur qui connaît vos enjeux et votre charte', 'Le regard final, toujours humain'])]),
+                F('DA · liste wrap', None, 'padding: 0; margin-top: 20px;', enfants=[liste_coches('DA · liste', ['Votre directeur artistique dédié à votre compte', 'Avec une direction créative exigeante sur chaque livrable', 'Un interlocuteur qui connaît vos enjeux et votre charte', 'Le regard final, toujours humain'])]),
                 F('DA · contact', ['carte-contact'], 'margin-top: 26px;', enfants=[
                     I('DA · contact · photo', 'equipe-thomas.jpg', 'Thomas, votre directeur artistique', ['portrait', 'portrait-petit'], taille='thumbnail'),
                     P('DA · contact · texte', '<strong>Thomas</strong><br>votre directeur artistique', ['texte-petit']),
@@ -717,7 +730,7 @@ def formule(nom, cls, prix, prix_cls, annuel, resume, resume_cls, lignes, badge=
 offre = F("L'offre", ['section', 'halos-offre'], tag='section', ancre='offres', enfants=[
     F('Offre · contenu', ['conteneur'], COLONNE, enfants=[
         entete('Offre', '00:07', "L'offre", [('Un prix fixe. <em>Des vidéos sans fin.</em>', 'h2', ['titre-lg'])],
-               intro='Deux formules, un abonnement annuel, une qualité garantie. <strong>Et comme le prix est fixe, plus vous faites de vidéos, moins chacune vous coûte.</strong>'),
+               intro='Deux formules, un abonnement annuel, une qualité garantie. <strong>Et comme le prix est fixe, plus vous faites de vidéos, moins chacune vous coûte avec notre agence vidéo.</strong>'),
         F('Offre · formules', ['grille-2'], 'align-items: stretch;', enfants=[
             formule('Création illimitée', [], '1&nbsp;250&nbsp;€<span> / mois</span>', [], 'Soit 15&nbsp;000&nbsp;€ / an', 'Tous vos contenus et vos projets, en vidéo', [],
                     ['Vos écrits, vos vidéos et vos nouveaux projets', 'Motion design 2D et 3D, montage, voix off', 'Sous-titres, langues et tous les formats', 'Un directeur artistique et un chef de projet dédiés']),
@@ -735,7 +748,7 @@ offre = F("L'offre", ['section', 'halos-offre'], tag='section', ancre='offres', 
                     ('Un projet traité à fond, à la fois.', 'focus total'),
                     ('1 projet = 1 vidéo livrée.', 'prête à poster'),
                     ('Des allers-retours cadrés.', 'sans ping-pong'),
-                    ('1 abonnement = 1 équipe métier.', 'vos experts'),
+                    ('1 abonnement par équipe.', "com', market', RH"),
                 ], 1)
             ]),
         ]),
@@ -759,9 +772,9 @@ def chiffre(nom, chiffres, lu, libelle):
     ])
 
 
-entete_equipe = entete('Équipe', '00:08', "L'équipe", [('Une agence vidéo née chez <em>Pitchy.</em>', 'h2', ['titre-lg'])])
+entete_equipe = entete('Équipe', '00:08', "L'équipe", [('Née chez <em>Pitchy.</em>', 'h2', ['titre-lg'])])
 entete_equipe.enfants += [
-    P('Équipe · texte 1', "Rolling est lancée par les équipes de Pitchy, la plateforme française de création vidéo qui équipe les grandes entreprises depuis 13&nbsp;ans. Même exigence, nouvelle promesse&nbsp;: <strong>cette fois, c'est nous qui produisons.</strong>", ['texte']),
+    P('Équipe · texte 1', "<a href=\"/agence/\">L'agence vidéo Rolling</a> est lancée par les <a href=\"https://www.pitchy.fr/?utm_source=Pitchy&amp;utm_medium=site&amp;utm_campaign=backlink_rolling\" target=\"_blank\">équipes de Pitchy</a>, la plateforme française de création vidéo qui équipe les grandes entreprises depuis 13&nbsp;ans. Même exigence, nouvelle promesse&nbsp;: <strong>cette fois, c'est nous, l'agence vidéo, qui produisons.</strong>", ['texte']),
     P('Équipe · texte 2', 'Un studio motion intégré, une équipe tech qui industrialise la production, et treize ans passés à comprendre comment les grands comptes font et regardent de la vidéo.', ['texte']),
 ]
 
@@ -780,7 +793,7 @@ equipe = F('Née chez Pitchy', ['section'], tag='section', enfants=[
             I('Témoignage · photo', 'temoin-julie-charlemagne.jpg', 'Julie Charlemagne', ['portrait', 'portrait-moyen'], taille='thumbnail'),
             F('Témoignage · texte', None, COLONNE, enfants=[
                 P('Témoignage · citation', "«&nbsp;On n'avait pas la bande passante, et on n'avait pas l'expertise. Donc on devait absolument faire appel à quelqu'un qui avait le savoir-faire et qui était professionnel et l'équipe Rolling (ex Pitchy Studio) nous a tout de suite rassuré sur leur accompagnement sur mesure si bien de l'expression des besoins jusqu'à la livraison des vidéos.&nbsp;»", ['texte-citation']),
-                P('Témoignage · auteur', '<strong>Julie Charlemagne</strong>, Responsable Fonctionnel SIRH, Groupement Mousquetaires', ['texte-petit'], 'margin-top: 16px;'),
+                P('Témoignage · auteur', '<strong>Julie Charlemagne</strong> - Responsable Fonctionnel SIRH, Groupement Mousquetaires', ['texte-petit'], 'margin-top: 16px;'),
             ]),
             B('Témoignage · bouton', 'Voir le cas client', '/temoignages/', ['bouton-principal', 'bouton-petit']),
         ]),
@@ -792,12 +805,12 @@ equipe = F('Née chez Pitchy', ['section'], tag='section', enfants=[
 # --------------------------------------------------------------------------------------------
 
 QUESTIONS = [
-    ('«&nbsp;Illimité&nbsp;», vraiment&nbsp;?', "Oui&nbsp;: nous ne comptons pas les vidéos. Nous traitons un projet à fond à la fois, puis nous enchaînons sur le suivant. C'est ce qui rend l'illimité possible, avec une qualité garantie sur chaque vidéo."),
-    ('La captation, vraiment offerte&nbsp;?', 'Oui, avec la formule Création&nbsp;+&nbsp;Tournage. Nos équipes se déplacent partout en France pour filmer vos collaborateurs, vos événements et vos produits, un projet à la fois.'),
+    ('«&nbsp;Illimité&nbsp;», vraiment&nbsp;?', "Oui&nbsp;: nous ne comptons pas les vidéos. L'agence vidéo Rolling traite un projet à fond à la fois, puis nous enchaînons sur le suivant. C'est ce qui rend l'illimité possible, avec une qualité garantie sur chaque vidéo dans notre agence vidéo."),
+    ('La captation, vraiment offerte&nbsp;?', 'Et oui, avec la <a href="/#offres">formule Création&nbsp;+&nbsp;Tournage</a>&nbsp;! Nos équipes se déplacent partout en France pour filmer vos collaborateurs, vos événements et vos produits, un projet à la fois.'),
     ("Le meilleur de l'humain et de l'IA, concrètement&nbsp;?", "Nos IA accélèrent tout ce qui peut l'être&nbsp;: pistes créatives, voix off, sous-titres, traductions, déclinaisons. Nos créas gardent la direction artistique, l'animation à la main et la validation finale. C'est ce qui permet l'illimité, sans rien lâcher sur la qualité."),
     ('Et nos nouveaux projets&nbsp;?', 'Bien sûr. Lancements, événements, campagnes&nbsp;: tout nouveau projet entre dans le même flux, avec la même équipe et la même charte.'),
     ('Et si nous avons déjà nos propres images&nbsp;?', "Envoyez-nous vos rushs&nbsp;: leur montage entre dans l'illimité, dès la formule Création."),
-    ('Que devons-nous fournir&nbsp;?', "Vos contenus, vos idées de projets et votre charte graphique. Nous nous occupons de tout le reste, de la stratégie vidéo annuelle jusqu'à la livraison."),
+    ('Que devons-nous fournir&nbsp;?', "Vos contenus, vos idées de projets et votre charte graphique. Ensuite, nous nous occupons de tout le reste, de la stratégie vidéo annuelle jusqu'à la livraison."),
 ]
 
 faq = F('FAQ', ['section', 'halo-lilas-doux'], tag='section', enfants=[
@@ -2070,7 +2083,7 @@ def bloc_offre_complete():
     return F("L'offre", ['section', 'halos-offre'], tag='section', ancre='offres', enfants=[
         F('Offre · contenu', ['conteneur'], COLONNE, enfants=[
             entete('Offre', '00:07', "L'offre", [('Un prix fixe. <em>Des vidéos sans fin.</em>', 'h2', ['titre-lg'])],
-                   intro='Deux formules, un abonnement annuel, une qualité garantie. <strong>Et comme le prix est fixe, plus vous faites de vidéos, moins chacune vous coûte.</strong>'),
+                   intro='Deux formules, un abonnement annuel, une qualité garantie. <strong>Et comme le prix est fixe, plus vous faites de vidéos, moins chacune vous coûte avec notre agence vidéo.</strong>'),
             tableau,
             prix_mobile,
             H('Offre · ajout · titre', 'Ce que <em>Création + Tournage</em> ajoute.', 'h3', ['titre-md'], 'margin-top: 96px; margin-bottom: 32px;'),
@@ -2266,7 +2279,6 @@ agence_haut = F("L'agence · haut", ['section', 'section-entete', 'entete-page',
                     I("L'agence · photo · image", 'hero-tournage.jpg', "L'équipe Rolling en tournage, derrière la caméra", ['image-couvrante'], taille='large'),
                     P("L'agence · photo · bandeau", 'Backstage', ['bandeau-video']),
                 ]),
-                P("L'agence · photo · légende", '[Photo backstage de tournage à fournir]', ['texte-petit'], 'padding: 12px 6px 2px;'),
             ]),
         ]),
     ]),
@@ -2274,15 +2286,13 @@ agence_haut = F("L'agence · haut", ['section', 'section-entete', 'entete-page',
 
 agence_video = F("L'agence · vidéo", ['section', 'section-suite'], tag='section', enfants=[
     F("L'agence · vidéo · contenu", ['conteneur'], COLONNE, enfants=[
-        entete("L'agence · vidéo", '00:00', 'En 90 secondes', [('Rolling, <em>en 90 secondes.</em>', 'h2', ['titre-md'])],
+        entete("L'agence · vidéo", '00:00', 'En 54 secondes', [('Rolling, <em>en 54 secondes.</em>', 'h2', ['titre-md'])],
                intro='Qui nous sommes, comment nous travaillons, qui va produire vos vidéos.'),
         F("L'agence · vidéo · scène", None, 'display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; padding: 0;', enfants=[
             D("L'agence · vidéo · cadre", ['carte-verre', 'carte-ecran'], enfants=[
                 D("L'agence · vidéo · écran", ['cadre-photo', 'cadre-16-9', 'cadre-showreel'], enfants=[
                     I("L'agence · vidéo · affiche", 'hero-interview.jpg', '', ['image-couvrante'], taille='large'),
-                    W("L'agence · vidéo · lecteur", 'rolling-video', source='lien', mode='boucle', titre='Rolling en 90 secondes', libelle='Lire avec le son : %s'),
-                    P("L'agence · vidéo · bandeau", 'Notre présentation', ['bandeau-video']),
-                    P("L'agence · vidéo · durée", '1:30', ['duree']),
+                    W("L'agence · vidéo · lecteur", 'rolling-video', source='lien', mode='boucle', titre='Rolling en 54 secondes', libelle='Lire avec le son : %s'),
                     I("L'agence · vidéo · lecture", 'bouton-lecture.png', cls=['lecture-centre'], taille='thumbnail'),
                 ]),
             ]),
@@ -2296,8 +2306,8 @@ agence_histoire = F("L'agence · histoire", ['section', 'section-suite'], tag='s
     F("L'agence · histoire · contenu", ['conteneur'], COLONNE, enfants=[
         entete_simple("L'agence · histoire", '00:01', 'Notre histoire', "Cette fois, <em>c'est nous qui produisons.</em>"),
         montage("L'agence · histoire", '00:00:00', '13:00:00', [
-            (None, 'Pitchy · depuis 13 ans', 'Pitchy équipe les entreprises.', 'Pitchy, la plateforme française de création vidéo, donne aux équipes com, RH et formation de +500 grandes entreprises les outils pour faire leurs vidéos.', None),
-            ('clip-demande', 'Vos demandes', '«&nbsp;Et si vous le faisiez pour nous&nbsp;?&nbsp;»', "Beaucoup de nos clients créent leurs vidéos avec Pitchy. D'autres nous demandaient de les produire pour eux, de l'idée à la livraison.", None),
+            (None, 'Pitchy · depuis 13 ans', 'Pitchy équipe les entreprises.', 'Pitchy, la <a href="https://www.pitchy.fr/?utm_source=Pitchy&amp;utm_medium=site&amp;utm_campaign=backlink_rolling" target="_blank">plateforme française de création vidéo</a>, donne aux équipes com, RH et formation de +500 grandes entreprises les outils pour faire leurs vidéos.', None),
+            ('clip-demande', 'Vos demandes', '«&nbsp;Et si vous le faisiez pour nous&nbsp;?&nbsp;»', "Beaucoup de nos clients créent leurs vidéos avec Pitchy Solutions. Puis d'autres nous demandaient de les produire pour eux, de l'idée à la livraison.", None),
             ('clip-final', 'Rolling · novembre 2026', 'Rolling est lancée.', "Les équipes de Pitchy lancent leur agence vidéo en abonnement&nbsp;: nos créas, notre studio et notre IA Factory produisent pour vous. Pitchy continue, à côté.", 'En cours'),
         ]),
         F("L'agence · citation des fondateurs", ['carte-verre', 'temoin', 'temoin-une', 'citation-fondateurs'], enfants=[
@@ -2305,7 +2315,7 @@ agence_histoire = F("L'agence · histoire", ['section', 'section-suite'], tag='s
                 I("L'agence · fondateurs · photo", 'hero-interview.jpg', 'Lionel Chouraqui et Benjamin Chouraqui, fondateurs de Rolling', ['image-couvrante'], taille='large'),
             ]),
             F("L'agence · fondateurs · texte", None, COLONNE + ' gap: 18px;', enfants=[
-                P("L'agence · fondateurs · citation", "Treize ans aux côtés de milliers d’entreprises sur leurs enjeux vidéo nous ont appris une chose&nbsp;: tout le monde a compris que c’était devenu vital, mais trop nombreux sont ceux encore qui manquent de temps. Rolling, c’est notre réponse&nbsp;: une équipe qui produit pour vous, à prix fixe, en illimité.", ['temoin-citation']),
+                P("L'agence · fondateurs · citation", "Treize ans aux côtés de milliers d’entreprises sur leurs enjeux vidéo nous ont appris une chose&nbsp;: tout le monde a compris que c’était devenu vital, mais trop nombreux sont ceux encore qui manquent de temps. <a href=\"/\">Rolling</a>, c’est notre réponse&nbsp;: une équipe qui produit pour vous, à prix fixe, en illimité.", ['temoin-citation']),
                 F("L'agence · fondateurs · auteurs", ['temoin-auteur'], enfants=[
                     P("L'agence · fondateurs · noms", '<strong>Lionel Chouraqui et Benjamin Chouraqui</strong><br>Fondateurs et dirigeants de Pitchy et de Rolling', ['texte-petit']),
                 ]),
@@ -2316,15 +2326,15 @@ agence_histoire = F("L'agence · histoire", ['section', 'section-suite'], tag='s
 
 agence_convictions = F("L'agence · convictions", ['section', 'section-chaude'], tag='section', enfants=[
     F("L'agence · convictions · contenu", ['conteneur'], COLONNE, enfants=[
-        entete_simple("L'agence · convictions", '00:02', 'Nos convictions', 'Ce qui ne change pas, <u>vidéo après vidéo.</u>'),
+        entete_simple("L'agence · convictions", '00:02', 'Nos convictions', 'Ce qui ne change pas chez Rolling, <u>vidéo après vidéo.</u>'),
         F("L'agence · convictions · cartes", ['grille-2'], enfants=[
             F("L'agence · conviction %d" % n, ['carte-verre', 'conviction'], tag='article', enfants=[
                 H("L'agence · conviction %d · titre" % n, titre, 'h3', ['titre-xs', 'titre-point'] + ([point] if point else [])),
                 P("L'agence · conviction %d · texte" % n, texte, ['texte']),
             ]) for n, (point, titre, texte) in enumerate([
                 ('titre-point-bleu', "Le meilleur de l'humain et de l'IA.", "Notre IA Factory accélère tout ce qui peut l'être : pistes créatives, voix off, sous-titres, traductions, déclinaisons. Nos créas gardent la direction artistique, l'animation à la main et la validation finale."),
-                (None, 'Un prix fixe, en illimité.', "Pas de devis à chaque vidéo. Un abonnement, et vos contenus deviennent des vidéos, un projet après l'autre, sans compter."),
-                (None, 'Une équipe dédiée.', 'Un directeur artistique et un chef de projet qui connaissent vos enjeux, votre charte et vos équipes. Toujours les mêmes interlocuteurs.'),
+                (None, 'Un prix fixe, en illimité.', "Pas de devis à chaque vidéo. <a href=\"/#offres\">Un abonnement</a>, et vos contenus deviennent des vidéos, un projet après l'autre, sans compter."),
+                (None, 'Une équipe dédiée.', 'Un directeur artistique et un chef de projet qui connaissent vos enjeux, votre charte et vos équipes. Et toujours les mêmes interlocuteurs chez Rolling&nbsp;!'),
                 ('titre-point-bleu', 'Le regard final, toujours humain.', 'Chaque vidéo est relue et validée par nos équipes avant de vous être livrée. La qualité est garantie sur chaque vidéo.'),
             ], 1)
         ]),
@@ -2345,16 +2355,18 @@ def grille_ou_bande(nom, membres, style, defile):
 
 
 def bloc_agence_equipe(defile=False):
-    cr = [membre("L'agence créas", c, n, p) for c, n, p in [('thomas', 'Thomas', 'Directeur Artistique'), ('alex', 'Alex', 'Responsable Équipe Motion Design'), ('victor', 'Victor', 'Motion Designer'),
-                                                           ('vincent', 'Vincent', 'Cadreur'), ('sophie', 'Sophie', 'Chef de Projet'), ('marion-t', 'Marion', 'Responsable Agence vidéo')]]
+    cr = [membre("L'agence créas", c, n, p) for c, n, p in [('alex', 'Alex', 'Responsable Équipe Motion Design'), ('thomas', 'Thomas', 'Directeur Artistique'), ('victor', 'Victor', 'Motion Designer'),
+                                                           ('vincent', 'Vincent', 'Cadreur'), ('sophie', 'Sophie', 'Cheffe de Projet'), ('marion-t', 'Marion', 'Responsable Agence vidéo'),
+                                                           ('angie', 'Angie', 'Motion Designer')]]
     ex = [membre("L'agence experts", c, n, p, sombre=True) for c, n, p in [('ronan', 'Ronan', 'Directeur Technique'), ('marion-l', 'Marion', 'Développeuse Full-Stack'), ('ines', 'Inès', 'DevOps'),
-                                                                          ('hakim', 'Hakim', 'Développeur Back-End'), ('maxime', 'Maxime', 'Product Manager Senior')]]
+                                                                          ('hakim', 'Hakim', 'Développeur Back-End'), ('maxime', 'Maxime', 'Product Manager Senior'),
+                                                                          ('nathaniel', 'Nathaniel', 'Fullstack Javascript developer'), ('james', 'James', 'Senior developer and Audio Engineer')]]
     # Créas sur le fond pêche, fondu, experts IA sur le fond foncé (comme l'accueil : l'humain en couleur, l'IA en foncé).
     return F("L'agence · équipe", ['equipe-bandes'], tag='section', enfants=[
         F("L'agence · bande créas", ['bande-creas'], enfants=[
             F("L'agence · bande créas · contenu", ['conteneur'], COLONNE, enfants=[
                 entete_simple("L'agence · équipe", '00:03', "L'équipe", 'Les visages <em>derrière vos vidéos.</em>'),
-                H("L'agence · créas · titre", 'Nos <em>créas.</em>', 'h3', ['titre-sm']),
+                H("L'agence · créas · titre", 'Notre réseau de <strong>créas.</strong>', 'h3', ['titre-sm']),
                 grille_ou_bande("L'agence · créas", cr, 'margin-top: 36px;', defile),
             ]),
         ]),
@@ -2378,13 +2390,12 @@ agence_lieu = F("L'agence · où nous trouver", ['section', 'section-lilas'], ta
     F("L'agence · lieu · contenu", ['conteneur', 'agence-lieu'], enfants=[
         F("L'agence · lieu · textes", None, COLONNE, enfants=[
             F("L'agence · lieu · repère", ['sur-titre'], enfants=[P("L'agence · lieu · timecode", '00:04', ['timecode']), P("L'agence · lieu · sur-titre", 'Où nous trouver')]),
-            H("L'agence · lieu · titre", 'Basés à Paris. <u>Partout en France.</u>', 'h2', ['titre-md'], 'margin-top: 22px;'),
-            P("L'agence · lieu · texte", 'Notre studio est à Paris. Nos équipes de tournage se déplacent dans toute la France pour filmer vos collaborateurs, vos événements et vos produits.', ['texte-intro'], 'margin-top: 20px; max-width: 560px;'),
+            H("L'agence · lieu · titre", 'Basés à Paris. Rolling est <u>Partout en France.</u>', 'h2', ['titre-md'], 'margin-top: 22px;'),
+            P("L'agence · lieu · texte", 'Notre studio Rolling est à Paris. Et nos équipes de tournage se déplacent dans toute la France pour filmer vos collaborateurs, vos événements et vos produits.', ['texte-intro'], 'margin-top: 20px; max-width: 560px;'),
         ]),
         F("L'agence · confiance", ['carte-verre', 'agence-confiance'], enfants=[
             P("L'agence · confiance · label", 'Vos données, protégées', ['label', 'label-violet']),
             badges("L'agence", None, clair=True),
-            P("L'agence · confiance · texte", "[À compléter : où sont hébergées les données, quels outils d'IA, comment ils sont sécurisés.]", ['texte-petit']),
         ]),
     ]),
     F("L'agence · réseaux · conteneur", ['conteneur', 'si-reseaux'], COLONNE, enfants=[
@@ -2396,7 +2407,7 @@ agence_lieu = F("L'agence · où nous trouver", ['section', 'section-lilas'], ta
             ]),
             F("L'agence · YouTube", ['carte-verre', 'carte-reseau', 'reseau-youtube', 'si-reseau--youtube'], enfants=[
                 H("L'agence · YouTube · titre", 'Nos vidéos sur YouTube.', 'h3', ['titre-xs', 'titre-reseau']),
-                P("L'agence · YouTube · texte", 'Nos réalisations publiques et nos making-of, au même endroit.', ['texte-petit']),
+                P("L'agence · YouTube · texte", 'Toutes nos réalisations publiques et nos making-of, au même endroit.', ['texte-petit']),
                 B("L'agence · YouTube · lien", 'Voir la chaîne YouTube', DYN('rolling-reseau', reseau='youtube'), ['temoin-lien'], onglet=True),
             ]),
         ]),
@@ -2408,8 +2419,8 @@ landing_hero = F('Landing · hero', ['section', 'section-entete', 'entete-page',
     F('Landing · hero · contenu', ['conteneur', 'landing-hero'], enfants=[
         F('Landing · textes', None, COLONNE, enfants=[
             F('Landing · pastille', ['pastille'], enfants=[P('Landing · pastille · texte', 'Agence de production vidéo à Paris')]),
-            H('Landing · titre', "L'agence vidéo qui transforme vos contenus <em>en vidéos, en illimité.</em>", 'h1', ['titre-lg'], 'margin-top: 24px;'),
-            P('Landing · chapô', "Rolling est l'agence de production vidéo en abonnement des équipes com, RH et formation. Vos emails, articles et modules deviennent des vidéos que vos équipes regardent vraiment, à prix fixe, <u>en illimité.</u>", ['chapo'], 'margin-top: 22px;'),
+            H('Landing · titre', "L'agence vidéo par abonnement<em>, en illimité.</em>", 'h1', ['titre-lg'], 'margin-top: 24px;'),
+            P('Landing · chapô', "Rolling est l'agence de production vidéo en abonnement des équipes com, marketing, RH et formation à prix fixe, <u>en illimité.</u>", ['chapo'], 'margin-top: 22px;'),
             F('Landing · boutons', ['rangee'], 'margin-top: 32px;', enfants=[
                 B('Landing · réserver', 'Réserver un échange', '#landing-rdv', ['bouton-principal']),
                 B('Landing · offres', 'Voir les offres', '#landing-offres', ['bouton-verre']),
@@ -2442,7 +2453,7 @@ landing_douleur = F('Landing · constat', ['section', 'section-sombre', 'halos-n
     F('Landing · constat · contenu', ['conteneur'], COLONNE, enfants=[
         entete('Landing · constat', '00:01', 'Le constat', [
             ('Vos concurrents passent à la vidéo.', 'p', ['titre-lg', 'titre-eteint']),
-            ('Et vos contenus, <em>ils attendent quoi&nbsp;?</em>', 'h2', ['titre-lg']),
+            ('<em>Et vous&nbsp;?</em>', 'h2', ['titre-lg']),
         ]),
         F('Landing · constat · cartes', ['grille-4'], enfants=[
             F('Landing · constat · %s' % nom, ['carte-verre', 'carte-douleur'], enfants=[
@@ -2517,7 +2528,7 @@ landing_produit = F('Landing · pourquoi Rolling', ['section', 'halo-doux'], tag
             ], 1)
         ]),
         F('Landing · appel', ['carte-verre', 'carte-appel'], 'margin-top: 28px;', enfants=[
-            P('Landing · appel · texte', 'Et avec vos contenus, <em>ça donnerait quoi&nbsp;?</em>', ['titre-xs']),
+            P('Landing · appel · texte', 'Et avec vos contenus/projets, <em>ça donnerait quoi&nbsp;?</em>', ['titre-xs']),
             B('Landing · appel · bouton', 'Réserver un échange', '#landing-rdv', ['bouton-principal', 'bouton-petit']),
         ]),
     ]),
@@ -2544,7 +2555,7 @@ landing_pour_qui = F('Landing · pour qui', ['section', 'halos-cotes'], tag='sec
         chapitre('Landing · Marketing', [], photo_gauche=False, photo=[zone_realisations('Landing · Marketing', 'marketing-communication')],
                  texte=colonne_chapitre('Landing · Marketing', *TEXTES_MARKETING, lien='#landing-rdv')),
         chapitre('Landing · Interne', ['chapitre-peche'], style='margin-top: 28px;', photo=[zone_realisations('Landing · Interne', 'com-interne-rh-formation')],
-                 texte=colonne_chapitre('Landing · Interne', *TEXTES_INTERNE, lien='#landing-rdv')),
+                 texte=colonne_chapitre('Landing · Interne', *TEXTES_INTERNE_LANDING, lien='#landing-rdv')),
     ]),
 ])
 
@@ -2553,19 +2564,19 @@ landing_equipe = F('Landing · équipe', ['section', 'section-suite'], tag='sect
         entete('Landing · équipe', '00:03', 'Notre équipe', [('Notre IA va vite. <em>Nos créas décident.</em>', 'h2', ['titre-md'])]),
         F('Landing · équipe · cartes', ['duo-equipe'], enfants=[
             F('Landing · équipe · IA', ['carte-verre', 'carte-equipe-ia'], enfants=[
-                visages_equipe('Landing · équipe · IA', [('ronan', 'Ronan', 'Directeur Technique'), ('marion-l', 'Marion', 'Développeuse Full-Stack'), ('ines', 'Inès', 'DevOps'), ('hakim', 'Hakim', 'Développeur Back-End')], '+1'),
+                visages_equipe('Landing · équipe · IA', [('ronan', 'Ronan', 'Directeur Technique'), ('marion-l', 'Marion', 'Développeuse Full-Stack'), ('ines', 'Inès', 'DevOps'), ('hakim', 'Hakim', 'Développeur Back-End')], '+3'),
                 P('Landing · équipe · IA · sur-titre', 'Nos experts IA', ['label']),
                 H('Landing · équipe · IA · titre', 'Notre IA Factory accélère.', 'h3', ['titre-xs']),
                 liste_coches('Landing · équipe · IA · liste', ['Pistes de scénario et storyboards', 'Voix off, sous-titres, traductions', 'Déclinaisons de formats']),
             ]),
             F('Landing · équipe · créas', ['carte-verre'], enfants=[
-                visages_equipe('Landing · équipe · créas', [('thomas', 'Thomas', 'Directeur Artistique'), ('sophie', 'Sophie', 'Chef de Projet'), ('victor', 'Victor', 'Motion Designer'), ('vincent', 'Vincent', 'Cadreur')], '+2'),
+                visages_equipe('Landing · équipe · créas', [('thomas', 'Thomas', 'Directeur Artistique'), ('sophie', 'Sophie', 'Cheffe de Projet'), ('victor', 'Victor', 'Motion Designer'), ('vincent', 'Vincent', 'Cadreur')], '+5'),
                 P('Landing · équipe · créas · sur-titre', 'Notre réseau de créas', ['label', 'label-orange']),
                 H('Landing · équipe · créas · titre', 'Nos créas perfectionnent.', 'h3', ['titre-xs']),
                 liste_coches('Landing · équipe · créas · liste', ['Un directeur artistique dédié', 'Motion designers, monteurs, cadreurs', 'Chaque vidéo validée à votre charte']),
             ]),
         ]),
-        P('Landing · équipe · note', "l'IA pour la vitesse, l'humain pour le goût", ['note-equipe']),
+        P('Landing · équipe · note', "l'IA pour la vitesse, l'humain pour l'authenticité", ['note-equipe']),
     ]),
 ])
 
@@ -2633,10 +2644,10 @@ landing_action = F('Landing · action', ['section', 'section-suite'], tag='secti
 
 QUESTIONS_LANDING = [
     ('«&nbsp;Illimité&nbsp;», vraiment&nbsp;?', "Oui : nous ne comptons pas les vidéos. Nous traitons un projet à fond à la fois, puis nous enchaînons sur le suivant. C'est ce qui rend l'illimité possible, avec une qualité garantie sur chaque vidéo."),
-    ("Faut-il s'engager pour un an&nbsp;?", "[Réponse à confirmer : durée de l'abonnement, conditions de sortie.]"),
-    ('En combien de temps recevons-nous une vidéo&nbsp;?', "[Réponse à confirmer : délai moyen d'une première version, puis des corrections.]"),
-    ('Et si le résultat ne nous plaît pas&nbsp;?', "[Réponse à confirmer : nombre d'allers-retours, rôle du directeur artistique.]"),
-    ('À qui appartiennent les vidéos&nbsp;?', '[Réponse à confirmer : droits sur les vidéos, les musiques et les images.]'),
+    ("Faut-il s'engager pour un an&nbsp;?", 'Tout à fait, nos offres sont annuelles.'),
+    ('En combien de temps recevons-nous une vidéo&nbsp;?', "Cela dépend du projet en question, d'une interview d'expert à une formation e-learning tout en motion design 2D il peut se passer 1 à 5/6 semaines tout compris&nbsp;: direction artistique, tournage, montage, motion design, livraison des projets, allers et retours, etc."),
+    ('Et si le résultat ne nous plaît pas&nbsp;?', "Grâce à nos directeurs artistiques, nous évitons un maximum d'allers et retours, pour que vos projets se passent de la manière la plus fluide."),
+    ('À qui appartiennent les vidéos&nbsp;?', 'Les vidéos sont les vôtres.'),
     ('Où se passent les tournages&nbsp;?', 'Dans notre studio de tournage à Paris, ou chez vous. Agence audiovisuelle à Paris, nous nous déplaçons partout en France pour filmer vos collaborateurs, vos événements et vos produits.'),
     ('Que devons-nous fournir&nbsp;?', "Vos contenus, vos idées de projets et votre charte graphique. Nous nous occupons de tout le reste, de la stratégie vidéo annuelle jusqu'à la livraison."),
 ]
@@ -2662,6 +2673,7 @@ landing_final = F('Landing · appel final', ['section', 'section-sombre', 'secti
         F('Landing · final · bouton', None, 'display: flex; justify-content: center; margin-top: 38px; padding: 0;', enfants=[
             B('Landing · final · réserver', 'Réserver un échange', '#landing-rdv', ['bouton-soleil']),
         ]),
+        badges('Landing · final', 'justify-content: center; margin-top: 34px;'),
     ]),
 ])
 
@@ -2711,11 +2723,11 @@ FAQ_PAGES = {
         ('Comment être prévenus des prochains webinars&nbsp;?', 'Soyez abonnés à notre newsletter La lettre Rolling ou rendez-vous sur notre page <a href="/webinars/">Webinars</a>.'),
     ]),
     'agence': ('Vos questions <em>sur Rolling.</em>', [
-        ('Quel est le lien entre Rolling et Pitchy ?', 'Rolling est née chez Pitchy, avec les mêmes fondateurs. Pitchy équipe les équipes qui créent leurs vidéos elles-mêmes ; Rolling produit pour celles qui veulent déléguer.'),
+        ('Quel est le lien entre Rolling et Pitchy ?', 'Rolling est née chez Pitchy, avec les mêmes fondateurs. <a href="https://www.pitchy.fr/?utm_source=Pitchy&amp;utm_medium=site&amp;utm_campaign=backlink_rolling" target="_blank">Pitchy équipe les équipes</a> qui créent leurs vidéos elles-mêmes ; Rolling produit pour celles qui veulent déléguer.'),
         ('Où êtes-vous basés ?', 'À Paris. Nos équipes de tournage se déplacent dans toute la France.'),
         ('Qui travaillera sur nos vidéos ?', 'Une équipe dédiée : un directeur artistique et un chef de projet, avec nos motion designers, nos cadreurs et notre IA Factory.'),
         ("Comment utilisez-vous l'IA ?", 'Notre IA Factory accélère : pistes de scénario, voix off, sous-titres, traductions, déclinaisons. Nos créas gardent la direction artistique et la validation finale.'),
-        ('Nos données sont-elles protégées ?', "[À compléter : hébergement des données, outils d'IA utilisés, sécurité.]"),
+        ('Nos données sont-elles protégées ?', 'Vos données sont protégées, nous nous efforçons à sélectionner les meilleurs outils et prestataires, sécurisés et hébergés en Europe.'),
     ]),
 }
 NOMS_FAQ = {'rea': 'Réalisations', 'tem': 'Témoignages', 'blog': 'Blog', 'guides': 'Guides', 'webinars': 'Webinars', 'replays': 'Replays', 'agence': "L'agence"}
@@ -2739,8 +2751,8 @@ contenu_haut = F('Contenu · haut', ['section', 'section-entete', 'entete-page',
         W('Contenu · fil d’Ariane', 'rolling-ariane'),
         F('Contenu · présentation', ['agence-hero'], enfants=[
             F('Contenu · textes', None, COLONNE, enfants=[
-                F('Contenu · pastille', ['pastille'], enfants=[P('Contenu · pastille · texte', 'Du contenu à la vidéo')]),
-                H('Contenu · titre', 'Content repurposing&nbsp;: transformez vos contenus <em>en vidéos.</em>', 'h1', ['titre-lg'], 'margin-top: 22px;'),
+                F('Contenu · pastille', ['pastille'], enfants=[P('Contenu · pastille · texte', 'Vos contenus en vidéo')]),
+                H('Contenu · titre', 'Content repurposing&nbsp;: transformez vos contenus écrits <em>en vidéos.</em>', 'h1', ['titre-lg'], 'margin-top: 22px;'),
                 P('Contenu · introduction', "Vos articles, présentations et modules de formation sont déjà écrits, mais de moins en moins lus. En vidéo, les mêmes messages sont enfin vus, par vos clients comme par vos équipes. C'est le principe du <strong>content repurposing</strong>&nbsp;: partir de ce que vous avez déjà, sans repartir de zéro.", ['texte-intro'], 'margin-top: 22px; max-width: 600px;'),
                 F('Contenu · boutons', ['rangee'], 'margin-top: 34px;', enfants=[
                     B('Contenu · réserver', 'Réserver un échange', '/contact/', ['bouton-principal']),
@@ -2751,9 +2763,8 @@ contenu_haut = F('Contenu · haut', ['section', 'section-entete', 'entete-page',
                 D('Contenu · visuel · cadre', ['cadre-photo', 'cadre-video-muette'], 'aspect-ratio: 4 / 3;', enfants=[
                     I('Contenu · visuel · image', 'exemple-serie.webp', "Un rapport devenu une série de vidéos courtes", ['image-couvrante'], taille='large'),
                     video_muette('Contenu · visuel'),
-                    P('Contenu · visuel · bandeau', 'Avant · après', ['bandeau-video']),
+                    P('Contenu · visuel · bandeau', 'Showreel', ['bandeau-video']),
                 ]),
-                P('Contenu · visuel · légende', '[Visuel à fournir : une page du document d’origine et la vidéo qui en est née]', ['texte-petit'], 'padding: 12px 6px 2px;'),
             ]),
         ]),
         F('Contenu · réassurance', ['carte-verre', 'bande-reassurance'], enfants=[
@@ -2764,7 +2775,7 @@ contenu_haut = F('Contenu · haut', ['section', 'section-entete', 'entete-page',
 ])
 
 TYPES_CONTENUS = [
-    ('Un PowerPoint', '<strong>Une série de capsules</strong> de 60&nbsp;s, une idée par vidéo.'),
+    ('Un PowerPoint', '<strong>Une série de capsules</strong> de 60&nbsp;s, une idée par vidéo, ce en quoi le content repurposing consiste.'),
     ('Un article', '<strong>Une vidéo de 90&nbsp;s</strong> et 3 formats courts pour les réseaux.'),
     ('Une page produit', '<strong>Une démo vidéo</strong> de 60&nbsp;s, pour votre site et vos salons.'),
     ('Un rapport annuel', '<strong>Des épisodes</strong> : un chiffre clé, une histoire.'),
@@ -2795,7 +2806,7 @@ def sortie(n, titre, usage, forme=None):
 contenu_schema = F('Contenu · schéma', ['section', 'section-sombre', 'halos-nuit'], tag='section', enfants=[
     F('Contenu · schéma · contenu', ['conteneur'], COLONNE, enfants=[
         entete('Contenu · schéma', '00:02', 'Un contenu, plusieurs vidéos', [("Partez d'un seul document. <em>Repartez avec une série.</em>", 'h2', ['titre-md'])],
-               intro="Un document suffit&nbsp;: nous en tirons plusieurs vidéos, chacune pensée pour son canal. De quoi faire vivre vos réseaux, votre site et votre intranet toute l'année."),
+               intro="Un document suffit&nbsp;: nous en tirons plusieurs vidéos, chacune pensée pour son canal. C'est le Content Repurposing. De quoi faire vivre vos réseaux, votre site et votre intranet toute l'année."),
         F('Contenu · schéma · éventail', ['schema-eventail'], enfants=[
             F('Schéma · vidéos à gauche', ['branches-schema', 'branches-gauche'], enfants=[
                 sortie(1, 'Une vidéo de 90&nbsp;s', 'pour votre site et LinkedIn'),
@@ -2825,7 +2836,7 @@ ETAPES_CONTENU = [
 
 contenu_methode = F('Contenu · méthode', ['section', 'section-suite'], tag='section', enfants=[
     F('Contenu · méthode · contenu', ['conteneur'], COLONNE, enfants=[
-        entete_simple('Contenu · méthode', '00:03', 'La méthode', 'Du fichier à la vidéo, <em>en quatre temps.</em>'),
+        entete_simple('Contenu · méthode', '00:03', 'La méthode de content repurposing', 'Du fichier à la vidéo, <em>en quatre temps.</em>'),
         F('Contenu · méthode · étapes', ['grille-4'], 'margin-top: 40px;', enfants=[
             F('Temps %d' % n, ['carte-verre', 'carte-temps'], enfants=[
                 P('Temps %d · numéro' % n, '%02d' % n, ['numero-temps']),
@@ -2843,11 +2854,11 @@ contenu_cas = F('Contenu · cas client', ['section', 'section-suite'], tag='sect
         F('Contenu · cas · carte', ['carte-verre', 'cas-client'], 'margin-top: 32px;', enfants=[
             D('Contenu · cas · document', ['cadre-photo'], 'aspect-ratio: 4 / 3;', enfants=[
                 I('Contenu · cas · document · image', 'exemple-serie.webp', "Le document d'origine", ['image-couvrante'], taille='large'),
-                P('Contenu · cas · document · bandeau', "Au départ : [document à fournir]", ['bandeau-video']),
+                P('Contenu · cas · document · bandeau', 'Au départ&nbsp;: étude', ['bandeau-video']),
             ]),
             F('Contenu · cas · textes', None, COLONNE, enfants=[
                 P('Contenu · cas · étiquette', 'Un exemple réel, de A à Z', ['label', 'label-violet']),
-                H('Contenu · cas · titre', '[Client] : un PPT de 40 pages, devenu <em>6 vidéos.</em>', 'h2', ['titre-sm'], 'margin-top: 8px;'),
+                H('Contenu · cas · titre', 'Pitchy&nbsp;: un PPT de 40 pages, devenu <em>6 vidéos.</em>', 'h2', ['titre-sm'], 'margin-top: 8px;'),
                 F('Contenu · cas · vidéos', ['apercu-cas'], enfants=[
                     D('Contenu · cas · vidéo %d' % n, ['cadre-photo', 'cadre-video-muette'], 'aspect-ratio: 16 / 9;', enfants=[
                         I('Contenu · cas · vidéo %d · image' % n, img, '', ['image-couvrante'], taille='medium_large'),
@@ -2856,9 +2867,8 @@ contenu_cas = F('Contenu · cas client', ['section', 'section-suite'], tag='sect
                 ]),
                 F('Contenu · cas · chiffres', ['chiffres-cas'], enfants=[
                     P('Contenu · cas · chiffre %d' % n, '<strong>%s</strong>%s' % (v, l), ['chiffre-cas'])
-                    for n, (v, l) in enumerate((('[x]', 'vidéos livrées'), ('[x]&nbsp;%', 'taux de visionnage'), ('[x] jours', 'du document à la 1re vidéo')), 1)
+                    for n, (v, l) in enumerate((('6 ', 'vidéos livrées'), ('80%', 'taux de visionnage'), ('1 jour ', 'du document à la 1re vidéo')), 1)
                 ]),
-                P('Contenu · cas · citation', '« [Citation du client sur ce que la vidéo a changé.] »', ['citation-cas']),
             ]),
         ]),
     ]),
@@ -2867,14 +2877,14 @@ contenu_cas = F('Contenu · cas client', ['section', 'section-suite'], tag='sect
 contenu_exemples = F('Contenu · exemples', ['section', 'section-suite'], tag='section', enfants=[
     F('Contenu · exemples · contenu', ['conteneur'], COLONNE, enfants=[
         entete_simple('Contenu · exemples', '00:05', 'Avant → Après', "D'autres contenus, <em>déjà en vidéo.</em>"),
-        F('Contenu · exemples · grille', ['grille-3'], 'margin-top: 40px;', enfants=[exemple(n, *e, prefixe='Contenu · exemple', video=True) for n, e in enumerate(EXEMPLES[:3], 1)]),
+        F('Contenu · exemples · grille', ['grille-3'], 'margin-top: 40px;', enfants=[exemple(n, *e, prefixe='Contenu · exemple', video=True) for n, e in enumerate(EXEMPLES_CONTENU, 1)]),
         F('Contenu · exemples · bouton', ['rangee'], 'justify-content: center; margin-top: 36px;', enfants=[
             B('Contenu · exemples · toutes', 'Toutes nos réalisations', '/realisations/', ['bouton-verre']),
         ]),
         F('Contenu · prix', ['carte-verre', 'encart-prix'], 'margin-top: 64px;', enfants=[
             F('Contenu · prix · textes', None, COLONNE + ' padding: 0; max-width: 640px;', enfants=[
                 H('Contenu · prix · titre', 'Combien ça coûte&nbsp;?', 'h3', ['titre-xs']),
-                P('Contenu · prix · texte', "Rien de plus. Transformer vos contenus en vidéos est le cœur de l'abonnement : à prix fixe, en illimité, sans devis à chaque projet. Et vos nouveaux projets suivent le même chemin.", ['texte'], 'margin-top: 6px;'),
+                P('Contenu · prix · texte', "Rien de plus. Transformer vos contenus (content repurposing) en vidéos est le cœur de l'abonnement : à prix fixe, en illimité, sans devis à chaque projet. Et vos nouveaux projets suivent le même chemin.", ['texte'], 'margin-top: 6px;'),
             ]),
             B('Contenu · prix · bouton', 'Voir les formules', '/#offres', ['bouton-verre']),
         ]),
@@ -2882,21 +2892,28 @@ contenu_exemples = F('Contenu · exemples', ['section', 'section-suite'], tag='s
 ])
 
 QUESTIONS_CONTENU = [
-    ('Qu’est-ce que le content repurposing ?', "C'est transformer les contenus que vous avez déjà (articles, pages web, présentations, modules de formation) en vidéos à votre charte, pour qu'ils soient enfin vus, en interne comme en externe. Sans repartir de zéro."),
-    ('Par quels contenus commencer ?', "Par ceux qui portent vos messages clés et que personne ne lit assez : pages produit, études, livrets d'accueil, formations. Nous les choisissons ensemble lors du premier échange."),
+    ('Qu’est-ce que le content repurposing ?', "C'est réutiliser un contenu existant sous d'autres formes. Ici, nous transformons vos documents en vidéos courtes, adaptées à chaque canal, sans repartir de zéro."),
     ('Faut-il réécrire nos textes avant de vous les envoyer ?', "Non. Envoyez le contenu tel qu'il est : nous repérons les messages et écrivons les scripts."),
-    ('Combien de vidéos peut-on tirer d’un seul contenu ?', 'Souvent plusieurs : une par message clé, déclinée dans les formats de vos canaux. [À confirmer : exemple courant.]'),
-    ('Nos contenus confidentiels sont-ils protégés ?', "[À compléter : hébergement des données, outils d'IA utilisés, sécurité.]"),
+    ('Combien de vidéos peut-on tirer d’un seul contenu ?', 'Souvent plusieurs : une par message clé, déclinée dans les formats de vos canaux. Par exemple, vos formations au format PPT de 50 pages, transformés en plusieurs chapitres de vidéos e-learning de 60 secondes.'),
     ('Gardez-vous notre charte et notre ton ?', 'Oui : chaque vidéo suit votre charte graphique et le ton de vos contenus. Votre directeur artistique y veille du script à la livraison.'),
-    ('Peut-on partir d’un contenu en anglais ?', '[À confirmer : langues de départ et d’arrivée.]'),
+    ('Peut-on partir d’un contenu en anglais ?', 'Tout à fait, aucun problème, nous gérons avec beaucoup de langues différentes (allemand, anglais, espagnol, etc.).'),
 ]
-contenu_faq = bloc_faq('Contenu · FAQ', '00:06', 'Vos questions', 'Transformer un contenu, <em>en pratique.</em>', [(typo(q), typo(r)) for q, r in QUESTIONS_CONTENU])
+contenu_faq = bloc_faq('Contenu · FAQ', '00:07', 'Vos questions', 'Transformer un contenu, <em>en pratique.</em>', [(typo(q), typo(r)) for q, r in QUESTIONS_CONTENU])
 
 
 def contenu_ressources():
     import copy
     bloc = copy.deepcopy(ressources)
-    trouver(bloc, 'Ressources · timecode').cfg['paragraph'] = '00:07'
+    trouver(bloc, 'Ressources · timecode').cfg['paragraph'] = '00:06'
+    return bloc
+
+
+def agence_ressources():
+    """L'agence : le bloc Ressources (00:06) avec l'introduction de la cliente."""
+    import copy
+    bloc = copy.deepcopy(ressources)
+    trouver(bloc, 'Ressources · timecode').cfg['paragraph'] = '00:06'
+    trouver(bloc, 'Ressources · introduction').cfg['paragraph'] = 'Conseils, guides à télécharger, webinars en direct&nbsp;: nos ressources gratuites made in Rolling pour lancer la vidéo dans vos équipes.'
     return bloc
 
 
@@ -2955,7 +2972,8 @@ PAGES = [
                 ('p-offres-5-faq', "00:04 FAQ de l'abonnement", offres_faq)]),
     ("L'agence", [('p-agence-1-haut', 'Haut de page', agence_haut), ('p-agence-15-video', '00:00 La vidéo de présentation (chapitres facultatifs)', agence_video), ('p-agence-2-histoire', '00:01 Notre histoire', agence_histoire),
                   ('p-agence-3-convictions', '00:02 Nos convictions', agence_convictions), ('p-agence-4-equipe', "00:03 L'équipe", agence_equipe),
-                  ('p-agence-5-lieu', '00:04 Où nous trouver', agence_lieu), ('p-agence-6-faq', '00:05 FAQ', FAQ_BLOCS['agence'])]),
+                  ('p-agence-5-lieu', '00:04 Où nous trouver', agence_lieu), ('p-agence-6-faq', '00:05 FAQ', FAQ_BLOCS['agence']),
+                  ('p-agence-7-ressources', '00:06 Ressources', agence_ressources())]),
     ('Landing', [('p-landing-1-hero', 'Hero et logos', landing_hero), ('p-landing-2-constat', '00:01 Le constat', landing_douleur),
                  ('p-landing-2a-pour-qui', '00:02 Pour qui (avec vos réalisations)', landing_pour_qui),
                  ('p-landing-2b-equipe', '00:03 Notre équipe (experts IA et créas)', landing_equipe), ('p-landing-2c-formules', '00:04 Nos formules', landing_formules),
@@ -2968,9 +2986,10 @@ PAGES = [
     ('Du contenu à la vidéo', [('p-contenu-01-haut', 'Haut de page', contenu_haut), ('p-contenu-02-types', '00:01 Ce que nous transformons', contenu_types),
                                ('p-contenu-03-schema', '00:02 Un document, plusieurs vidéos', contenu_schema), ('p-contenu-04-methode', '00:03 La méthode', contenu_methode),
                                ('p-contenu-05-cas', '00:04 Un cas client', contenu_cas), ('p-contenu-06-exemples', '00:05 Avant → Après et prix', contenu_exemples),
-                               ('p-contenu-07-faq', '00:06 FAQ', contenu_faq), ('p-contenu-08-ressources', '00:07 Ressources', contenu_ressources()),
-                               ('p-contenu-09-final', 'Appel final', contenu_final)]),
+                               ('p-contenu-08-ressources', '00:06 Ressources', contenu_ressources()), ('p-contenu-07-faq', '00:07 FAQ', contenu_faq)]),
 ]
+# Appel final propre à la page content repurposing : gardé dans Mes modèles, hors de la Page complète (la cliente a mis l'appel final commun).
+BLOCS_VARIANTES.append(('p-contenu-09-final', 'Rolling · Du contenu à la vidéo · Appel final', contenu_final))
 
 
 page_texte = F('Page de texte', None, COLONNE + ' align-items: stretch; padding: 0; width: 100%;', tag='article', enfants=[
@@ -3046,7 +3065,7 @@ if __name__ == '__main__':
             print(cle, len(composition['xml_structure']), 'caractères de XML')
         cle_pc = 'pc-' + cles_page[0].split('-')[1]
         with open(os.path.join(dossier, cle_pc + '.json'), 'w', encoding='utf8') as f:
-            json.dump({'cle': cle_pc, 'titre': 'Rolling · Page complète (%s)' % page, 'type': 'page', 'assemble': cles_page + ([] if page in ('Landing', 'Du contenu à la vidéo') else ['13-final'])}, f, ensure_ascii=False, indent=1)
+            json.dump({'cle': cle_pc, 'titre': 'Rolling · Page complète (%s)' % page, 'type': 'page', 'assemble': cles_page + ([] if page == 'Landing' else ['13-final'])}, f, ensure_ascii=False, indent=1)
         print(cle_pc, ':', len(cles_page) + 1, 'blocs')
     # « Page complète » : tous les blocs de l'accueil à la suite, dans un modèle de type page.
     with open(os.path.join(dossier, '99-page-complete.json'), 'w', encoding='utf8') as f:

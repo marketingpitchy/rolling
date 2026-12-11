@@ -3,7 +3,7 @@
  "titre": "Rolling · L'agence · 00:03 L'équipe (version qui défile)",
  "type": "e-flexbox",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"L'agence · équipe\"><e-flexbox configuration-id=\"L'agence · bande créas\"><e-flexbox configuration-id=\"L'agence · bande créas · contenu\"><e-flexbox configuration-id=\"L'agence · équipe · en-tête\"><e-flexbox configuration-id=\"L'agence · équipe · repère\"><e-paragraph configuration-id=\"L'agence · équipe · timecode\"></e-paragraph><e-paragraph configuration-id=\"L'agence · équipe · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"L'agence · équipe · titre\"></e-heading></e-flexbox><e-heading configuration-id=\"L'agence · créas · titre\"></e-heading><e-flexbox configuration-id=\"L'agence · créas · bande\"><e-flexbox configuration-id=\"L'agence · créas\"><e-flexbox configuration-id=\"L'agence créas · Thomas\"><e-image configuration-id=\"L'agence créas · Thomas · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Thomas · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Thomas · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Alex\"><e-image configuration-id=\"L'agence créas · Alex · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Alex · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Alex · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Victor\"><e-image configuration-id=\"L'agence créas · Victor · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Victor · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Victor · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Vincent\"><e-image configuration-id=\"L'agence créas · Vincent · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Vincent · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Vincent · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Sophie\"><e-image configuration-id=\"L'agence créas · Sophie · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Sophie · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Sophie · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Marion\"><e-image configuration-id=\"L'agence créas · Marion · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Marion · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Marion · poste\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox><e-flexbox configuration-id=\"L'agence · ensemble\"><e-paragraph configuration-id=\"L'agence · ensemble · pastille\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence · bande experts\"><e-flexbox configuration-id=\"L'agence · bande experts · contenu\"><e-heading configuration-id=\"L'agence · experts · titre\"></e-heading><e-flexbox configuration-id=\"L'agence · experts · bande\"><e-flexbox configuration-id=\"L'agence · experts\"><e-flexbox configuration-id=\"L'agence experts · Ronan\"><e-image configuration-id=\"L'agence experts · Ronan · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Ronan · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Ronan · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Marion\"><e-image configuration-id=\"L'agence experts · Marion · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Marion · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Marion · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Inès\"><e-image configuration-id=\"L'agence experts · Inès · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Inès · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Inès · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Hakim\"><e-image configuration-id=\"L'agence experts · Hakim · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Hakim · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Hakim · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Maxime\"><e-image configuration-id=\"L'agence experts · Maxime · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Maxime · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Maxime · poste\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"L'agence · équipe\"><e-flexbox configuration-id=\"L'agence · bande créas\"><e-flexbox configuration-id=\"L'agence · bande créas · contenu\"><e-flexbox configuration-id=\"L'agence · équipe · en-tête\"><e-flexbox configuration-id=\"L'agence · équipe · repère\"><e-paragraph configuration-id=\"L'agence · équipe · timecode\"></e-paragraph><e-paragraph configuration-id=\"L'agence · équipe · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"L'agence · équipe · titre\"></e-heading></e-flexbox><e-heading configuration-id=\"L'agence · créas · titre\"></e-heading><e-flexbox configuration-id=\"L'agence · créas · bande\"><e-flexbox configuration-id=\"L'agence · créas\"><e-flexbox configuration-id=\"L'agence créas · Alex\"><e-image configuration-id=\"L'agence créas · Alex · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Alex · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Alex · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Thomas\"><e-image configuration-id=\"L'agence créas · Thomas · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Thomas · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Thomas · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Victor\"><e-image configuration-id=\"L'agence créas · Victor · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Victor · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Victor · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Vincent\"><e-image configuration-id=\"L'agence créas · Vincent · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Vincent · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Vincent · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Sophie\"><e-image configuration-id=\"L'agence créas · Sophie · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Sophie · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Sophie · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Marion\"><e-image configuration-id=\"L'agence créas · Marion · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Marion · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Marion · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence créas · Angie\"><e-image configuration-id=\"L'agence créas · Angie · photo\"></e-image><e-paragraph configuration-id=\"L'agence créas · Angie · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence créas · Angie · poste\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox><e-flexbox configuration-id=\"L'agence · ensemble\"><e-paragraph configuration-id=\"L'agence · ensemble · pastille\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence · bande experts\"><e-flexbox configuration-id=\"L'agence · bande experts · contenu\"><e-heading configuration-id=\"L'agence · experts · titre\"></e-heading><e-flexbox configuration-id=\"L'agence · experts · bande\"><e-flexbox configuration-id=\"L'agence · experts\"><e-flexbox configuration-id=\"L'agence experts · Ronan\"><e-image configuration-id=\"L'agence experts · Ronan · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Ronan · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Ronan · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Marion\"><e-image configuration-id=\"L'agence experts · Marion · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Marion · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Marion · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Inès\"><e-image configuration-id=\"L'agence experts · Inès · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Inès · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Inès · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Hakim\"><e-image configuration-id=\"L'agence experts · Hakim · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Hakim · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Hakim · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Maxime\"><e-image configuration-id=\"L'agence experts · Maxime · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Maxime · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Maxime · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · Nathaniel\"><e-image configuration-id=\"L'agence experts · Nathaniel · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · Nathaniel · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · Nathaniel · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence experts · James\"><e-image configuration-id=\"L'agence experts · James · photo\"></e-image><e-paragraph configuration-id=\"L'agence experts · James · prénom\"></e-paragraph><e-paragraph configuration-id=\"L'agence experts · James · poste\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
    "L'agence · équipe": {
     "tag": "section"
@@ -20,22 +20,7 @@
    },
    "L'agence · créas · titre": {
     "tag": "h3",
-    "title": "Nos <em>créas.</em>"
-   },
-   "L'agence créas · Thomas · photo": {
-    "image": {
-     "src": {
-      "url": "https://media.rolling.invalid/equipe-thomas.jpg",
-      "alt": "Thomas, Directeur Artistique"
-     },
-     "size": "medium"
-    }
-   },
-   "L'agence créas · Thomas · prénom": {
-    "paragraph": "Thomas"
-   },
-   "L'agence créas · Thomas · poste": {
-    "paragraph": "Directeur Artistique"
+    "title": "Notre réseau de <strong>créas.</strong>"
    },
    "L'agence créas · Alex · photo": {
     "image": {
@@ -51,6 +36,21 @@
    },
    "L'agence créas · Alex · poste": {
     "paragraph": "Responsable Équipe Motion Design"
+   },
+   "L'agence créas · Thomas · photo": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/equipe-thomas.jpg",
+      "alt": "Thomas, Directeur Artistique"
+     },
+     "size": "medium"
+    }
+   },
+   "L'agence créas · Thomas · prénom": {
+    "paragraph": "Thomas"
+   },
+   "L'agence créas · Thomas · poste": {
+    "paragraph": "Directeur Artistique"
    },
    "L'agence créas · Victor · photo": {
     "image": {
@@ -86,7 +86,7 @@
     "image": {
      "src": {
       "url": "https://media.rolling.invalid/equipe-sophie.jpg",
-      "alt": "Sophie, Chef de Projet"
+      "alt": "Sophie, Cheffe de Projet"
      },
      "size": "medium"
     }
@@ -95,7 +95,7 @@
     "paragraph": "Sophie"
    },
    "L'agence créas · Sophie · poste": {
-    "paragraph": "Chef de Projet"
+    "paragraph": "Cheffe de Projet"
    },
    "L'agence créas · Marion · photo": {
     "image": {
@@ -111,6 +111,21 @@
    },
    "L'agence créas · Marion · poste": {
     "paragraph": "Responsable Agence vidéo"
+   },
+   "L'agence créas · Angie · photo": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/equipe-angie.jpg",
+      "alt": "Angie, Motion Designer"
+     },
+     "size": "medium"
+    }
+   },
+   "L'agence créas · Angie · prénom": {
+    "paragraph": "Angie"
+   },
+   "L'agence créas · Angie · poste": {
+    "paragraph": "Motion Designer"
    },
    "L'agence · ensemble · pastille": {
     "paragraph": "Ensemble sur chaque projet"
@@ -193,6 +208,36 @@
    },
    "L'agence experts · Maxime · poste": {
     "paragraph": "Product Manager Senior"
+   },
+   "L'agence experts · Nathaniel · photo": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/equipe-nathaniel.jpg",
+      "alt": "Nathaniel, Fullstack Javascript developer"
+     },
+     "size": "medium"
+    }
+   },
+   "L'agence experts · Nathaniel · prénom": {
+    "paragraph": "Nathaniel"
+   },
+   "L'agence experts · Nathaniel · poste": {
+    "paragraph": "Fullstack Javascript developer"
+   },
+   "L'agence experts · James · photo": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/equipe-james.jpg",
+      "alt": "James, Senior developer and Audio Engineer"
+     },
+     "size": "medium"
+    }
+   },
+   "L'agence experts · James · prénom": {
+    "paragraph": "James"
+   },
+   "L'agence experts · James · poste": {
+    "paragraph": "Senior developer and Audio Engineer"
    }
   },
   "classes": {
@@ -226,18 +271,6 @@
    "L'agence · créas": [
     "equipe-defilante"
    ],
-   "L'agence créas · Thomas": [
-    "membre-equipe"
-   ],
-   "L'agence créas · Thomas · photo": [
-    "portrait"
-   ],
-   "L'agence créas · Thomas · prénom": [
-    "nom-membre"
-   ],
-   "L'agence créas · Thomas · poste": [
-    "poste-membre"
-   ],
    "L'agence créas · Alex": [
     "membre-equipe"
    ],
@@ -248,6 +281,18 @@
     "nom-membre"
    ],
    "L'agence créas · Alex · poste": [
+    "poste-membre"
+   ],
+   "L'agence créas · Thomas": [
+    "membre-equipe"
+   ],
+   "L'agence créas · Thomas · photo": [
+    "portrait"
+   ],
+   "L'agence créas · Thomas · prénom": [
+    "nom-membre"
+   ],
+   "L'agence créas · Thomas · poste": [
     "poste-membre"
    ],
    "L'agence créas · Victor": [
@@ -296,6 +341,18 @@
     "nom-membre"
    ],
    "L'agence créas · Marion · poste": [
+    "poste-membre"
+   ],
+   "L'agence créas · Angie": [
+    "membre-equipe"
+   ],
+   "L'agence créas · Angie · photo": [
+    "portrait"
+   ],
+   "L'agence créas · Angie · prénom": [
+    "nom-membre"
+   ],
+   "L'agence créas · Angie · poste": [
     "poste-membre"
    ],
    "L'agence · ensemble": [
@@ -383,6 +440,32 @@
     "nom-membre"
    ],
    "L'agence experts · Maxime · poste": [
+    "poste-membre"
+   ],
+   "L'agence experts · Nathaniel": [
+    "membre-equipe"
+   ],
+   "L'agence experts · Nathaniel · photo": [
+    "portrait",
+    "portrait-sombre"
+   ],
+   "L'agence experts · Nathaniel · prénom": [
+    "nom-membre"
+   ],
+   "L'agence experts · Nathaniel · poste": [
+    "poste-membre"
+   ],
+   "L'agence experts · James": [
+    "membre-equipe"
+   ],
+   "L'agence experts · James · photo": [
+    "portrait",
+    "portrait-sombre"
+   ],
+   "L'agence experts · James · prénom": [
+    "nom-membre"
+   ],
+   "L'agence experts · James · poste": [
     "poste-membre"
    ]
   },

@@ -3,7 +3,7 @@
  "titre": "Rolling · 09 Le meilleur de l'humain",
  "type": "e-flexbox",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"Le meilleur de l'humain\"><e-flexbox configuration-id=\"Humain · contenu\"><e-flexbox configuration-id=\"Humain · en-tête\"><e-flexbox configuration-id=\"Humain · repère\"><e-paragraph configuration-id=\"Humain · timecode\"></e-paragraph><e-paragraph configuration-id=\"Humain · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Humain · titre\"></e-heading><e-paragraph configuration-id=\"Humain · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Humain · direction artistique\"><e-div-block configuration-id=\"DA · visuel\"><e-paragraph configuration-id=\"DA · note accroche\"></e-paragraph><e-image configuration-id=\"DA · flèche\"></e-image><e-image configuration-id=\"DA · vidéo annotée\"></e-image><e-paragraph configuration-id=\"DA · note rythme\"></e-paragraph><e-paragraph configuration-id=\"DA · note charte\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"DA · colonne texte\"><e-paragraph configuration-id=\"DA · étiquette\"></e-paragraph><e-heading configuration-id=\"DA · titre\"></e-heading><e-paragraph configuration-id=\"DA · texte\"></e-paragraph><e-flexbox configuration-id=\"DA · liste wrap\"><e-flexbox configuration-id=\"DA · liste\"><e-flexbox configuration-id=\"DA · liste · ligne 1\"><e-image configuration-id=\"DA · liste · coche 1\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 1\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"DA · liste · ligne 2\"><e-image configuration-id=\"DA · liste · coche 2\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 2\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"DA · liste · ligne 3\"><e-image configuration-id=\"DA · liste · coche 3\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 3\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"DA · liste · ligne 4\"><e-image configuration-id=\"DA · liste · coche 4\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 4\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox><e-flexbox configuration-id=\"DA · contact\"><e-image configuration-id=\"DA · contact · photo\"></e-image><e-paragraph configuration-id=\"DA · contact · texte\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Humain · équipe\"><e-heading configuration-id=\"Équipe · titre\"></e-heading><e-flexbox configuration-id=\"Équipe · portraits\"><e-flexbox configuration-id=\"Équipe · Thomas\"><e-image configuration-id=\"Équipe · Thomas · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Thomas · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Thomas · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Alex\"><e-image configuration-id=\"Équipe · Alex · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Alex · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Alex · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Victor\"><e-image configuration-id=\"Équipe · Victor · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Victor · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Victor · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Vincent\"><e-image configuration-id=\"Équipe · Vincent · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Vincent · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Vincent · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Sophie\"><e-image configuration-id=\"Équipe · Sophie · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Sophie · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Sophie · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Marion\"><e-image configuration-id=\"Équipe · Marion · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Marion · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Marion · poste\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"Le meilleur de l'humain\"><e-flexbox configuration-id=\"Humain · contenu\"><e-flexbox configuration-id=\"Humain · en-tête\"><e-flexbox configuration-id=\"Humain · repère\"><e-paragraph configuration-id=\"Humain · timecode\"></e-paragraph><e-paragraph configuration-id=\"Humain · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Humain · titre\"></e-heading><e-paragraph configuration-id=\"Humain · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Humain · direction artistique\"><e-div-block configuration-id=\"DA · visuel\"><e-paragraph configuration-id=\"DA · note accroche\"></e-paragraph><e-image configuration-id=\"DA · flèche\"></e-image><e-image configuration-id=\"DA · vidéo annotée\"></e-image><e-paragraph configuration-id=\"DA · note rythme\"></e-paragraph><e-paragraph configuration-id=\"DA · note charte\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"DA · colonne texte\"><e-paragraph configuration-id=\"DA · étiquette\"></e-paragraph><e-heading configuration-id=\"DA · titre\"></e-heading><e-paragraph configuration-id=\"DA · texte\"></e-paragraph><e-flexbox configuration-id=\"DA · liste wrap\"><e-flexbox configuration-id=\"DA · liste\"><e-flexbox configuration-id=\"DA · liste · ligne 1\"><e-image configuration-id=\"DA · liste · coche 1\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 1\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"DA · liste · ligne 2\"><e-image configuration-id=\"DA · liste · coche 2\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 2\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"DA · liste · ligne 3\"><e-image configuration-id=\"DA · liste · coche 3\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 3\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"DA · liste · ligne 4\"><e-image configuration-id=\"DA · liste · coche 4\"></e-image><e-paragraph configuration-id=\"DA · liste · texte 4\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox><e-flexbox configuration-id=\"DA · contact\"><e-image configuration-id=\"DA · contact · photo\"></e-image><e-paragraph configuration-id=\"DA · contact · texte\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Humain · équipe\"><e-heading configuration-id=\"Équipe · titre\"></e-heading><e-flexbox configuration-id=\"Équipe · portraits\"><e-flexbox configuration-id=\"Équipe · Tomasz\"><e-image configuration-id=\"Équipe · Tomasz · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Tomasz · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Tomasz · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Thomas\"><e-image configuration-id=\"Équipe · Thomas · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Thomas · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Thomas · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Alex\"><e-image configuration-id=\"Équipe · Alex · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Alex · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Alex · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Victor\"><e-image configuration-id=\"Équipe · Victor · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Victor · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Victor · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Vincent\"><e-image configuration-id=\"Équipe · Vincent · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Vincent · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Vincent · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Sophie\"><e-image configuration-id=\"Équipe · Sophie · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Sophie · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Sophie · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Marion\"><e-image configuration-id=\"Équipe · Marion · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Marion · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Marion · poste\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Équipe · Angie\"><e-image configuration-id=\"Équipe · Angie · photo\"></e-image><e-paragraph configuration-id=\"Équipe · Angie · prénom\"></e-paragraph><e-paragraph configuration-id=\"Équipe · Angie · poste\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
    "Le meilleur de l'humain": {
     "_cssid": "humain",
@@ -20,7 +20,7 @@
     "title": "Le meilleur <em>de l'humain.</em>"
    },
    "Humain · introduction": {
-    "paragraph": "<strong>L'IA va vite. Nos créatifs font la différence.</strong> Une équipe créa derrière chaque vidéo pour un résultat qui accroche et respecte votre charte."
+    "paragraph": "<strong>L'IA va vite. Les créatifs de notre agence vidéo font la différence.</strong> Une équipe créa derrière chaque vidéo pour un résultat qui accroche et respecte votre charte."
    },
    "DA · note accroche": {
     "paragraph": "accroche dès la 1<sup>re</sup> seconde"
@@ -67,7 +67,7 @@
     }
    },
    "DA · liste · texte 1": {
-    "paragraph": "Un directeur artistique dédié à votre compte"
+    "paragraph": "Votre directeur artistique dédié à votre compte"
    },
    "DA · liste · coche 2": {
     "image": {
@@ -78,7 +78,7 @@
     }
    },
    "DA · liste · texte 2": {
-    "paragraph": "Une direction créative exigeante sur chaque livrable"
+    "paragraph": "Avec une direction créative exigeante sur chaque livrable"
    },
    "DA · liste · coche 3": {
     "image": {
@@ -117,6 +117,21 @@
    "Équipe · titre": {
     "tag": "h3",
     "title": "Le réseau de talents qui <em>sublime vos vidéos.</em>"
+   },
+   "Équipe · Tomasz · photo": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/equipe-tomasz.jpg",
+      "alt": "Tomasz, Motion Designer"
+     },
+     "size": "medium"
+    }
+   },
+   "Équipe · Tomasz · prénom": {
+    "paragraph": "Tomasz"
+   },
+   "Équipe · Tomasz · poste": {
+    "paragraph": "Motion Designer"
    },
    "Équipe · Thomas · photo": {
     "image": {
@@ -182,7 +197,7 @@
     "image": {
      "src": {
       "url": "https://media.rolling.invalid/equipe-sophie.jpg",
-      "alt": "Sophie, Chef de Projet"
+      "alt": "Sophie, Cheffe de Projet"
      },
      "size": "medium"
     }
@@ -191,7 +206,7 @@
     "paragraph": "Sophie"
    },
    "Équipe · Sophie · poste": {
-    "paragraph": "Chef de Projet"
+    "paragraph": "Cheffe de Projet"
    },
    "Équipe · Marion · photo": {
     "image": {
@@ -207,6 +222,21 @@
    },
    "Équipe · Marion · poste": {
     "paragraph": "Responsable Agence vidéo"
+   },
+   "Équipe · Angie · photo": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/equipe-angie.jpg",
+      "alt": "Angie, Motion Designer"
+     },
+     "size": "medium"
+    }
+   },
+   "Équipe · Angie · prénom": {
+    "paragraph": "Angie"
+   },
+   "Équipe · Angie · poste": {
+    "paragraph": "Motion Designer"
    }
   },
   "classes": {
@@ -313,6 +343,18 @@
     "grille-equipe",
     "defile-partout"
    ],
+   "Équipe · Tomasz": [
+    "membre-equipe"
+   ],
+   "Équipe · Tomasz · photo": [
+    "portrait"
+   ],
+   "Équipe · Tomasz · prénom": [
+    "nom-membre"
+   ],
+   "Équipe · Tomasz · poste": [
+    "poste-membre"
+   ],
    "Équipe · Thomas": [
     "membre-equipe"
    ],
@@ -383,6 +425,18 @@
     "nom-membre"
    ],
    "Équipe · Marion · poste": [
+    "poste-membre"
+   ],
+   "Équipe · Angie": [
+    "membre-equipe"
+   ],
+   "Équipe · Angie · photo": [
+    "portrait"
+   ],
+   "Équipe · Angie · prénom": [
+    "nom-membre"
+   ],
+   "Équipe · Angie · poste": [
     "poste-membre"
    ]
   },

@@ -55,7 +55,7 @@
     }
    },
    "Landing · équipe · IA · autres": {
-    "paragraph": "+1"
+    "paragraph": "+3"
    },
    "Landing · équipe · IA · sur-titre": {
     "paragraph": "Nos experts IA"
@@ -110,7 +110,7 @@
     "image": {
      "src": {
       "url": "https://media.rolling.invalid/equipe-sophie.jpg",
-      "alt": "Sophie, Chef de Projet"
+      "alt": "Sophie, Cheffe de Projet"
      },
      "size": "thumbnail"
     }
@@ -134,7 +134,7 @@
     }
    },
    "Landing · équipe · créas · autres": {
-    "paragraph": "+2"
+    "paragraph": "+5"
    },
    "Landing · équipe · créas · sur-titre": {
     "paragraph": "Notre réseau de créas"
@@ -177,7 +177,7 @@
     "paragraph": "Chaque vidéo validée à votre charte"
    },
    "Landing · équipe · note": {
-    "paragraph": "l'IA pour la vitesse, l'humain pour le goût"
+    "paragraph": "l'IA pour la vitesse, l'humain pour l'authenticité"
    }
   },
   "classes": {

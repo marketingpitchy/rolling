@@ -3,7 +3,7 @@
  "titre": "Rolling · L'agence · 00:00 La vidéo de présentation (chapitres facultatifs)",
  "type": "e-flexbox",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"L'agence · vidéo\"><e-flexbox configuration-id=\"L'agence · vidéo · contenu\"><e-flexbox configuration-id=\"L'agence · vidéo · en-tête\"><e-flexbox configuration-id=\"L'agence · vidéo · repère\"><e-paragraph configuration-id=\"L'agence · vidéo · timecode\"></e-paragraph><e-paragraph configuration-id=\"L'agence · vidéo · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"L'agence · vidéo · titre\"></e-heading><e-paragraph configuration-id=\"L'agence · vidéo · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence · vidéo · scène\"><e-div-block configuration-id=\"L'agence · vidéo · cadre\"><e-div-block configuration-id=\"L'agence · vidéo · écran\"><e-image configuration-id=\"L'agence · vidéo · affiche\"></e-image><e-paragraph configuration-id=\"L'agence · vidéo · lecteur\"></e-paragraph><e-paragraph configuration-id=\"L'agence · vidéo · bandeau\"></e-paragraph><e-paragraph configuration-id=\"L'agence · vidéo · durée\"></e-paragraph><e-image configuration-id=\"L'agence · vidéo · lecture\"></e-image></e-div-block></e-div-block><e-paragraph configuration-id=\"L'agence · vidéo · chapitres\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"L'agence · vidéo\"><e-flexbox configuration-id=\"L'agence · vidéo · contenu\"><e-flexbox configuration-id=\"L'agence · vidéo · en-tête\"><e-flexbox configuration-id=\"L'agence · vidéo · repère\"><e-paragraph configuration-id=\"L'agence · vidéo · timecode\"></e-paragraph><e-paragraph configuration-id=\"L'agence · vidéo · sur-titre\"></e-paragraph></e-flexbox><e-heading configuration-id=\"L'agence · vidéo · titre\"></e-heading><e-paragraph configuration-id=\"L'agence · vidéo · introduction\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"L'agence · vidéo · scène\"><e-div-block configuration-id=\"L'agence · vidéo · cadre\"><e-div-block configuration-id=\"L'agence · vidéo · écran\"><e-image configuration-id=\"L'agence · vidéo · affiche\"></e-image><e-paragraph configuration-id=\"L'agence · vidéo · lecteur\"></e-paragraph><e-image configuration-id=\"L'agence · vidéo · lecture\"></e-image></e-div-block></e-div-block><e-paragraph configuration-id=\"L'agence · vidéo · chapitres\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
    "L'agence · vidéo": {
     "tag": "section"
@@ -12,11 +12,11 @@
     "paragraph": "00:00"
    },
    "L'agence · vidéo · sur-titre": {
-    "paragraph": "En 90 secondes"
+    "paragraph": "En 54 secondes"
    },
    "L'agence · vidéo · titre": {
     "tag": "h2",
-    "title": "Rolling, <em>en 90 secondes.</em>"
+    "title": "Rolling, <em>en 54 secondes.</em>"
    },
    "L'agence · vidéo · introduction": {
     "paragraph": "Qui nous sommes, comment nous travaillons, qui va produire vos vidéos."
@@ -30,13 +30,7 @@
     }
    },
    "L'agence · vidéo · lecteur": {
-    "paragraph": "⟦widget:rolling-video|source=lien|mode=boucle|titre=Rolling en 90 secondes|libelle=Lire avec le son : %s⟧"
-   },
-   "L'agence · vidéo · bandeau": {
-    "paragraph": "Notre présentation"
-   },
-   "L'agence · vidéo · durée": {
-    "paragraph": "1:30"
+    "paragraph": "⟦widget:rolling-video|source=lien|mode=boucle|titre=Rolling en 54 secondes|libelle=Lire avec le son : %s⟧"
    },
    "L'agence · vidéo · lecture": {
     "image": {
@@ -84,12 +78,6 @@
    ],
    "L'agence · vidéo · affiche": [
     "image-couvrante"
-   ],
-   "L'agence · vidéo · bandeau": [
-    "bandeau-video"
-   ],
-   "L'agence · vidéo · durée": [
-    "duree"
    ],
    "L'agence · vidéo · lecture": [
     "lecture-centre"

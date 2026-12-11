@@ -36,13 +36,13 @@
     "paragraph": "⟦widget:rolling-video|source=lien|mode=muet|titre=⟧"
    },
    "Contenu · exemple 1 · client": {
-    "paragraph": ""
+    "paragraph": "VEOLIA"
    },
    "Contenu · exemple 1 · avant": {
-    "paragraph": "Article de blog"
+    "paragraph": "Interview"
    },
    "Contenu · exemple 1 · après": {
-    "paragraph": "vidéo de 90&nbsp;s"
+    "paragraph": "Présentation manager"
    },
    "Contenu · exemple 1 · voir": {
     "paragraph": "Voir la réalisation"
@@ -65,7 +65,7 @@
     "paragraph": "⟦widget:rolling-video|source=lien|mode=muet|titre=⟧"
    },
    "Contenu · exemple 2 · client": {
-    "paragraph": ""
+    "paragraph": "L'Oréal"
    },
    "Contenu · exemple 2 · avant": {
     "paragraph": "Page web produit"
@@ -94,13 +94,13 @@
     "paragraph": "⟦widget:rolling-video|source=lien|mode=muet|titre=⟧"
    },
    "Contenu · exemple 3 · client": {
-    "paragraph": ""
+    "paragraph": "SNCF"
    },
    "Contenu · exemple 3 · avant": {
-    "paragraph": "Module de formation"
+    "paragraph": "Formation"
    },
    "Contenu · exemple 3 · après": {
-    "paragraph": "microlearning 60&nbsp;s"
+    "paragraph": "E-learning SCORM"
    },
    "Contenu · exemple 3 · voir": {
     "paragraph": "Voir la réalisation"
@@ -116,7 +116,7 @@
     "title": "Combien ça coûte&nbsp;?"
    },
    "Contenu · prix · texte": {
-    "paragraph": "Rien de plus. Transformer vos contenus en vidéos est le cœur de l'abonnement : à prix fixe, en illimité, sans devis à chaque projet. Et vos nouveaux projets suivent le même chemin."
+    "paragraph": "Rien de plus. Transformer vos contenus (content repurposing) en vidéos est le cœur de l'abonnement : à prix fixe, en illimité, sans devis à chaque projet. Et vos nouveaux projets suivent le même chemin."
    },
    "Contenu · prix · bouton": {
     "text": "Voir les formules",

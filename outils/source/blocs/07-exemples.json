@@ -60,7 +60,7 @@
     }
    },
    "Exemple 2 · client": {
-    "paragraph": ""
+    "paragraph": "L'Oréal"
    },
    "Exemple 2 · avant": {
     "paragraph": "Page web produit"
@@ -86,13 +86,13 @@
     }
    },
    "Exemple 3 · client": {
-    "paragraph": ""
+    "paragraph": "SNCF"
    },
    "Exemple 3 · avant": {
-    "paragraph": "Module de formation"
+    "paragraph": "Formation"
    },
    "Exemple 3 · après": {
-    "paragraph": "microlearning 60&nbsp;s"
+    "paragraph": "e-learning SCORM"
    },
    "Exemple 3 · voir": {
     "paragraph": "Voir la réalisation"
@@ -112,13 +112,13 @@
     }
    },
    "Exemple 4 · client": {
-    "paragraph": ""
+    "paragraph": "FNAC/Darty"
    },
    "Exemple 4 · avant": {
-    "paragraph": "Communiqué"
+    "paragraph": "Événement"
    },
    "Exemple 4 · après": {
-    "paragraph": "annonce vidéo LinkedIn"
+    "paragraph": "Aftermovie"
    },
    "Exemple 4 · voir": {
     "paragraph": "Voir la réalisation"
@@ -164,10 +164,10 @@
     }
    },
    "Exemple 6 · client": {
-    "paragraph": ""
+    "paragraph": "Veolia"
    },
    "Exemple 6 · avant": {
-    "paragraph": "Séminaire &amp; équipes"
+    "paragraph": "Équipes"
    },
    "Exemple 6 · après": {
     "paragraph": "interviews &amp; rétrospectives"

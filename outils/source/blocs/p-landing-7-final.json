@@ -3,7 +3,7 @@
  "titre": "Rolling · Landing · Appel final",
  "type": "e-flexbox",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"Landing · appel final\"><e-image configuration-id=\"Landing · final · verre cannelé\"></e-image><e-flexbox configuration-id=\"Landing · final · contenu\"><e-heading configuration-id=\"Landing · final · titre\"></e-heading><e-paragraph configuration-id=\"Landing · final · texte\"></e-paragraph><e-flexbox configuration-id=\"Landing · final · bouton\"><e-button configuration-id=\"Landing · final · réserver\"></e-button></e-flexbox></e-flexbox></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"Landing · appel final\"><e-image configuration-id=\"Landing · final · verre cannelé\"></e-image><e-flexbox configuration-id=\"Landing · final · contenu\"><e-heading configuration-id=\"Landing · final · titre\"></e-heading><e-paragraph configuration-id=\"Landing · final · texte\"></e-paragraph><e-flexbox configuration-id=\"Landing · final · bouton\"><e-button configuration-id=\"Landing · final · réserver\"></e-button></e-flexbox><e-flexbox configuration-id=\"Landing · final · badges\"><e-flexbox configuration-id=\"Landing · final · badge · IA sécurisée\"><e-image configuration-id=\"Landing · final · badge · IA sécurisée · icône\"></e-image><e-paragraph configuration-id=\"Landing · final · badge · IA sécurisée · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Landing · final · badge · Données hébergées en Europe\"><e-image configuration-id=\"Landing · final · badge · Données hébergées en Europe · icône\"></e-image><e-paragraph configuration-id=\"Landing · final · badge · Données hébergées en Europe · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Landing · final · badge · Conforme RGPD\"><e-image configuration-id=\"Landing · final · badge · Conforme RGPD · icône\"></e-image><e-paragraph configuration-id=\"Landing · final · badge · Conforme RGPD · texte\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
    "Landing · appel final": {
     "tag": "section"
@@ -28,6 +28,39 @@
     "link": {
      "destination": "#landing-rdv"
     }
+   },
+   "Landing · final · badge · IA sécurisée · icône": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/badge-securite.webp"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Landing · final · badge · IA sécurisée · texte": {
+    "paragraph": "IA sécurisée"
+   },
+   "Landing · final · badge · Données hébergées en Europe · icône": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/badge-europe.webp"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Landing · final · badge · Données hébergées en Europe · texte": {
+    "paragraph": "Données hébergées en Europe"
+   },
+   "Landing · final · badge · Conforme RGPD · icône": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/badge-rgpd.webp"
+     },
+     "size": "thumbnail"
+    }
+   },
+   "Landing · final · badge · Conforme RGPD · texte": {
+    "paragraph": "Conforme RGPD"
    }
   },
   "classes": {
@@ -53,12 +86,34 @@
    ],
    "Landing · final · réserver": [
     "bouton-soleil"
+   ],
+   "Landing · final · badges": [
+    "rangee"
+   ],
+   "Landing · final · badge · IA sécurisée": [
+    "badge-securite"
+   ],
+   "Landing · final · badge · IA sécurisée · icône": [
+    "icone-badge"
+   ],
+   "Landing · final · badge · Données hébergées en Europe": [
+    "badge-securite"
+   ],
+   "Landing · final · badge · Données hébergées en Europe · icône": [
+    "icone-badge"
+   ],
+   "Landing · final · badge · Conforme RGPD": [
+    "badge-securite"
+   ],
+   "Landing · final · badge · Conforme RGPD · icône": [
+    "icone-badge"
    ]
   },
   "style": {
    "Landing · final · contenu": "display: flex; flex-direction: column; gap: 0; align-items: center; z-index: 1;",
    "Landing · final · texte": "margin-top: 34px; max-width: 600px;",
-   "Landing · final · bouton": "display: flex; justify-content: center; margin-top: 38px; padding: 0;"
+   "Landing · final · bouton": "display: flex; justify-content: center; margin-top: 38px; padding: 0;",
+   "Landing · final · badges": "justify-content: center; margin-top: 34px;"
   }
  },
  "brut": {}

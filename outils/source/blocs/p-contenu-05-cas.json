@@ -3,7 +3,7 @@
  "titre": "Rolling · Du contenu à la vidéo · 00:04 Un cas client",
  "type": "e-flexbox",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"Contenu · cas client\"><e-flexbox configuration-id=\"Contenu · cas · contenu\"><e-flexbox configuration-id=\"Contenu · cas · en-tête\"><e-flexbox configuration-id=\"Contenu · cas · repère\"><e-paragraph configuration-id=\"Contenu · cas · timecode\"></e-paragraph><e-paragraph configuration-id=\"Contenu · cas · sur-titre\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contenu · cas · carte\"><e-div-block configuration-id=\"Contenu · cas · document\"><e-image configuration-id=\"Contenu · cas · document · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · document · bandeau\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Contenu · cas · textes\"><e-paragraph configuration-id=\"Contenu · cas · étiquette\"></e-paragraph><e-heading configuration-id=\"Contenu · cas · titre\"></e-heading><e-flexbox configuration-id=\"Contenu · cas · vidéos\"><e-div-block configuration-id=\"Contenu · cas · vidéo 1\"><e-image configuration-id=\"Contenu · cas · vidéo 1 · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · vidéo 1 · vidéo muette\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Contenu · cas · vidéo 2\"><e-image configuration-id=\"Contenu · cas · vidéo 2 · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · vidéo 2 · vidéo muette\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Contenu · cas · vidéo 3\"><e-image configuration-id=\"Contenu · cas · vidéo 3 · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · vidéo 3 · vidéo muette\"></e-paragraph></e-div-block></e-flexbox><e-flexbox configuration-id=\"Contenu · cas · chiffres\"><e-paragraph configuration-id=\"Contenu · cas · chiffre 1\"></e-paragraph><e-paragraph configuration-id=\"Contenu · cas · chiffre 2\"></e-paragraph><e-paragraph configuration-id=\"Contenu · cas · chiffre 3\"></e-paragraph></e-flexbox><e-paragraph configuration-id=\"Contenu · cas · citation\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"Contenu · cas client\"><e-flexbox configuration-id=\"Contenu · cas · contenu\"><e-flexbox configuration-id=\"Contenu · cas · en-tête\"><e-flexbox configuration-id=\"Contenu · cas · repère\"><e-paragraph configuration-id=\"Contenu · cas · timecode\"></e-paragraph><e-paragraph configuration-id=\"Contenu · cas · sur-titre\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contenu · cas · carte\"><e-div-block configuration-id=\"Contenu · cas · document\"><e-image configuration-id=\"Contenu · cas · document · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · document · bandeau\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Contenu · cas · textes\"><e-paragraph configuration-id=\"Contenu · cas · étiquette\"></e-paragraph><e-heading configuration-id=\"Contenu · cas · titre\"></e-heading><e-flexbox configuration-id=\"Contenu · cas · vidéos\"><e-div-block configuration-id=\"Contenu · cas · vidéo 1\"><e-image configuration-id=\"Contenu · cas · vidéo 1 · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · vidéo 1 · vidéo muette\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Contenu · cas · vidéo 2\"><e-image configuration-id=\"Contenu · cas · vidéo 2 · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · vidéo 2 · vidéo muette\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Contenu · cas · vidéo 3\"><e-image configuration-id=\"Contenu · cas · vidéo 3 · image\"></e-image><e-paragraph configuration-id=\"Contenu · cas · vidéo 3 · vidéo muette\"></e-paragraph></e-div-block></e-flexbox><e-flexbox configuration-id=\"Contenu · cas · chiffres\"><e-paragraph configuration-id=\"Contenu · cas · chiffre 1\"></e-paragraph><e-paragraph configuration-id=\"Contenu · cas · chiffre 2\"></e-paragraph><e-paragraph configuration-id=\"Contenu · cas · chiffre 3\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
    "Contenu · cas client": {
     "tag": "section"
@@ -24,14 +24,14 @@
     }
    },
    "Contenu · cas · document · bandeau": {
-    "paragraph": "Au départ : [document à fournir]"
+    "paragraph": "Au départ&nbsp;: étude"
    },
    "Contenu · cas · étiquette": {
     "paragraph": "Un exemple réel, de A à Z"
    },
    "Contenu · cas · titre": {
     "tag": "h2",
-    "title": "[Client] : un PPT de 40 pages, devenu <em>6 vidéos.</em>"
+    "title": "Pitchy&nbsp;: un PPT de 40 pages, devenu <em>6 vidéos.</em>"
    },
    "Contenu · cas · vidéo 1 · image": {
     "image": {
@@ -67,16 +67,13 @@
     "paragraph": "⟦widget:rolling-video|source=lien|mode=muet|titre=⟧"
    },
    "Contenu · cas · chiffre 1": {
-    "paragraph": "<strong>[x]</strong>vidéos livrées"
+    "paragraph": "<strong>6 </strong>vidéos livrées"
    },
    "Contenu · cas · chiffre 2": {
-    "paragraph": "<strong>[x]&nbsp;%</strong>taux de visionnage"
+    "paragraph": "<strong>80%</strong>taux de visionnage"
    },
    "Contenu · cas · chiffre 3": {
-    "paragraph": "<strong>[x] jours</strong>du document à la 1re vidéo"
-   },
-   "Contenu · cas · citation": {
-    "paragraph": "« [Citation du client sur ce que la vidéo a changé.] »"
+    "paragraph": "<strong>1 jour </strong>du document à la 1re vidéo"
    }
   },
   "classes": {
@@ -151,9 +148,6 @@
    ],
    "Contenu · cas · chiffre 3": [
     "chiffre-cas"
-   ],
-   "Contenu · cas · citation": [
-    "citation-cas"
    ]
   },
   "style": {

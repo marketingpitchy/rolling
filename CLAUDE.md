@@ -1272,6 +1272,20 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   construction régénère les ids de tous les blocs** ⇒ un bloc dont seuls les ids changent ferait une fausse « V2 » chez la cliente
   pour tout modèle qu'elle a modifié : comparer sans ids (`id` + ids de style `e-<id>-<n>`) et remettre ces fichiers depuis git
   avant le commit ; mu-plugin hors ligne : réponse `[]` pour les modèles, `types_data.block.categories` pour `/templates/info/`.
+- **0.8.1 (textes du site en ligne reportés, « mets à jour mes textes pour tout le site »)** : accueil, L'agence, landing,
+  content repurposing relus sur agence-rolling.fr (REST `wp-json/wp/v2/pages?slug=…`, scratchpad live2/ + theme-txt/sdiff.py)
+  et reportés dans blocs.py (fiches en ligne : aucun texte modifié). Accueil : listes du Pour qui interne propres à l'accueil
+  (`TEXTES_INTERNE`, la landing garde `TEXTES_INTERNE_LANDING`), Avant / Après avec clients (L'Oréal, SNCF, FNAC/Darty, Veolia ;
+  `exemple(..., client=)`), lien Pitchy avec UTM (`PITCHY`), FAQ. Équipes : Tomasz, Angie (créas), James, Nathaniel (experts IA)
+  ⇒ photos prises sur son site (`equipe-*.jpg` dans assets/medias, hors git ; medias.json), Sophie « Cheffe de Projet ».
+  L'agence : vidéo « en 54 secondes », nouveau bloc `p-agence-7-ressources` (00:06, dans la Page complète). Landing : H1
+  « L'agence vidéo par abonnement, en illimité. », badges sous l'appel final. Contenu : `EXEMPLES_CONTENU`, cas client Pitchy
+  (6 vidéos / 80 % / 1 jour, sans citation), Ressources 00:06 puis FAQ 00:07, appel final commun (13-final) ; ancien appel
+  propre = variante `p-contenu-09-final`. Gardés malgré le site : « +500 », « Guides et REX ». **Leçon** : un réglage zone de
+  texte non vide d'un widget maison (`chapitres`) fait échouer l'enregistrement (« paragraph: invalid_value ») ⇒ chapitres
+  laissés vides dans le bloc. Erreurs relevées sur ses pages : timecodes landing (deux 00:05), contenu (00:07 avant 00:06),
+  L'agence « En 90 secondes ». Test de mise à jour : partir du **zip livré** (une construction intermédiaire installée
+  réécrit tous les modèles et ferait de fausses V2).
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente

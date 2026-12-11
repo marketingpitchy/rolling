@@ -3,7 +3,7 @@
  "titre": "Rolling · Du contenu à la vidéo · Haut de page",
  "type": "e-flexbox",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"Contenu · haut\"><e-flexbox configuration-id=\"Contenu · haut · contenu\"><e-paragraph configuration-id=\"Contenu · fil d’Ariane\"></e-paragraph><e-flexbox configuration-id=\"Contenu · présentation\"><e-flexbox configuration-id=\"Contenu · textes\"><e-flexbox configuration-id=\"Contenu · pastille\"><e-paragraph configuration-id=\"Contenu · pastille · texte\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Contenu · titre\"></e-heading><e-paragraph configuration-id=\"Contenu · introduction\"></e-paragraph><e-flexbox configuration-id=\"Contenu · boutons\"><e-button configuration-id=\"Contenu · réserver\"></e-button><e-button configuration-id=\"Contenu · formules\"></e-button></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contenu · visuel\"><e-div-block configuration-id=\"Contenu · visuel · cadre\"><e-image configuration-id=\"Contenu · visuel · image\"></e-image><e-paragraph configuration-id=\"Contenu · visuel · vidéo muette\"></e-paragraph><e-paragraph configuration-id=\"Contenu · visuel · bandeau\"></e-paragraph></e-div-block><e-paragraph configuration-id=\"Contenu · visuel · légende\"></e-paragraph></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance\"><e-flexbox configuration-id=\"Contenu · réassurance · Validé par un directeur artistique\"><e-image configuration-id=\"Contenu · réassurance · Validé par un directeur artistique · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Validé par un directeur artistique · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance · Contenus confidentiels protégés\"><e-image configuration-id=\"Contenu · réassurance · Contenus confidentiels protégés · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Contenus confidentiels protégés · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance · Données hébergées en Europe\"><e-image configuration-id=\"Contenu · réassurance · Données hébergées en Europe · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Données hébergées en Europe · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance · Inclus dans l'abonnement, sans devis\"><e-image configuration-id=\"Contenu · réassurance · Inclus dans l'abonnement, sans devis · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Inclus dans l'abonnement, sans devis · texte\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"Contenu · haut\"><e-flexbox configuration-id=\"Contenu · haut · contenu\"><e-paragraph configuration-id=\"Contenu · fil d’Ariane\"></e-paragraph><e-flexbox configuration-id=\"Contenu · présentation\"><e-flexbox configuration-id=\"Contenu · textes\"><e-flexbox configuration-id=\"Contenu · pastille\"><e-paragraph configuration-id=\"Contenu · pastille · texte\"></e-paragraph></e-flexbox><e-heading configuration-id=\"Contenu · titre\"></e-heading><e-paragraph configuration-id=\"Contenu · introduction\"></e-paragraph><e-flexbox configuration-id=\"Contenu · boutons\"><e-button configuration-id=\"Contenu · réserver\"></e-button><e-button configuration-id=\"Contenu · formules\"></e-button></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contenu · visuel\"><e-div-block configuration-id=\"Contenu · visuel · cadre\"><e-image configuration-id=\"Contenu · visuel · image\"></e-image><e-paragraph configuration-id=\"Contenu · visuel · vidéo muette\"></e-paragraph><e-paragraph configuration-id=\"Contenu · visuel · bandeau\"></e-paragraph></e-div-block></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance\"><e-flexbox configuration-id=\"Contenu · réassurance · Validé par un directeur artistique\"><e-image configuration-id=\"Contenu · réassurance · Validé par un directeur artistique · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Validé par un directeur artistique · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance · Contenus confidentiels protégés\"><e-image configuration-id=\"Contenu · réassurance · Contenus confidentiels protégés · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Contenus confidentiels protégés · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance · Données hébergées en Europe\"><e-image configuration-id=\"Contenu · réassurance · Données hébergées en Europe · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Données hébergées en Europe · texte\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Contenu · réassurance · Inclus dans l'abonnement, sans devis\"><e-image configuration-id=\"Contenu · réassurance · Inclus dans l'abonnement, sans devis · coche\"></e-image><e-paragraph configuration-id=\"Contenu · réassurance · Inclus dans l'abonnement, sans devis · texte\"></e-paragraph></e-flexbox></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
    "Contenu · haut": {
     "tag": "section"
@@ -12,11 +12,11 @@
     "paragraph": "⟦widget:rolling-ariane⟧"
    },
    "Contenu · pastille · texte": {
-    "paragraph": "Du contenu à la vidéo"
+    "paragraph": "Vos contenus en vidéo"
    },
    "Contenu · titre": {
     "tag": "h1",
-    "title": "Content repurposing&nbsp;: transformez vos contenus <em>en vidéos.</em>"
+    "title": "Content repurposing&nbsp;: transformez vos contenus écrits <em>en vidéos.</em>"
    },
    "Contenu · introduction": {
     "paragraph": "Vos articles, présentations et modules de formation sont déjà écrits, mais de moins en moins lus. En vidéo, les mêmes messages sont enfin vus, par vos clients comme par vos équipes. C'est le principe du <strong>content repurposing</strong>&nbsp;: partir de ce que vous avez déjà, sans repartir de zéro."
@@ -46,10 +46,7 @@
     "paragraph": "⟦widget:rolling-video|source=lien|mode=muet|titre=⟧"
    },
    "Contenu · visuel · bandeau": {
-    "paragraph": "Avant · après"
-   },
-   "Contenu · visuel · légende": {
-    "paragraph": "[Visuel à fournir : une page du document d’origine et la vidéo qui en est née]"
+    "paragraph": "Showreel"
    },
    "Contenu · réassurance · Validé par un directeur artistique · coche": {
     "image": {
@@ -142,9 +139,6 @@
    "Contenu · visuel · bandeau": [
     "bandeau-video"
    ],
-   "Contenu · visuel · légende": [
-    "texte-petit"
-   ],
    "Contenu · réassurance": [
     "carte-verre",
     "bande-reassurance"
@@ -192,8 +186,7 @@
    "Contenu · titre": "margin-top: 22px;",
    "Contenu · introduction": "margin-top: 22px; max-width: 600px;",
    "Contenu · boutons": "margin-top: 34px;",
-   "Contenu · visuel · cadre": "aspect-ratio: 4 / 3;",
-   "Contenu · visuel · légende": "padding: 12px 6px 2px;"
+   "Contenu · visuel · cadre": "aspect-ratio: 4 / 3;"
   }
  },
  "brut": {}
