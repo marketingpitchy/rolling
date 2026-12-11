@@ -31,11 +31,11 @@
    "Contact · demande 1 · lien": {
     "text": "Envoyer ma candidature",
     "link": {
-     "destination": "mailto:contact@agence-rolling.fr"
+     "destination": "mailto:rh-admin@agence-rolling.fr"
     }
    },
    "Contact · demande 1 · adresse": {
-    "paragraph": "contact@agence-rolling.fr"
+    "paragraph": "rh-admin@agence-rolling.fr"
    },
    "Contact · demande 2 · titre": {
     "tag": "h3",

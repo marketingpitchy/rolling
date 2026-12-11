@@ -750,17 +750,24 @@ CLASSES = [
     ('pied-section', "Bas d'une section : une phrase (avec lien) à gauche, un bouton à droite ; l'un sous l'autre en mobile.",
      'display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding: 0;',
      '& a:not([class]) { font-weight: 700; color: #4A2BB8; }'),
-    ('carte-situation', "Carte d'une situation ou d'une demande (avec carte-verre) : label, titre, texte, puis une partie en bas (documents, contact).",
+    ('carte-situation', "Carte d'une situation ou d'une demande (avec carte-verre) : label, titre, texte, puis une partie en bas (documents, contact). Situation des guides (sans lien de contact) : sur toute la largeur, texte à gauche et documents à droite sur ordinateur.",
      'gap: 10px; padding: 22px 22px 20px;',
-     '& .temoin-lien { justify-content: flex-start; text-align: left; }'),
+     '& .temoin-lien { justify-content: flex-start; text-align: left; } '
+     '&:not(:has(.temoin-lien)) { grid-column: 1 / -1; } '
+     '@media (min-width: 1025px) { &:not(:has(.temoin-lien)) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto auto 1fr; column-gap: 40px; row-gap: 8px; align-items: start; padding: 26px 28px 26px 32px; '
+     '& > * { grid-column: 1; } & > .pied-carte { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; padding: 0; border-top: 0; } } '
+     '&:not(:has(.temoin-lien)):not(:has(.pied-carte a)):not(:has(.rl-rappel-choix)) { grid-template-columns: minmax(0, 1fr); } }'),
     ('pied-carte', "Bas d'une carte, sous un filet : documents choisis, lien de contact… (masqué s'il est vide).",
      'display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding: 12px 0 0; border-top: 1px solid rgba(91,59,234,0.14);',
      '&:not(:has(a)):not(:has(.rl-rappel-choix)) { display: none; } & .temoin-lien { min-height: 28px; }'),
     ('liste-format', "Grille du widget Liste de l'article choisi pour un format (rangées placées par carte-format).", 'padding: 0;'),
-    ('liste-docs', "Grille du widget Liste des documents choisis (une ligne par document).", 'display: flex; flex-direction: column; gap: 8px; padding: 0;'),
-    ('doc-ligne', "Ligne d'un guide ou d'un REX : petite couverture (photo du projet pour un REX) + titre + type ; toute la ligne est un lien.",
-     'display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 0; color: inherit;',
-     'text-decoration: none; &:hover .titre-doc-ligne, &:focus-visible .titre-doc-ligne { color: #4A2BB8; text-decoration: underline; text-underline-offset: 3px; }'),
+    ('liste-docs', "Grille du widget Liste des documents choisis : 2 colonnes (1 en mobile).", 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 0;',
+     '@media (max-width: 767px) { grid-template-columns: minmax(0, 1fr); gap: 8px; }'),
+    ('doc-ligne', "Ligne d'un guide ou d'un REX en pastille blanche : petite couverture (photo du projet pour un REX) + titre + type ; toute la ligne est un lien.",
+     'display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px 8px 8px; border-radius: 18px; background-color: rgba(255,255,255,0.78); box-shadow: inset 0 0 0 1px rgba(91,59,234,0.1); color: inherit;',
+     'text-decoration: none; transition: transform 0.3s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.3s ease; '
+     '&:hover, &:focus-visible { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(91,59,234,0.18), 0 14px 26px -18px rgba(76,48,170,0.55); } '
+     '&:hover .titre-doc-ligne, &:focus-visible .titre-doc-ligne { color: #4A2BB8; text-decoration: underline; text-underline-offset: 3px; }'),
     ('vignette-doc', "Petite couverture d'une ligne de document (64 px) : couverture nette sur son halo flou, ou photo du projet d'un REX.",
      'position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; padding: 0; overflow: hidden; isolation: isolate; border-radius: 14px; background-color: #EDE6FF; box-shadow: inset 0 0 0 1px rgba(91,59,234,0.14);',
      'container-type: size; & .halo-doc { top: -16px; left: -16px; width: calc(100% + 32px); height: calc(100% + 32px); filter: blur(12px) saturate(1.3); opacity: 0.7; } '
@@ -797,13 +804,13 @@ CLASSES = [
      'display: block; margin: 0; font-family: Bricolage Grotesque; font-size: 30px; line-height: 1.1; letter-spacing: -0.04em; font-weight: 650; color: var(--rl-texte, var(--encre));',
      '& em, & i { font-style: normal; background-image: var(--rl-degrade, linear-gradient(95deg, #5B3BEA 0%, #6F3FD6 42%, #C94A1E 100%)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.06em; margin: 0 -0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } '
      '@media (max-width: 767px) { font-size: 23px; }'),
-    ('carte-format', "Carte d'un format vidéo (avec carte-verre) : image de l'article choisi en haut, textes du format, lien vers l'article en bas ; sans article, un visuel en dégradé et le texte seul. En mobile, image à gauche.",
+    ('carte-format', "Carte d'un format vidéo (avec carte-verre) : image du contenu choisi (article, guide ou REX) en haut, textes du format, lien vers le contenu en bas ; sans choix, un visuel en dégradé et le texte seul. En mobile, image à gauche.",
      'padding: 10px; overflow: hidden;',
      'display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0; '
      '& > .elementor-widget-rolling-liste, & > .elementor-widget-rolling-liste > .elementor-widget-container, & .rl-liste, & .article-format { display: grid; grid-template-rows: subgrid; grid-template-columns: subgrid; grid-row: 1 / -1; grid-column: 1 / -1; gap: inherit; } '
      '& .image-format { grid-row: 1; grid-column: 1; } & .lien-format { grid-row: 3; grid-column: 1; } & > .corps-format { grid-row: 2; grid-column: 1; } '
      "&:not(:has(.image-format)):not(:has(.rl-rappel-choix))::before { " + RAZ + "content: ''; position: relative; display: block; grid-row: 1; grid-column: 1; width: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: radial-gradient(70% 90% at 85% 15%, rgba(255,171,150,0.7), rgba(255,171,150,0) 60%), linear-gradient(135deg, #CFC3F7, #EDE6FF); } "
-     '&:hover .image-format .image-couvrante { transform: scale(1.04); } '
+     '&:hover .image-format .image-couvrante { transform: scale(1.04); } &:hover .image-format-guide .couverture-doc { transform: translateY(-4px) scale(1.03); } '
      '@media (max-width: 767px) { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; border-radius: 20px; '
      '& .image-format { grid-row: 1 / -1; grid-column: 1; align-self: start; aspect-ratio: 4 / 5; border-radius: 14px; } & .lien-format { grid-row: 2; grid-column: 2; } & > .corps-format { grid-row: 1; grid-column: 2; padding: 4px 4px 4px 0; } '
      "&:not(:has(.image-format)):not(:has(.rl-rappel-choix))::before { grid-row: 1 / -1; aspect-ratio: 4 / 5; border-radius: 14px; align-self: start; } }"),
@@ -812,6 +819,16 @@ CLASSES = [
     ('image-format', "Image de l'article choisi pour un format, avec son temps de lecture.",
      'position: relative; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border-radius: 18px; background-color: #EDE6FF;',
      '& .image-couvrante { transition: transform 0.6s cubic-bezier(0.2,0.8,0.2,1); }'),
+    ('image-format-guide', "À ajouter à « image-format » : couverture du guide, nette, sur un halo flou de ses couleurs.",
+     'display: flex; align-items: center; justify-content: center; isolation: isolate; background-color: #EDE6FF;',
+     'container-type: size; & .couverture-doc { max-width: 72cqw; max-height: 80cqh; margin-top: 0; border-radius: 4px; } & .picto-doc { width: 34cqw; } '
+     '@media (max-width: 767px) { & .couverture-doc { max-width: 80cqw; max-height: 84cqh; } & .picto-doc { width: 56cqw; } }'),
+    ('image-format-rex', "À ajouter à « image-format » : photo du projet d'un REX (logo du client sur fond pêche sans photo).",
+     'display: flex; align-items: center; justify-content: center; background-color: #FFE7DA;',
+     'container-type: size; & .logo-doc { max-width: 60cqw; max-height: 42cqh; padding: 10px 14px; border-radius: 12px; }'),
+    ('etiquette-format-rex', "Étiquette pêche « REX » sur la photo du projet.",
+     'position: absolute; z-index: 2; top: 10px; left: 10px; margin: 0; padding: 4px 10px; border-radius: 999px; font-family: Hanken Grotesk; font-size: 12px; line-height: 1.3; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; background-color: #B8400F;',
+     '@media (max-width: 767px) { top: 6px; left: 6px; padding: 3px 8px; }'),
     ('duree-format', "Temps de lecture sur l'image de l'article (pilule sombre).",
      'position: absolute; z-index: 1; left: 10px; bottom: 10px; margin: 0; padding: 3px 9px; border-radius: 999px; font-family: Hanken Grotesk; font-size: 12.5px; line-height: 1.4; font-weight: 700; color: #FFFFFF; background-color: rgba(15,10,36,0.74);',
      '@media (max-width: 767px) { display: none; }'),

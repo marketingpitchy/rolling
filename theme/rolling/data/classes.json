@@ -10901,7 +10901,7 @@
             "id": "g-2a7f252",
             "label": "carte-situation",
             "groupe": "Fiches et listes",
-            "description": "Carte d'une situation ou d'une demande (avec carte-verre) : label, titre, texte, puis une partie en bas (documents, contact).",
+            "description": "Carte d'une situation ou d'une demande (avec carte-verre) : label, titre, texte, puis une partie en bas (documents, contact). Situation des guides (sans lien de contact) : sur toute la largeur, texte à gauche et documents à droite sur ordinateur.",
             "variants": [
                 {
                     "meta": {
@@ -10951,7 +10951,7 @@
                         }
                     },
                     "custom_css": {
-                        "raw": "JiAudGVtb2luLWxpZW4geyBqdXN0aWZ5LWNvbnRlbnQ6IGZsZXgtc3RhcnQ7IHRleHQtYWxpZ246IGxlZnQ7IH0="
+                        "raw": "JiAudGVtb2luLWxpZW4geyBqdXN0aWZ5LWNvbnRlbnQ6IGZsZXgtc3RhcnQ7IHRleHQtYWxpZ246IGxlZnQ7IH0gJjpub3QoOmhhcygudGVtb2luLWxpZW4pKSB7IGdyaWQtY29sdW1uOiAxIC8gLTE7IH0gQG1lZGlhIChtaW4td2lkdGg6IDEwMjVweCkgeyAmOm5vdCg6aGFzKC50ZW1vaW4tbGllbikpIHsgZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgNGZyKSBtaW5tYXgoMCwgOGZyKTsgZ3JpZC10ZW1wbGF0ZS1yb3dzOiBhdXRvIGF1dG8gYXV0byAxZnI7IGNvbHVtbi1nYXA6IDQwcHg7IHJvdy1nYXA6IDhweDsgYWxpZ24taXRlbXM6IHN0YXJ0OyBwYWRkaW5nOiAyNnB4IDI4cHggMjZweCAzMnB4OyAmID4gKiB7IGdyaWQtY29sdW1uOiAxOyB9ICYgPiAucGllZC1jYXJ0ZSB7IGdyaWQtY29sdW1uOiAyOyBncmlkLXJvdzogMSAvIC0xOyBhbGlnbi1zZWxmOiBjZW50ZXI7IG1hcmdpbjogMDsgcGFkZGluZzogMDsgYm9yZGVyLXRvcDogMDsgfSB9ICY6bm90KDpoYXMoLnRlbW9pbi1saWVuKSk6bm90KDpoYXMoLnBpZWQtY2FydGUgYSkpOm5vdCg6aGFzKC5ybC1yYXBwZWwtY2hvaXgpKSB7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogbWlubWF4KDAsIDFmcik7IH0gfQ=="
                     }
                 }
             ]
@@ -11051,7 +11051,7 @@
             "id": "g-9838400",
             "label": "liste-docs",
             "groupe": "Fiches et listes",
-            "description": "Grille du widget Liste des documents choisis (une ligne par document).",
+            "description": "Grille du widget Liste des documents choisis : 2 colonnes (1 en mobile).",
             "variants": [
                 {
                     "meta": {
@@ -11068,21 +11068,16 @@
                         },
                         "display": {
                             "$$type": "string",
-                            "value": "flex"
+                            "value": "grid"
                         },
-                        "flex-direction": {
+                        "grid-template-columns": {
                             "$$type": "string",
-                            "value": "column"
-                        },
-                        "gap": {
-                            "$$type": "size",
-                            "value": {
-                                "size": 8,
-                                "unit": "px"
-                            }
+                            "value": "repeat(2, minmax(0, 1fr))"
                         }
                     },
-                    "custom_css": null
+                    "custom_css": {
+                        "raw": "Z2FwOiAxMHB4IDE0cHg7IEBtZWRpYSAobWF4LXdpZHRoOiA3NjdweCkgeyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IG1pbm1heCgwLCAxZnIpOyBnYXA6IDhweDsgfQ=="
+                    }
                 }
             ]
         },
@@ -11372,7 +11367,7 @@
             "id": "g-711537e",
             "label": "carte-format",
             "groupe": "Fiches et listes",
-            "description": "Carte d'un format vidéo (avec carte-verre) : image de l'article choisi en haut, textes du format, lien vers l'article en bas ; sans article, un visuel en dégradé et le texte seul. En mobile, image à gauche.",
+            "description": "Carte d'un format vidéo (avec carte-verre) : image du contenu choisi (article, guide ou REX) en haut, textes du format, lien vers le contenu en bas ; sans choix, un visuel en dégradé et le texte seul. En mobile, image à gauche.",
             "variants": [
                 {
                     "meta": {
@@ -11393,7 +11388,87 @@
                         }
                     },
                     "custom_css": {
-                        "raw": "ZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMWZyKTsgZ3JpZC10ZW1wbGF0ZS1yb3dzOiBhdXRvIDFmciBhdXRvOyBnYXA6IDA7ICYgPiAuZWxlbWVudG9yLXdpZGdldC1yb2xsaW5nLWxpc3RlLCAmID4gLmVsZW1lbnRvci13aWRnZXQtcm9sbGluZy1saXN0ZSA+IC5lbGVtZW50b3Itd2lkZ2V0LWNvbnRhaW5lciwgJiAucmwtbGlzdGUsICYgLmFydGljbGUtZm9ybWF0IHsgZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1yb3dzOiBzdWJncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHN1YmdyaWQ7IGdyaWQtcm93OiAxIC8gLTE7IGdyaWQtY29sdW1uOiAxIC8gLTE7IGdhcDogaW5oZXJpdDsgfSAmIC5pbWFnZS1mb3JtYXQgeyBncmlkLXJvdzogMTsgZ3JpZC1jb2x1bW46IDE7IH0gJiAubGllbi1mb3JtYXQgeyBncmlkLXJvdzogMzsgZ3JpZC1jb2x1bW46IDE7IH0gJiA+IC5jb3Jwcy1mb3JtYXQgeyBncmlkLXJvdzogMjsgZ3JpZC1jb2x1bW46IDE7IH0gJjpub3QoOmhhcyguaW1hZ2UtZm9ybWF0KSk6bm90KDpoYXMoLnJsLXJhcHBlbC1jaG9peCkpOjpiZWZvcmUgeyBwb3NpdGlvbjogcmVsYXRpdmU7IHRvcDogYXV0bzsgcmlnaHQ6IGF1dG87IGJvdHRvbTogYXV0bzsgbGVmdDogYXV0bzsgaGVpZ2h0OiBhdXRvOyBvcGFjaXR5OiAxOyBtaXgtYmxlbmQtbW9kZTogbm9ybWFsOyBib3JkZXI6IDA7IC13ZWJraXQtbWFzazogbm9uZTsgbWFzazogbm9uZTsgcGFkZGluZzogMDsgY29udGVudDogJyc7IHBvc2l0aW9uOiByZWxhdGl2ZTsgZGlzcGxheTogYmxvY2s7IGdyaWQtcm93OiAxOyBncmlkLWNvbHVtbjogMTsgd2lkdGg6IGF1dG87IGFzcGVjdC1yYXRpbzogMTYgLyA5OyBib3JkZXItcmFkaXVzOiAxOHB4OyBiYWNrZ3JvdW5kOiByYWRpYWwtZ3JhZGllbnQoNzAlIDkwJSBhdCA4NSUgMTUlLCByZ2JhKDI1NSwxNzEsMTUwLDAuNyksIHJnYmEoMjU1LDE3MSwxNTAsMCkgNjAlKSwgbGluZWFyLWdyYWRpZW50KDEzNWRlZywgI0NGQzNGNywgI0VERTZGRik7IH0gJjpob3ZlciAuaW1hZ2UtZm9ybWF0IC5pbWFnZS1jb3V2cmFudGUgeyB0cmFuc2Zvcm06IHNjYWxlKDEuMDQpOyB9IEBtZWRpYSAobWF4LXdpZHRoOiA3NjdweCkgeyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDEwNHB4IG1pbm1heCgwLCAxZnIpOyBncmlkLXRlbXBsYXRlLXJvd3M6IGF1dG8gMWZyOyBjb2x1bW4tZ2FwOiAxNHB4OyBib3JkZXItcmFkaXVzOiAyMHB4OyAmIC5pbWFnZS1mb3JtYXQgeyBncmlkLXJvdzogMSAvIC0xOyBncmlkLWNvbHVtbjogMTsgYWxpZ24tc2VsZjogc3RhcnQ7IGFzcGVjdC1yYXRpbzogNCAvIDU7IGJvcmRlci1yYWRpdXM6IDE0cHg7IH0gJiAubGllbi1mb3JtYXQgeyBncmlkLXJvdzogMjsgZ3JpZC1jb2x1bW46IDI7IH0gJiA+IC5jb3Jwcy1mb3JtYXQgeyBncmlkLXJvdzogMTsgZ3JpZC1jb2x1bW46IDI7IHBhZGRpbmc6IDRweCA0cHggNHB4IDA7IH0gJjpub3QoOmhhcyguaW1hZ2UtZm9ybWF0KSk6bm90KDpoYXMoLnJsLXJhcHBlbC1jaG9peCkpOjpiZWZvcmUgeyBncmlkLXJvdzogMSAvIC0xOyBhc3BlY3QtcmF0aW86IDQgLyA1OyBib3JkZXItcmFkaXVzOiAxNHB4OyBhbGlnbi1zZWxmOiBzdGFydDsgfSB9"
+                        "raw": "ZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiBtaW5tYXgoMCwgMWZyKTsgZ3JpZC10ZW1wbGF0ZS1yb3dzOiBhdXRvIDFmciBhdXRvOyBnYXA6IDA7ICYgPiAuZWxlbWVudG9yLXdpZGdldC1yb2xsaW5nLWxpc3RlLCAmID4gLmVsZW1lbnRvci13aWRnZXQtcm9sbGluZy1saXN0ZSA+IC5lbGVtZW50b3Itd2lkZ2V0LWNvbnRhaW5lciwgJiAucmwtbGlzdGUsICYgLmFydGljbGUtZm9ybWF0IHsgZGlzcGxheTogZ3JpZDsgZ3JpZC10ZW1wbGF0ZS1yb3dzOiBzdWJncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHN1YmdyaWQ7IGdyaWQtcm93OiAxIC8gLTE7IGdyaWQtY29sdW1uOiAxIC8gLTE7IGdhcDogaW5oZXJpdDsgfSAmIC5pbWFnZS1mb3JtYXQgeyBncmlkLXJvdzogMTsgZ3JpZC1jb2x1bW46IDE7IH0gJiAubGllbi1mb3JtYXQgeyBncmlkLXJvdzogMzsgZ3JpZC1jb2x1bW46IDE7IH0gJiA+IC5jb3Jwcy1mb3JtYXQgeyBncmlkLXJvdzogMjsgZ3JpZC1jb2x1bW46IDE7IH0gJjpub3QoOmhhcyguaW1hZ2UtZm9ybWF0KSk6bm90KDpoYXMoLnJsLXJhcHBlbC1jaG9peCkpOjpiZWZvcmUgeyBwb3NpdGlvbjogcmVsYXRpdmU7IHRvcDogYXV0bzsgcmlnaHQ6IGF1dG87IGJvdHRvbTogYXV0bzsgbGVmdDogYXV0bzsgaGVpZ2h0OiBhdXRvOyBvcGFjaXR5OiAxOyBtaXgtYmxlbmQtbW9kZTogbm9ybWFsOyBib3JkZXI6IDA7IC13ZWJraXQtbWFzazogbm9uZTsgbWFzazogbm9uZTsgcGFkZGluZzogMDsgY29udGVudDogJyc7IHBvc2l0aW9uOiByZWxhdGl2ZTsgZGlzcGxheTogYmxvY2s7IGdyaWQtcm93OiAxOyBncmlkLWNvbHVtbjogMTsgd2lkdGg6IGF1dG87IGFzcGVjdC1yYXRpbzogMTYgLyA5OyBib3JkZXItcmFkaXVzOiAxOHB4OyBiYWNrZ3JvdW5kOiByYWRpYWwtZ3JhZGllbnQoNzAlIDkwJSBhdCA4NSUgMTUlLCByZ2JhKDI1NSwxNzEsMTUwLDAuNyksIHJnYmEoMjU1LDE3MSwxNTAsMCkgNjAlKSwgbGluZWFyLWdyYWRpZW50KDEzNWRlZywgI0NGQzNGNywgI0VERTZGRik7IH0gJjpob3ZlciAuaW1hZ2UtZm9ybWF0IC5pbWFnZS1jb3V2cmFudGUgeyB0cmFuc2Zvcm06IHNjYWxlKDEuMDQpOyB9ICY6aG92ZXIgLmltYWdlLWZvcm1hdC1ndWlkZSAuY291dmVydHVyZS1kb2MgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTRweCkgc2NhbGUoMS4wMyk7IH0gQG1lZGlhIChtYXgtd2lkdGg6IDc2N3B4KSB7IGdyaWQtdGVtcGxhdGUtY29sdW1uczogMTA0cHggbWlubWF4KDAsIDFmcik7IGdyaWQtdGVtcGxhdGUtcm93czogYXV0byAxZnI7IGNvbHVtbi1nYXA6IDE0cHg7IGJvcmRlci1yYWRpdXM6IDIwcHg7ICYgLmltYWdlLWZvcm1hdCB7IGdyaWQtcm93OiAxIC8gLTE7IGdyaWQtY29sdW1uOiAxOyBhbGlnbi1zZWxmOiBzdGFydDsgYXNwZWN0LXJhdGlvOiA0IC8gNTsgYm9yZGVyLXJhZGl1czogMTRweDsgfSAmIC5saWVuLWZvcm1hdCB7IGdyaWQtcm93OiAyOyBncmlkLWNvbHVtbjogMjsgfSAmID4gLmNvcnBzLWZvcm1hdCB7IGdyaWQtcm93OiAxOyBncmlkLWNvbHVtbjogMjsgcGFkZGluZzogNHB4IDRweCA0cHggMDsgfSAmOm5vdCg6aGFzKC5pbWFnZS1mb3JtYXQpKTpub3QoOmhhcygucmwtcmFwcGVsLWNob2l4KSk6OmJlZm9yZSB7IGdyaWQtcm93OiAxIC8gLTE7IGFzcGVjdC1yYXRpbzogNCAvIDU7IGJvcmRlci1yYWRpdXM6IDE0cHg7IGFsaWduLXNlbGY6IHN0YXJ0OyB9IH0="
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-2aedb78",
+            "label": "image-format-guide",
+            "groupe": "Fiches et listes",
+            "description": "À ajouter à « image-format » : couverture du guide, nette, sur un halo flou de ses couleurs.",
+            "variants": [
+                {
+                    "meta": {
+                        "breakpoint": "desktop",
+                        "state": null
+                    },
+                    "props": {
+                        "background": {
+                            "$$type": "background",
+                            "value": {
+                                "color": {
+                                    "$$type": "color",
+                                    "value": "#EDE6FF"
+                                }
+                            }
+                        },
+                        "display": {
+                            "$$type": "string",
+                            "value": "flex"
+                        },
+                        "justify-content": {
+                            "$$type": "string",
+                            "value": "center"
+                        },
+                        "align-items": {
+                            "$$type": "string",
+                            "value": "center"
+                        }
+                    },
+                    "custom_css": {
+                        "raw": "aXNvbGF0aW9uOiBpc29sYXRlOyBjb250YWluZXItdHlwZTogc2l6ZTsgJiAuY291dmVydHVyZS1kb2MgeyBtYXgtd2lkdGg6IDcyY3F3OyBtYXgtaGVpZ2h0OiA4MGNxaDsgbWFyZ2luLXRvcDogMDsgYm9yZGVyLXJhZGl1czogNHB4OyB9ICYgLnBpY3RvLWRvYyB7IHdpZHRoOiAzNGNxdzsgfSBAbWVkaWEgKG1heC13aWR0aDogNzY3cHgpIHsgJiAuY291dmVydHVyZS1kb2MgeyBtYXgtd2lkdGg6IDgwY3F3OyBtYXgtaGVpZ2h0OiA4NGNxaDsgfSAmIC5waWN0by1kb2MgeyB3aWR0aDogNTZjcXc7IH0gfQ=="
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-8a24960",
+            "label": "image-format-rex",
+            "groupe": "Fiches et listes",
+            "description": "À ajouter à « image-format » : photo du projet d'un REX (logo du client sur fond pêche sans photo).",
+            "variants": [
+                {
+                    "meta": {
+                        "breakpoint": "desktop",
+                        "state": null
+                    },
+                    "props": {
+                        "background": {
+                            "$$type": "background",
+                            "value": {
+                                "color": {
+                                    "$$type": "color",
+                                    "value": "#FFE7DA"
+                                }
+                            }
+                        },
+                        "display": {
+                            "$$type": "string",
+                            "value": "flex"
+                        },
+                        "justify-content": {
+                            "$$type": "string",
+                            "value": "center"
+                        },
+                        "align-items": {
+                            "$$type": "string",
+                            "value": "center"
+                        }
+                    },
+                    "custom_css": {
+                        "raw": "Y29udGFpbmVyLXR5cGU6IHNpemU7ICYgLmxvZ28tZG9jIHsgbWF4LXdpZHRoOiA2MGNxdzsgbWF4LWhlaWdodDogNDJjcWg7IHBhZGRpbmc6IDEwcHggMTRweDsgYm9yZGVyLXJhZGl1czogMTJweDsgfQ=="
                     }
                 }
             ]
@@ -44656,7 +44731,7 @@
             "id": "g-1ec4f8f",
             "label": "doc-ligne",
             "groupe": "Fiches et listes",
-            "description": "Ligne d'un guide ou d'un REX : petite couverture (photo du projet pour un REX) + titre + type ; toute la ligne est un lien.",
+            "description": "Ligne d'un guide ou d'un REX en pastille blanche : petite couverture (photo du projet pour un REX) + titre + type ; toute la ligne est un lien.",
             "variants": [
                 {
                     "meta": {
@@ -44669,11 +44744,99 @@
                             "value": "inherit"
                         },
                         "padding": {
+                            "$$type": "dimensions",
+                            "value": {
+                                "block-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 8,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 12,
+                                        "unit": "px"
+                                    }
+                                },
+                                "block-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 8,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 8,
+                                        "unit": "px"
+                                    }
+                                }
+                            }
+                        },
+                        "border-radius": {
                             "$$type": "size",
                             "value": {
-                                "size": 0,
+                                "size": 18,
                                 "unit": "px"
                             }
+                        },
+                        "background": {
+                            "$$type": "background",
+                            "value": {
+                                "color": {
+                                    "$$type": "color",
+                                    "value": "rgba(255,255,255,0.78)"
+                                }
+                            }
+                        },
+                        "box-shadow": {
+                            "$$type": "box-shadow",
+                            "value": [
+                                {
+                                    "$$type": "shadow",
+                                    "value": {
+                                        "hOffset": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 0,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "vOffset": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 0,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "blur": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 0,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "spread": {
+                                            "$$type": "size",
+                                            "value": {
+                                                "size": 1,
+                                                "unit": "px"
+                                            }
+                                        },
+                                        "color": {
+                                            "$$type": "color",
+                                            "value": "rgba(91,59,234,0.1)"
+                                        },
+                                        "position": {
+                                            "$$type": "string",
+                                            "value": "inset"
+                                        }
+                                    }
+                                }
+                            ]
                         },
                         "display": {
                             "$$type": "string",
@@ -44696,7 +44859,7 @@
                         }
                     },
                     "custom_css": {
-                        "raw": "dGV4dC1kZWNvcmF0aW9uOiBub25lOyAmOmhvdmVyIC50aXRyZS1kb2MtbGlnbmUsICY6Zm9jdXMtdmlzaWJsZSAudGl0cmUtZG9jLWxpZ25lIHsgY29sb3I6ICM0QTJCQjg7IHRleHQtZGVjb3JhdGlvbjogdW5kZXJsaW5lOyB0ZXh0LXVuZGVybGluZS1vZmZzZXQ6IDNweDsgfQ=="
+                        "raw": "dGV4dC1kZWNvcmF0aW9uOiBub25lOyB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4zcyBjdWJpYy1iZXppZXIoMC4yLDAuOCwwLjIsMSksIGJveC1zaGFkb3cgMC4zcyBlYXNlOyAmOmhvdmVyLCAmOmZvY3VzLXZpc2libGUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTJweCk7IGJveC1zaGFkb3c6IGluc2V0IDAgMCAwIDFweCByZ2JhKDkxLDU5LDIzNCwwLjE4KSwgMCAxNHB4IDI2cHggLTE4cHggcmdiYSg3Niw0OCwxNzAsMC41NSk7IH0gJjpob3ZlciAudGl0cmUtZG9jLWxpZ25lLCAmOmZvY3VzLXZpc2libGUgLnRpdHJlLWRvYy1saWduZSB7IGNvbG9yOiAjNEEyQkI4OyB0ZXh0LWRlY29yYXRpb246IHVuZGVybGluZTsgdGV4dC11bmRlcmxpbmUtb2Zmc2V0OiAzcHg7IH0="
                     }
                 }
             ]
@@ -45735,6 +45898,140 @@
                     },
                     "custom_css": {
                         "raw": "JiAuaW1hZ2UtY291dnJhbnRlIHsgdHJhbnNpdGlvbjogdHJhbnNmb3JtIDAuNnMgY3ViaWMtYmV6aWVyKDAuMiwwLjgsMC4yLDEpOyB9"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-df0e197",
+            "label": "etiquette-format-rex",
+            "groupe": "Fiches et listes",
+            "description": "Étiquette pêche « REX » sur la photo du projet.",
+            "variants": [
+                {
+                    "meta": {
+                        "breakpoint": "desktop",
+                        "state": null
+                    },
+                    "props": {
+                        "position": {
+                            "$$type": "string",
+                            "value": "absolute"
+                        },
+                        "inset-block-start": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 10,
+                                "unit": "px"
+                            }
+                        },
+                        "inset-inline-start": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 10,
+                                "unit": "px"
+                            }
+                        },
+                        "z-index": {
+                            "$$type": "number",
+                            "value": 2
+                        },
+                        "font-family": {
+                            "$$type": "font-family",
+                            "value": "Hanken Grotesk"
+                        },
+                        "font-weight": {
+                            "$$type": "string",
+                            "value": "800"
+                        },
+                        "font-size": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 12,
+                                "unit": "px"
+                            }
+                        },
+                        "color": {
+                            "$$type": "color",
+                            "value": "#FFFFFF"
+                        },
+                        "letter-spacing": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 0.08,
+                                "unit": "em"
+                            }
+                        },
+                        "line-height": {
+                            "$$type": "size",
+                            "value": {
+                                "size": "1.3",
+                                "unit": "custom"
+                            }
+                        },
+                        "text-transform": {
+                            "$$type": "string",
+                            "value": "uppercase"
+                        },
+                        "padding": {
+                            "$$type": "dimensions",
+                            "value": {
+                                "block-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 4,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 10,
+                                        "unit": "px"
+                                    }
+                                },
+                                "block-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 4,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 10,
+                                        "unit": "px"
+                                    }
+                                }
+                            }
+                        },
+                        "margin": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 0,
+                                "unit": "px"
+                            }
+                        },
+                        "border-radius": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 999,
+                                "unit": "px"
+                            }
+                        },
+                        "background": {
+                            "$$type": "background",
+                            "value": {
+                                "color": {
+                                    "$$type": "color",
+                                    "value": "#B8400F"
+                                }
+                            }
+                        }
+                    },
+                    "custom_css": {
+                        "raw": "QG1lZGlhIChtYXgtd2lkdGg6IDc2N3B4KSB7IHRvcDogNnB4OyBsZWZ0OiA2cHg7IHBhZGRpbmc6IDNweCA4cHg7IH0="
                     }
                 }
             ]

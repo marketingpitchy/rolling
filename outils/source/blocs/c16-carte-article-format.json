@@ -1,10 +1,10 @@
 {
  "cle": "c16-carte-article-format",
- "titre": "Rolling · Article d’un format (page Réalisations)",
+ "titre": "Rolling · Contenu d’un format : article, guide ou REX (page Réalisations)",
  "type": "e-flexbox",
  "apercu": "post",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"Article d’un format\"><e-div-block configuration-id=\"Format · image\"><e-image configuration-id=\"Format · image de l’article\"></e-image><e-paragraph configuration-id=\"Format · lecture\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Format · lien\"><e-paragraph configuration-id=\"Format · label\"></e-paragraph><e-paragraph configuration-id=\"Format · titre de l’article\"></e-paragraph></e-flexbox></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"Article d’un format\"><e-div-block configuration-id=\"Format · image\"><e-image configuration-id=\"Format · image de l’article\"></e-image><e-paragraph configuration-id=\"Format · lecture\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Format · couverture du guide\"><e-image configuration-id=\"Format · halo du guide\"></e-image><e-image configuration-id=\"Format · couverture\"></e-image><e-image configuration-id=\"Format · picto du guide (sans image)\"></e-image><e-paragraph configuration-id=\"Format · PDF\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Format · photo du REX\"><e-image configuration-id=\"Format · photo du projet\"></e-image><e-image configuration-id=\"Format · logo du client (sans photo)\"></e-image><e-paragraph configuration-id=\"Format · étiquette REX\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Format · lien\"><e-paragraph configuration-id=\"Format · label\"></e-paragraph><e-paragraph configuration-id=\"Format · titre de l’article\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Format · lien du guide\"><e-paragraph configuration-id=\"Format · label du guide\"></e-paragraph><e-paragraph configuration-id=\"Format · titre du guide\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Format · lien du REX\"><e-paragraph configuration-id=\"Format · label du REX\"></e-paragraph><e-paragraph configuration-id=\"Format · titre du REX\"></e-paragraph></e-flexbox></e-flexbox>",
   "element_config": {
    "Format · image de l’article": {
     "image": {
@@ -17,6 +17,52 @@
    "Format · lecture": {
     "paragraph": "⟦rolling-article|info=lecture_c⟧"
    },
+   "Format · halo du guide": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Format · couverture": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium_large"
+    }
+   },
+   "Format · picto du guide (sans image)": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/picto-guides.webp"
+     },
+     "size": "medium"
+    }
+   },
+   "Format · PDF": {
+    "paragraph": "PDF"
+   },
+   "Format · photo du projet": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium_large"
+    }
+   },
+   "Format · logo du client (sans photo)": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=logo.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Format · étiquette REX": {
+    "paragraph": "REX"
+   },
    "Format · lien": {
     "link": {
      "destination": "⟦rolling-lien|lien=fiche⟧"
@@ -27,6 +73,28 @@
    },
    "Format · titre de l’article": {
     "paragraph": "⟦rolling-article|info=titre⟧"
+   },
+   "Format · lien du guide": {
+    "link": {
+     "destination": "⟦rolling-lien|lien=lien⟧"
+    }
+   },
+   "Format · label du guide": {
+    "paragraph": "Notre guide à télécharger"
+   },
+   "Format · titre du guide": {
+    "paragraph": "⟦rolling-article|info=titre⟧"
+   },
+   "Format · lien du REX": {
+    "link": {
+     "destination": "⟦rolling-lien|lien=lien⟧"
+    }
+   },
+   "Format · label du REX": {
+    "paragraph": "Retour d’expérience"
+   },
+   "Format · titre du REX": {
+    "paragraph": "⟦rolling-article|info=titre⟧"
    }
   },
   "classes": {
@@ -35,6 +103,7 @@
    ],
    "Format · image": [
     "image-format",
+    "si-type--article",
     "si-image"
    ],
    "Format · image de l’article": [
@@ -43,14 +112,78 @@
    "Format · lecture": [
     "duree-format"
    ],
+   "Format · couverture du guide": [
+    "image-format",
+    "image-format-guide",
+    "si-type--guide",
+    "sans-retour-experience"
+   ],
+   "Format · halo du guide": [
+    "halo-doc",
+    "si-image"
+   ],
+   "Format · couverture": [
+    "couverture-doc",
+    "si-image"
+   ],
+   "Format · picto du guide (sans image)": [
+    "picto-doc",
+    "sans-image"
+   ],
+   "Format · PDF": [
+    "duree-format"
+   ],
+   "Format · photo du REX": [
+    "image-format",
+    "image-format-rex",
+    "si-type--guide",
+    "si-retour-experience"
+   ],
+   "Format · photo du projet": [
+    "image-couvrante",
+    "si-image"
+   ],
+   "Format · logo du client (sans photo)": [
+    "logo-doc",
+    "sans-image",
+    "si-logo"
+   ],
+   "Format · étiquette REX": [
+    "etiquette-format-rex"
+   ],
    "Format · lien": [
-    "lien-format"
+    "lien-format",
+    "si-type--article"
    ],
    "Format · label": [
     "label",
     "label-violet"
    ],
    "Format · titre de l’article": [
+    "titre-lien-format"
+   ],
+   "Format · lien du guide": [
+    "lien-format",
+    "si-type--guide",
+    "sans-retour-experience"
+   ],
+   "Format · label du guide": [
+    "label",
+    "label-violet"
+   ],
+   "Format · titre du guide": [
+    "titre-lien-format"
+   ],
+   "Format · lien du REX": [
+    "lien-format",
+    "si-type--guide",
+    "si-retour-experience"
+   ],
+   "Format · label du REX": [
+    "label",
+    "label-orange"
+   ],
+   "Format · titre du REX": [
     "titre-lien-format"
    ]
   },

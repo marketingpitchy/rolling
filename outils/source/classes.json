@@ -3004,9 +3004,9 @@
     },
     {
      "label": "carte-situation",
-     "description": "Carte d'une situation ou d'une demande (avec carte-verre) : label, titre, texte, puis une partie en bas (documents, contact).",
+     "description": "Carte d'une situation ou d'une demande (avec carte-verre) : label, titre, texte, puis une partie en bas (documents, contact). Situation des guides (sans lien de contact) : sur toute la largeur, texte à gauche et documents à droite sur ordinateur.",
      "css": "gap: 10px; padding: 22px 22px 20px;",
-     "brut": "& .temoin-lien { justify-content: flex-start; text-align: left; }"
+     "brut": "& .temoin-lien { justify-content: flex-start; text-align: left; } &:not(:has(.temoin-lien)) { grid-column: 1 / -1; } @media (min-width: 1025px) { &:not(:has(.temoin-lien)) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto auto 1fr; column-gap: 40px; row-gap: 8px; align-items: start; padding: 26px 28px 26px 32px; & > * { grid-column: 1; } & > .pied-carte { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; padding: 0; border-top: 0; } } &:not(:has(.temoin-lien)):not(:has(.pied-carte a)):not(:has(.rl-rappel-choix)) { grid-template-columns: minmax(0, 1fr); } }"
     },
     {
      "label": "pied-carte",
@@ -3021,14 +3021,15 @@
     },
     {
      "label": "liste-docs",
-     "description": "Grille du widget Liste des documents choisis (une ligne par document).",
-     "css": "display: flex; flex-direction: column; gap: 8px; padding: 0;"
+     "description": "Grille du widget Liste des documents choisis : 2 colonnes (1 en mobile).",
+     "css": "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 0;",
+     "brut": "@media (max-width: 767px) { grid-template-columns: minmax(0, 1fr); gap: 8px; }"
     },
     {
      "label": "doc-ligne",
-     "description": "Ligne d'un guide ou d'un REX : petite couverture (photo du projet pour un REX) + titre + type ; toute la ligne est un lien.",
-     "css": "display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 0; color: inherit;",
-     "brut": "text-decoration: none; &:hover .titre-doc-ligne, &:focus-visible .titre-doc-ligne { color: #4A2BB8; text-decoration: underline; text-underline-offset: 3px; }"
+     "description": "Ligne d'un guide ou d'un REX en pastille blanche : petite couverture (photo du projet pour un REX) + titre + type ; toute la ligne est un lien.",
+     "css": "display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px 8px 8px; border-radius: 18px; background-color: rgba(255,255,255,0.78); box-shadow: inset 0 0 0 1px rgba(91,59,234,0.1); color: inherit;",
+     "brut": "text-decoration: none; transition: transform 0.3s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.3s ease; &:hover, &:focus-visible { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(91,59,234,0.18), 0 14px 26px -18px rgba(76,48,170,0.55); } &:hover .titre-doc-ligne, &:focus-visible .titre-doc-ligne { color: #4A2BB8; text-decoration: underline; text-underline-offset: 3px; }"
     },
     {
      "label": "vignette-doc",
@@ -3128,9 +3129,9 @@
     },
     {
      "label": "carte-format",
-     "description": "Carte d'un format vidéo (avec carte-verre) : image de l'article choisi en haut, textes du format, lien vers l'article en bas ; sans article, un visuel en dégradé et le texte seul. En mobile, image à gauche.",
+     "description": "Carte d'un format vidéo (avec carte-verre) : image du contenu choisi (article, guide ou REX) en haut, textes du format, lien vers le contenu en bas ; sans choix, un visuel en dégradé et le texte seul. En mobile, image à gauche.",
      "css": "padding: 10px; overflow: hidden;",
-     "brut": "display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0; & > .elementor-widget-rolling-liste, & > .elementor-widget-rolling-liste > .elementor-widget-container, & .rl-liste, & .article-format { display: grid; grid-template-rows: subgrid; grid-template-columns: subgrid; grid-row: 1 / -1; grid-column: 1 / -1; gap: inherit; } & .image-format { grid-row: 1; grid-column: 1; } & .lien-format { grid-row: 3; grid-column: 1; } & > .corps-format { grid-row: 2; grid-column: 1; } &:not(:has(.image-format)):not(:has(.rl-rappel-choix))::before { position: relative; top: auto; right: auto; bottom: auto; left: auto; height: auto; opacity: 1; mix-blend-mode: normal; border: 0; -webkit-mask: none; mask: none; padding: 0; content: ''; position: relative; display: block; grid-row: 1; grid-column: 1; width: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: radial-gradient(70% 90% at 85% 15%, rgba(255,171,150,0.7), rgba(255,171,150,0) 60%), linear-gradient(135deg, #CFC3F7, #EDE6FF); } &:hover .image-format .image-couvrante { transform: scale(1.04); } @media (max-width: 767px) { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; border-radius: 20px; & .image-format { grid-row: 1 / -1; grid-column: 1; align-self: start; aspect-ratio: 4 / 5; border-radius: 14px; } & .lien-format { grid-row: 2; grid-column: 2; } & > .corps-format { grid-row: 1; grid-column: 2; padding: 4px 4px 4px 0; } &:not(:has(.image-format)):not(:has(.rl-rappel-choix))::before { grid-row: 1 / -1; aspect-ratio: 4 / 5; border-radius: 14px; align-self: start; } }"
+     "brut": "display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0; & > .elementor-widget-rolling-liste, & > .elementor-widget-rolling-liste > .elementor-widget-container, & .rl-liste, & .article-format { display: grid; grid-template-rows: subgrid; grid-template-columns: subgrid; grid-row: 1 / -1; grid-column: 1 / -1; gap: inherit; } & .image-format { grid-row: 1; grid-column: 1; } & .lien-format { grid-row: 3; grid-column: 1; } & > .corps-format { grid-row: 2; grid-column: 1; } &:not(:has(.image-format)):not(:has(.rl-rappel-choix))::before { position: relative; top: auto; right: auto; bottom: auto; left: auto; height: auto; opacity: 1; mix-blend-mode: normal; border: 0; -webkit-mask: none; mask: none; padding: 0; content: ''; position: relative; display: block; grid-row: 1; grid-column: 1; width: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: radial-gradient(70% 90% at 85% 15%, rgba(255,171,150,0.7), rgba(255,171,150,0) 60%), linear-gradient(135deg, #CFC3F7, #EDE6FF); } &:hover .image-format .image-couvrante { transform: scale(1.04); } &:hover .image-format-guide .couverture-doc { transform: translateY(-4px) scale(1.03); } @media (max-width: 767px) { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; border-radius: 20px; & .image-format { grid-row: 1 / -1; grid-column: 1; align-self: start; aspect-ratio: 4 / 5; border-radius: 14px; } & .lien-format { grid-row: 2; grid-column: 2; } & > .corps-format { grid-row: 1; grid-column: 2; padding: 4px 4px 4px 0; } &:not(:has(.image-format)):not(:has(.rl-rappel-choix))::before { grid-row: 1 / -1; aspect-ratio: 4 / 5; border-radius: 14px; align-self: start; } }"
     },
     {
      "label": "corps-format",
@@ -3147,6 +3148,24 @@
      "description": "Image de l'article choisi pour un format, avec son temps de lecture.",
      "css": "position: relative; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border-radius: 18px; background-color: #EDE6FF;",
      "brut": "& .image-couvrante { transition: transform 0.6s cubic-bezier(0.2,0.8,0.2,1); }"
+    },
+    {
+     "label": "image-format-guide",
+     "description": "À ajouter à « image-format » : couverture du guide, nette, sur un halo flou de ses couleurs.",
+     "css": "display: flex; align-items: center; justify-content: center; isolation: isolate; background-color: #EDE6FF;",
+     "brut": "container-type: size; & .couverture-doc { max-width: 72cqw; max-height: 80cqh; margin-top: 0; border-radius: 4px; } & .picto-doc { width: 34cqw; } @media (max-width: 767px) { & .couverture-doc { max-width: 80cqw; max-height: 84cqh; } & .picto-doc { width: 56cqw; } }"
+    },
+    {
+     "label": "image-format-rex",
+     "description": "À ajouter à « image-format » : photo du projet d'un REX (logo du client sur fond pêche sans photo).",
+     "css": "display: flex; align-items: center; justify-content: center; background-color: #FFE7DA;",
+     "brut": "container-type: size; & .logo-doc { max-width: 60cqw; max-height: 42cqh; padding: 10px 14px; border-radius: 12px; }"
+    },
+    {
+     "label": "etiquette-format-rex",
+     "description": "Étiquette pêche « REX » sur la photo du projet.",
+     "css": "position: absolute; z-index: 2; top: 10px; left: 10px; margin: 0; padding: 4px 10px; border-radius: 999px; font-family: Hanken Grotesk; font-size: 12px; line-height: 1.3; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; background-color: #B8400F;",
+     "brut": "@media (max-width: 767px) { top: 6px; left: 6px; padding: 3px 8px; }"
     },
     {
      "label": "duree-format",

@@ -113,15 +113,15 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 		$this->add_control(
 			'choisis_articles',
 			array(
-				'label'         => __( 'Articles choisis (facultatif)', 'rolling' ),
-				'description'   => __( 'Une ligne par article, dans l’ordre voulu. Vide : les derniers articles publiés.', 'rolling' ),
+				'label'         => __( 'Contenu choisi (facultatif)', 'rolling' ),
+				'description'   => __( 'Une ligne par contenu, dans l’ordre voulu. Articles ; guides et REX aussi avec la carte « Article d’un format » (page Réalisations). Vide : les derniers articles publiés.', 'rolling' ),
 				'type'          => Controls_Manager::REPEATER,
 				'fields'        => array(
 					array(
 						'name'    => 'article',
-						'label'   => __( 'Article', 'rolling' ),
+						'label'   => __( 'Article, guide ou REX', 'rolling' ),
 						'type'    => Controls_Manager::SELECT2,
-						'options' => self::liste_choix( 'post', 'a' ),
+						'options' => self::liste_choix_contenus(),
 						'default' => '',
 					),
 				),
@@ -193,7 +193,7 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 				'bulle'   => __( 'Bulle de citation (témoignages)', 'rolling' ),
 				'exemple' => __( 'Façon Avant → Après de l’accueil (réalisations)', 'rolling' ),
 				'ligne'   => __( 'Ligne avec petite couverture (guides et REX)', 'rolling' ),
-				'format'  => __( 'Article d’un format (page Réalisations)', 'rolling' ),
+				'format'  => __( 'Article d’un format : article, guide ou REX (page Réalisations)', 'rolling' ),
 			)
 		);
 		$this->choix( 'modele', __( 'Modèle de carte', 'rolling' ), self::modeles( __( 'Carte du thème', 'rolling' ) ), '0' );
@@ -331,18 +331,39 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 	}
 
 	/**
+	 * Articles, puis guides, puis REX, pour « Contenu choisi » (un format de la page Réalisations peut renvoyer à l'un des trois).
+	 *
+	 * @return array « a<id> » / « g<id> » => titre (« (Guide) », « (REX) » ajoutés)
+	 */
+	public static function liste_choix_contenus() {
+		$choix  = self::liste_choix( 'post', 'a' );
+		$guides = self::liste_choix( 'rolling_guide', 'g' );
+		unset( $guides[''] );
+		$rex = array();
+		foreach ( $guides as $cle => $titre ) {
+			if ( ' (REX)' === substr( $titre, -6 ) ) {
+				$rex[ $cle ] = $titre;
+			} else {
+				$choix[ $cle ] = $titre . ' ' . __( '(Guide)', 'rolling' );
+			}
+		}
+
+		return $choix + $rex;
+	}
+
+	/**
 	 * Contenus choisis dans un répéteur, publiés, sans doublon.
 	 *
-	 * @param array  $lignes Lignes du répéteur.
-	 * @param string $champ  Champ de la ligne.
-	 * @param string $type   Type de contenu attendu.
+	 * @param array           $lignes Lignes du répéteur.
+	 * @param string          $champ  Champ de la ligne.
+	 * @param string|string[] $types  Type(s) de contenu attendu(s).
 	 * @return int[]
 	 */
-	private static function ids_choisis( $lignes, $champ, $type ) {
+	private static function ids_choisis( $lignes, $champ, $types ) {
 		$ids = array();
 		foreach ( (array) $lignes as $ligne ) {
 			$id = absint( preg_replace( '/\D/', '', (string) ( $ligne[ $champ ] ?? '' ) ) );
-			if ( $id && get_post_type( $id ) === $type && 'publish' === get_post_status( $id ) && ! in_array( $id, $ids, true ) ) {
+			if ( $id && in_array( get_post_type( $id ), (array) $types, true ) && 'publish' === get_post_status( $id ) && ! in_array( $id, $ids, true ) ) {
 				$ids[] = $id;
 			}
 		}
@@ -517,7 +538,9 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 		);
 		if ( isset( $repeteurs[ $r['contenu'] ] ) ) {
 			list( $repeteur, $champ, $type ) = $repeteurs[ $r['contenu'] ];
-			$choisies                        = self::ids_choisis( $r[ $repeteur ] ?? array(), $champ, $type );
+			// Carte « Article d'un format » : un guide ou un REX peut être choisi à la place d'un article.
+			$type     = 'articles' === $r['contenu'] && 'format' === ( $r['carte_theme'] ?? '' ) ? array( 'post', 'rolling_guide' ) : $type;
+			$choisies = self::ids_choisis( $r[ $repeteur ] ?? array(), $champ, $type );
 			if ( $choisies ) {
 				return array( array_slice( $choisies, $decalage, $total ), count( $choisies ) > $decalage + $total );
 			}
@@ -620,7 +643,7 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 				$listes = array(
 					'realisations' => __( 'Réalisations choisies', 'rolling' ),
 					'guides'       => __( 'Documents choisis', 'rolling' ),
-					'articles'     => __( 'Articles choisis', 'rolling' ),
+					'articles'     => __( 'Contenu choisi', 'rolling' ),
 				);
 				$liste  = $listes[ $r['contenu'] ?? '' ] ?? __( 'contenus choisis', 'rolling' );
 				/* translators: %s : nom du réglage (« Articles choisis »). */
@@ -679,7 +702,10 @@ class Rolling_Widget_Liste extends Rolling_Widget {
 				echo '<div class="macon-case ' . esc_attr( 0 === $rang && $modele_une ? 'macon-une' : self::longueur_citation( $id ) ) . '">';
 			}
 			// Styles déjà chargés dans l'en-tête (Rolling_Dynamique::styles_des_modeles) : pas de feuille dans la grille.
+			// Dans l'éditeur aussi, la carte ne garde que la version de son type (article, guide, REX…).
+			++Rolling_Dynamique::$carte_de_liste;
 			echo Rolling_Dynamique::affiches_video( \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $carte, false ), get_the_title( $id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML produit par Elementor.
+			--Rolling_Dynamique::$carte_de_liste;
 			if ( $mur || $macon ) {
 				echo '</div>';
 			}

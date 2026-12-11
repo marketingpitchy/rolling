@@ -15,6 +15,13 @@ defined( 'ABSPATH' ) || exit;
  */
 class Rolling_Dynamique {
 
+	/**
+	 * Cartes d'une liste en cours d'affichage (widget Liste) : profondeur.
+	 *
+	 * @var int
+	 */
+	public static $carte_de_liste = 0;
+
 	const GROUPE = 'rolling';
 
 	/**
@@ -342,7 +349,7 @@ class Rolling_Dynamique {
 	 * @return bool
 	 */
 	public static function partie_facultative( $afficher, $element ) {
-		if ( ! $afficher || self::dans_editeur() ) {
+		if ( ! $afficher || ( self::dans_editeur() && ! self::$carte_de_liste ) ) {
 			return $afficher;
 		}
 
@@ -350,6 +357,8 @@ class Rolling_Dynamique {
 		if ( ! $reperes ) {
 			return $afficher;
 		}
+		// Carte d'une liste dans l'éditeur : seules les versions d'un autre type sont retirées (article / guide / REX).
+		$seulement_type = self::dans_editeur();
 
 		$reglages = $element->get_settings();
 		$classes  = $reglages['classes']['value'] ?? ( $reglages['classes'] ?? array() );
@@ -358,7 +367,10 @@ class Rolling_Dynamique {
 		}
 
 		foreach ( $classes as $classe ) {
-			if ( isset( $reperes[ $classe ] ) && ! self::condition_remplie( $reperes[ $classe ] ) ) {
+			if ( ! isset( $reperes[ $classe ] ) || ( $seulement_type && ! preg_match( '/^(si|sans)-(type--|retour-experience$)/', $reperes[ $classe ] ) ) ) {
+				continue;
+			}
+			if ( ! self::condition_remplie( $reperes[ $classe ] ) ) {
 				return false;
 			}
 		}

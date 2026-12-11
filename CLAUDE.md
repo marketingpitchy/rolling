@@ -1294,6 +1294,19 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   Formats de la page Réalisations : choisir aussi un guide ou un REX ⇒ répéteur « Contenu choisi » (articles, guides, REX
   groupés) ; carte guide = couverture entière sur fond flou + « PDF », « Notre guide à télécharger » ; REX = photo + étiquette
   pêche « REX », « Retour d'expérience ». Un seul contenu par format.
+- **0.8.2 (choix : situations A, formats avec guides / REX)** : situations de la page Guides = **une rangée par situation**, sans
+  changer le bloc : `carte-situation` sans `temoin-lien` (donc pas les cartes de Contact) prend toute la largeur de `grille-4` et,
+  ≥ 1025 px, passe en grille texte 4fr / documents 8fr (`grid-template-rows: auto auto auto 1fr`, `pied-carte` sur toutes les rangées,
+  centré : la rangée 1fr absorbe la hauteur des documents) ; `liste-docs` en 2 colonnes (1 en mobile), `doc-ligne` en pastille blanche.
+  Automatique sur la page de la cliente (ses documents choisis gardés). Formats de la page Réalisations : répéteur `choisis_articles`
+  gardé (même clé), libellé « Contenu choisi », options `liste_choix_contenus()` = articles, puis « (Guide) », puis « (REX) » ; avec
+  `carte_theme=format`, `ids_choisis()` accepte post + rolling_guide. Modèle c16 « Rolling · Contenu d’un format : article, guide ou
+  REX » : 3 images (`si-type--article` ; `image-format-guide` couverture sur halo + « PDF » ; `image-format-rex` photo + `etiquette-format-rex`)
+  et 3 liens (fiche / HubSpot) par repères `si-type--…` + `si|sans-retour-experience`. **Éditeur** : dans une carte de liste
+  (`Rolling_Dynamique::$carte_de_liste`, posé par le widget Liste), les repères de type (`si-type--`, `retour-experience`) sont appliqués
+  comme sur le site (sinon les 3 versions se superposaient). Textes de la cliente repris : intro Témoignages « Voici nos témoignages. »,
+  H2 « Des témoignages vidéo dans chaque secteur. », candidatures `rh-admin@agence-rolling.fr`. Elle a retiré la citation des fondateurs
+  de sa page Contact (bloc gardé dans les modèles). Test de mise à jour depuis le zip 0.8.1 : 7 modèles mis à jour + V2 du modèle modifié.
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente

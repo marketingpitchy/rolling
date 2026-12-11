@@ -1270,14 +1270,34 @@ carte_guide_ligne = F('Ligne de document', ['doc-ligne'], lien=HUBSPOT, enfants=
 ])
 
 # 0.8.0 : article choisi pour un format (cartes « Les vidéos que nous produisons » de la page Réalisations).
+# 0.8.2 : ou un guide (couverture sur son halo, lien HubSpot), ou un REX (photo du projet, étiquette pêche).
 carte_article_format = F('Article d’un format', ['article-format'], enfants=[
-    D('Format · image', ['image-format', 'si-image'], enfants=[
+    D('Format · image', ['image-format', 'si-type--article', 'si-image'], enfants=[
         I('Format · image de l’article', DYN('rolling-image', image='une'), cls=['image-couvrante'], taille='medium_large'),
         P('Format · lecture', DYN('rolling-article', info='lecture_c'), ['duree-format']),
     ]),
-    F('Format · lien', ['lien-format'], lien=FICHE, enfants=[
+    D('Format · couverture du guide', ['image-format', 'image-format-guide', 'si-type--guide', 'sans-retour-experience'], enfants=[
+        I('Format · halo du guide', DYN('rolling-image', image='une'), cls=['halo-doc', 'si-image'], taille='medium'),
+        I('Format · couverture', DYN('rolling-image', image='une'), cls=['couverture-doc', 'si-image'], taille='medium_large'),
+        I('Format · picto du guide (sans image)', 'picto-guides.webp', cls=['picto-doc', 'sans-image'], taille='medium'),
+        P('Format · PDF', 'PDF', ['duree-format']),
+    ]),
+    D('Format · photo du REX', ['image-format', 'image-format-rex', 'si-type--guide', 'si-retour-experience'], enfants=[
+        I('Format · photo du projet', DYN('rolling-image', image='une'), cls=['image-couvrante', 'si-image'], taille='medium_large'),
+        I('Format · logo du client (sans photo)', DYN('rolling-image', image='logo'), cls=['logo-doc', 'sans-image', 'si-logo'], taille='medium'),
+        P('Format · étiquette REX', 'REX', ['etiquette-format-rex']),
+    ]),
+    F('Format · lien', ['lien-format', 'si-type--article'], lien=FICHE, enfants=[
         P('Format · label', 'Notre article', ['label', 'label-violet']),
         P('Format · titre de l’article', DYN('rolling-article', info='titre'), ['titre-lien-format']),
+    ]),
+    F('Format · lien du guide', ['lien-format', 'si-type--guide', 'sans-retour-experience'], lien=HUBSPOT, enfants=[
+        P('Format · label du guide', 'Notre guide à télécharger', ['label', 'label-violet']),
+        P('Format · titre du guide', DYN('rolling-article', info='titre'), ['titre-lien-format']),
+    ]),
+    F('Format · lien du REX', ['lien-format', 'si-type--guide', 'si-retour-experience'], lien=HUBSPOT, enfants=[
+        P('Format · label du REX', 'Retour d’expérience', ['label', 'label-orange']),
+        P('Format · titre du REX', DYN('rolling-article', info='titre'), ['titre-lien-format']),
     ]),
 ])
 
@@ -1698,7 +1718,7 @@ rea_youtube = F('Réalisations · YouTube', ['section', 'section-suite', 'si-res
 ])
 
 tem_haut = haut_page('Témoignages · haut', 'Témoignages', ['pastille-orange'], 'Ce que nos clients disent <u>de notre accompagnement.</u>',
-                     'Responsables RH, formation, communication interne ou marketing : ils nous ont confié leurs contenus. Leurs mots, tels quels.')
+                     'Responsables RH, formation, communication interne ou marketing : ils nous ont confié leurs contenus. Voici nos témoignages.')
 tem_liste = section_liste('Témoignages · liste', [
     W('Témoignages · cartes', 'rolling-liste', contenu='temoignages', classe='mur-temoins', filtres='rolling_metier', tous='Tous', texte_aucun='Aucun témoignage pour ce métier.', nombre='12', plus='yes', plus_texte='Voir plus de témoignages'),
 ])
@@ -1816,7 +1836,7 @@ guides_situations = section_texte('Guides · situations', '00:01', 'Par où comm
     pied_section('Guides · situations', 'Votre cas n’est pas dans la liste&nbsp;? Posons-le à plat ensemble.'),
 ])
 
-# Témoignages : « Des projets vidéo dans chaque secteur. » (rangées ; liens écrits à la main vers les cas).
+# Témoignages : « Des témoignages vidéo dans chaque secteur. » (rangées ; liens écrits à la main vers les cas).
 SECTEURS_TEMOIGNAGES = [
     ('Transport', 'SNCF', 'Former des milliers de managers avec un module e-learning, sans s’écarter d’une charte très stricte.', 'Lire le cas SNCF', '/temoignages/module-e-learning-scorm-pour-sncf/'),
     ('Distribution', 'Groupement Mousquetaires, Fnac Darty', 'Donner la parole aux équipes de terrain et faire revivre les grands rendez-vous internes.', 'Lire le cas Mousquetaires', '/temoignages/3-videos-temoignages-produites-en-3-semaines/'),
@@ -1839,7 +1859,7 @@ def rang_secteur(n, secteur, clients, texte, lien_texte, lien):
     ])
 
 
-tem_secteurs = section_texte('Témoignages · secteurs', '00:01', 'Leurs secteurs', 'Des projets vidéo <em>dans chaque secteur.</em>',
+tem_secteurs = section_texte('Témoignages · secteurs', '00:01', 'Leurs secteurs', 'Des témoignages vidéo <em>dans chaque secteur.</em>',
                              'Grands groupes et ETI nous confient des projets très différents. Voici ce que nous faisons pour chacun.', [
     F('Témoignages · secteurs · rangées', ['carte-verre', 'rangs-secteurs'], enfants=[rang_secteur(n, *s) for n, s in enumerate(SECTEURS_TEMOIGNAGES, 1)]),
 ])
@@ -1878,7 +1898,7 @@ webinars_deroule = section_texte('Webinars · déroulé', '00:01', 'Le déroulé
 ])
 
 # Réalisations : « Les vidéos que nous produisons. » : 6 formats ; l'article de chaque format est choisi dans
-# Elementor (widget Liste, « Articles choisis » ; sans article, la carte garde son texte et un visuel en dégradé).
+# Elementor (widget Liste, « Contenu choisi » : article, guide ou REX ; sans choix, la carte garde son texte et un visuel en dégradé).
 FORMATS_REALISATIONS = [
     ('Vidéo corporate', 'Présenter votre entreprise, un dirigeant ou un projet, en interne comme en externe.'),
     ('Aftermovie', 'Prolonger un événement et donner envie d’y revenir l’année suivante.'),
@@ -1892,7 +1912,7 @@ FORMATS_REALISATIONS = [
 def carte_format(n, nom, texte):
     p = 'Réalisations · format %d' % n
     return F(p, ['carte-verre', 'carte-format'], enfants=[
-        W(p + ' · article choisi', 'rolling-liste', contenu='articles', carte_theme='format', classe='liste-format', nombre='1', choisis_seuls='yes'),
+        W(p + ' · contenu choisi', 'rolling-liste', contenu='articles', carte_theme='format', classe='liste-format', nombre='1', choisis_seuls='yes'),
         F(p + ' · textes', ['corps-format'], enfants=[
             P(p + ' · label', 'Format', ['label', 'label-violet']),
             H(p + ' · nom', nom, 'h3', ['titre-xs']),
@@ -1902,7 +1922,7 @@ def carte_format(n, nom, texte):
 
 
 rea_formats = section_texte('Réalisations · formats', '00:01', 'Nos formats', 'Les vidéos <em>que nous produisons.</em>',
-                            'Six formats qui reviennent dans nos projets. Pour chacun, un article du blog explique quand l’utiliser.', [
+                            'Six formats qui reviennent dans nos projets. Pour chacun, un article, un guide ou un retour d’expérience pour aller plus loin.', [
     F('Réalisations · formats · cartes', ['grille-3'], enfants=[carte_format(n, *f) for n, f in enumerate(FORMATS_REALISATIONS, 1)]),
 ])
 
@@ -2932,7 +2952,7 @@ contenu_final = F('Contenu · appel final', ['section', 'section-sombre', 'secti
 # Contact : « Une autre demande ? » (option A) : à qui écrire pour tout ce qui n'est pas un nouveau projet.
 DEMANDES_CONTACT = [
     ('Vous êtes motion designer, cadreur ou monteur&nbsp;?', 'Notre réseau de talents s’agrandit. Envoyez-nous votre bande démo et vos disponibilités.',
-     'Envoyer ma candidature', 'mailto:contact@agence-rolling.fr', 'contact@agence-rolling.fr', False),
+     'Envoyer ma candidature', 'mailto:rh-admin@agence-rolling.fr', 'rh-admin@agence-rolling.fr', False),
     ('Vous utilisez déjà Pitchy&nbsp;?', 'Pour une question sur la plateforme, votre compte ou votre abonnement, l’équipe Pitchy vous répond directement.',
      'Contacter Pitchy', 'https://www.pitchy.fr', 'pitchy.fr', True),
     ('Un projet en cours avec nous&nbsp;?', 'Votre chef de projet reste votre contact direct. Écrivez-lui, ou à l’équipe si vous ne savez pas à qui vous adresser.',
@@ -2962,7 +2982,7 @@ contact_demandes = section_texte('Contact · demandes', '00:03', 'Autres demande
 
 PAGES = [
     ('Réalisations', [('p-rea-1-haut', 'Haut de page', rea_haut), ('p-rea-2-liste', 'Liste', rea_liste), ('p-rea-25-youtube', 'Bandeau YouTube', rea_youtube), ('p-rea-26-formats', '00:01 Les vidéos que nous produisons', rea_formats), ('p-rea-3-faq', 'FAQ', FAQ_BLOCS['rea'])]),
-    ('Témoignages', [('p-tem-1-haut', 'Haut de page', tem_haut), ('p-tem-2-liste', 'Liste', tem_liste), ('p-tem-25-secteurs', '00:01 Des projets vidéo dans chaque secteur', tem_secteurs), ('p-tem-3-faq', 'FAQ', FAQ_BLOCS['tem'])]),
+    ('Témoignages', [('p-tem-1-haut', 'Haut de page', tem_haut), ('p-tem-2-liste', 'Liste', tem_liste), ('p-tem-25-secteurs', '00:01 Des témoignages vidéo dans chaque secteur', tem_secteurs), ('p-tem-3-faq', 'FAQ', FAQ_BLOCS['tem'])]),
     ('Blog', [('p-blog-1-haut', 'Haut de page', blog_haut), ('p-blog-2-liste', 'Liste', blog_liste), ('p-blog-25-conseils', '00:01 Nos conseils vidéo, en 6 règles', blog_conseils), ('p-blog-3-faq', 'FAQ', FAQ_BLOCS['blog'])]),
     ('Guides', [('p-guides-1-haut', 'Haut de page', guides_haut), ('p-guides-2-liste', 'Liste', guides_liste), ('p-guides-22-situations', '00:01 Quel guide vidéo choisir en premier', guides_situations), ('p-guides-25-newsletter', 'Newsletter', section_newsletter('Guides · newsletter')), ('p-guides-3-faq', 'FAQ', FAQ_BLOCS['guides'])]),
     ('Webinars', [('p-webinars-1-haut', 'Haut de page', webinars_haut), ('p-webinars-2-liste', 'Liste', webinars_liste), ('p-webinars-22-deroule', '00:01 Le déroulé et les thèmes', webinars_deroule), ('p-webinars-25-newsletter', 'Newsletter', section_newsletter('Webinars · newsletter')), ('p-webinars-3-faq', 'FAQ', FAQ_BLOCS['webinars'])]),
@@ -3023,7 +3043,7 @@ MODELES_SITE = [
     ('c12-carte-bulle', 'Rolling · Bulle de citation (autour du showreel)', carte_bulle, 'rolling_temoignage'),
     ('c14-carte-exemple', 'Rolling · Carte réalisation façon Avant → Après (page Contact)', carte_exemple, 'rolling_realisation'),
     ('c15-carte-guide-ligne', 'Rolling · Carte guide et REX en ligne (documents choisis)', carte_guide_ligne, 'rolling_guide'),
-    ('c16-carte-article-format', 'Rolling · Article d’un format (page Réalisations)', carte_article_format, 'post'),
+    ('c16-carte-article-format', 'Rolling · Contenu d’un format : article, guide ou REX (page Réalisations)', carte_article_format, 'post'),
     ('c17-carte-replay-une', 'Rolling · Dernier replay en grand', carte_replay_une, 'rolling_webinar'),
     ('c13-bandeau-newsletter', 'Rolling · Encart newsletter (glissé dans la liste du blog)', encart_newsletter, ''),
     ('f1-fiche-realisation', 'Rolling · Fiche réalisation', fiche_realisation, 'rolling_realisation'),
