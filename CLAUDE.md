@@ -1286,6 +1286,14 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   laissés vides dans le bloc. Erreurs relevées sur ses pages : timecodes landing (deux 00:05), contenu (00:07 avant 00:06),
   L'agence « En 90 secondes ». Test de mise à jour : partir du **zip livré** (une construction intermédiaire installée
   réécrit tous les modèles et ferait de fausses V2).
+- **Maquette « Guides et formats, tour 4 »** (`maquettes/pages-texte/pages-texte-4.html`, même générateur gen-pages.py, images =
+  liens vers son site ; **à valider**, rien construit) : situations de la page Guides jugées déséquilibrées (2, 3, 1, 4 documents :
+  cartes à la hauteur de la plus remplie, documents calés en bas) ⇒ **A une situation par ligne (conseil : texte à gauche,
+  documents sur 2 colonnes à droite)**, B onglets « Votre situation » (panneau de hauteur fixe, couvertures en grand ; 1 document
+  = carte horizontale), C 4 cartes, documents alignés sous le texte (subgrid), 2 visibles + « + 2 autres REX » (details).
+  Formats de la page Réalisations : choisir aussi un guide ou un REX ⇒ répéteur « Contenu choisi » (articles, guides, REX
+  groupés) ; carte guide = couverture entière sur fond flou + « PDF », « Notre guide à télécharger » ; REX = photo + étiquette
+  pêche « REX », « Retour d'expérience ». Un seul contenu par format.
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente

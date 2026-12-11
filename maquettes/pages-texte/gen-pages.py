@@ -357,3 +357,197 @@ html3 = f'''{TETE}<title>Rolling · Pages à compléter (tour 3)</title>{POLICES
 
 (ICI / 'pages-texte-3.html').write_text(html3)
 print(ICI / 'pages-texte-3.html')
+
+# ------------------------------------------------------------------ Tour 4 : situations rééquilibrées + formats liés à un guide / REX
+from urllib.parse import quote as _q
+U2 = SITE + '/wp-content/uploads/2026/'
+# clé : (titre, genre, petite image, grande image)
+DOCS4 = {
+    'cal-interne': ('Le Calendrier de la Com’ interne 2027', 'guide', U2 + '12/Couverture@1x-300x212.webp', U2 + '12/Couverture@1x-768x544.webp'),
+    'cal-marketing': ('Le Calendrier Marketing 2027', 'guide', U2 + '12/Couverture@1x-1-300x212.webp', U2 + '12/Couverture@1x-1-768x544.webp'),
+    'brief': ('Brief motion design à compléter', 'guide', U2 + '11/Votre-brief-motion-design-a-completer-212x300.webp', U2 + '11/Votre-brief-motion-design-a-completer-768x1089.webp'),
+    'aftermovie': ('La recette d’un aftermovie réussi', 'guide', U2 + '11/La-recette-dun-aftermovie-reussi-Rolling-212x300.webp', U2 + '11/La-recette-dun-aftermovie-reussi-Rolling-768x1086.webp'),
+    'entreprise': ('Le guide de la vidéo d’entreprise', 'guide', U2 + '11/' + _q('Guide-pratique-Rolling-–-Video-dentreprise-212x300.webp'), U2 + '11/' + _q('Guide-pratique-Rolling-–-Video-dentreprise-768x1089.webp')),
+    'freelance': ('Freelance ou agence vidéo : le comparatif en 1 tableau', 'guide', U2 + '11/Freelance-vs-agence-le-comparatif-en-1-tableau-2-212x300.webp', U2 + '11/Freelance-vs-agence-le-comparatif-en-1-tableau-2-768x1086.webp'),
+    'rex-mousquetaires': ('3 vidéos témoignages produites en 3 semaines', 'rex', U2 + '11/Conversation-dans-un-salon-rustique-chaleureux-300x195.webp', U2 + '11/Conversation-dans-un-salon-rustique-chaleureux-768x500.webp'),
+    'rex-loreal': ('4 capsules vidéo pour 4 marques, livrées en 2 semaines', 'rex', U2 + '11/capture-ecran-extrait-LOreal-IT-Cosmetics-300x168.webp', U2 + '11/capture-ecran-extrait-LOreal-IT-Cosmetics-768x430.webp'),
+    'rex-sncf': ('Un module e-learning noté 4,2/5, livré en moins de 3 mois', 'rex', U2 + '11/capture_ecran_extraitSNCF-1-300x168.webp', U2 + '11/capture_ecran_extraitSNCF-1-768x429.webp'),
+    'rex-veolia': ('Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine', 'rex', U2 + '11/capture_ecran_extraitVEOLIA-300x168.webp', U2 + '11/capture_ecran_extraitVEOLIA-768x429.webp'),
+}
+# Ta page telle qu'elle est remplie aujourd'hui (2, 3, 1 et 4 documents)
+SITUATIONS4 = [(h, p, d) for (h, p, _, _), d in zip(SITUATIONS, [
+    ['cal-interne', 'cal-marketing'], ['brief', 'aftermovie', 'entreprise'], ['freelance'],
+    ['rex-mousquetaires', 'rex-loreal', 'rex-sncf', 'rex-veolia']])]
+
+
+def sous_doc(genre):
+    return 'Retour d’expérience' if genre == 'rex' else 'Guide · PDF'
+
+
+def lignes4(cles):
+    out = []
+    for c in cles:
+        titre, genre, img, _ = DOCS4[c]
+        out.append(f'''<a class="doc-ligne doc-{genre}" href="#"><span class="vignette-doc" style="--img:url('{img}')" aria-hidden="true"><img src="{img}" alt="" loading="lazy"></span>
+  <span class="doc-texte"><span class="doc-titre">{t(titre)}</span><span class="doc-sous">{sous_doc(genre)}</span></span></a>''')
+    return ''.join(out)
+
+
+def nb_docs(cles):
+    n = len(cles)
+    rex = all(DOCS4[c][1] == 'rex' for c in cles)
+    nom = ('REX' if rex else 'document') + ('s' if n > 1 and not rex else '')
+    return f'{n} {nom}'
+
+
+def tete_guides():
+    return entete('Par où commencer', 'Quel guide vidéo <em>choisir en premier ?</em>',
+                  'Chaque document répond à un moment précis d’un projet vidéo. Trouvez le vôtre en dix secondes.')
+
+
+def pied_guides():
+    return f'<div class="pied-regles"><p class="petit">Votre cas n’est pas dans la liste{N}? Posons-le à plat ensemble.</p>{a("Réserver un échange", "/contact/", "bouton")}</div>'
+
+
+def guides4(v):
+    if v == 'A':
+        corps = '<div class="verre rangs-situations">' + ''.join(f'''<div class="rang-situation"><div class="tete-situation"><span class="label">Situation 0{i}</span>
+  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p></div><div class="docs-plats">{lignes4(d)}</div></div>''' for i, (h, p, d) in enumerate(SITUATIONS4, 1)) + '</div>'
+    elif v == 'B':
+        onglets = ''.join(f'''<button type="button" role="tab" class="onglet-situation" aria-selected="{'true' if i == 1 else 'false'}" tabindex="{0 if i == 1 else -1}"><span class="num">0{i}</span><span class="nom">{t(h)}</span><span class="nb">{nb_docs(d)}</span></button>''' for i, (h, p, d) in enumerate(SITUATIONS4, 1))
+        panneaux = ''
+        for i, (h, p, d) in enumerate(SITUATIONS4, 1):
+            tuiles = ''
+            for c in d:
+                titre, genre, petit, grand = DOCS4[c]
+                img = grand if genre == 'rex' else petit
+                tuiles += f'''<li><a class="tuile-doc doc-{genre}" href="#"><span class="couv-tuile" style="--img:url('{petit}')" aria-hidden="true"><img src="{img}" alt="" loading="lazy"></span>
+  <span class="doc-titre">{t(titre)}</span><span class="doc-sous">{sous_doc(genre)}</span></a></li>'''
+            panneaux += f'''<div class="verre panneau-situation" role="tabpanel"{'' if i == 1 else ' hidden'}><p class="phrase">{t(p)}</p><ul class="tuiles-docs">{tuiles}</ul></div>'''
+        corps = f'<div class="onglets-situations"><div class="liste-situations" role="tablist" aria-label="Votre situation">{onglets}</div>{panneaux}</div>'
+    else:
+        cartes = ''
+        for i, (h, p, d) in enumerate(SITUATIONS4, 1):
+            visibles, autres = d[:2], d[2:]
+            plus = ''
+            if autres:
+                rex = all(DOCS4[c][1] == 'rex' for c in autres)
+                nom = ('autre REX' if rex else 'autre document') if len(autres) == 1 else ('autres REX' if rex else 'autres documents')
+                plus = f'<details class="plus-docs"><summary>+ {len(autres)} {nom}</summary><div class="docs docs-plats">{lignes4(autres)}</div></details>'
+            cartes += f'''<li class="verre situation"><span class="label">Situation 0{i}</span>
+  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p><div class="docs docs-plats">{lignes4(visibles)}{plus}</div></li>'''
+        corps = f'<ul class="grille-4 cartes-alignees">{cartes}</ul>'
+    return f'<section class="bloc">{tete_guides()}{corps}{pied_guides()}</section>'
+
+
+# Formats de la page Réalisations : un article, un guide ou un REX
+FORMATS4 = [
+    (TYPES[0][0], TYPES[0][1], ('article', TYPES[0][2])),
+    ('Aftermovie', 'Prolonger un événement et donner envie d’y revenir l’année suivante.', ('guide', 'aftermovie')),
+    ('Vidéo événementielle', 'Annoncer, couvrir puis résumer vos temps forts, du teaser au bilan.', ('article', TYPES[2][2])),
+    ('Motion design', 'Expliquer une idée complexe en une minute, sans tournage.', ('guide', 'brief')),
+    ('Vidéo rétrospective', 'Raconter une année entière en trois minutes.', ('article', TYPES[4][2])),
+    ('Module e-learning', 'Former vos équipes avec des modules courts, suivis jusqu’au bout.', ('rex', 'rex-sncf')),
+]
+
+
+def carte_format4(h, p, lien):
+    genre, val = lien
+    if genre == 'article':
+        titre, minutes, img = val
+        haut = f'<div class="image-article"><img src="{img}" alt="" loading="lazy"><span class="duree-article">{minutes} min</span></div>'
+        bas = f'<a class="article-lie" href="#"><span class="label">Notre article</span><span class="titre-article">{t(titre)}</span></a>'
+        cls = 'format-article'
+    elif genre == 'guide':
+        titre, _, petit, grand = DOCS4[val]
+        haut = f'''<div class="image-article image-guide" style="--img:url('{petit}')"><img src="{grand}" alt="" loading="lazy"><span class="duree-article">PDF</span></div>'''
+        bas = f'<a class="article-lie lie-guide" href="#"><span class="label">Notre guide à télécharger</span><span class="titre-article">{t(titre)}</span></a>'
+        cls = 'format-guide'
+    else:
+        titre, _, petit, grand = DOCS4[val]
+        haut = f'<div class="image-article"><img src="{grand}" alt="" loading="lazy"><span class="etiquette-rex">REX</span></div>'
+        bas = f'<a class="article-lie lie-rex" href="#"><span class="label">Retour d’expérience</span><span class="titre-article">{t(titre)}</span></a>'
+        cls = 'format-rex'
+    return f'''<li class="verre format {cls}">{haut}<div class="corps-format"><span class="label">Format</span>
+  <h3 class="titre t-xs">{t(h)}</h3><p class="petit">{t(p)}</p>{bas}</div></li>'''
+
+
+def formats4():
+    tete = entete('Nos formats', 'Les vidéos <em>que nous produisons.</em>',
+                  'Six formats qui reviennent dans nos projets. Pour chacun, un article, un guide ou un retour d’expérience pour aller plus loin.')
+    return f'<section class="bloc">{tete}<ul class="grille-3 grille-formats">{"".join(carte_format4(*f) for f in FORMATS4)}</ul></section>'
+
+
+def panneau_formats():
+    groupes = [
+        ('Articles', [TYPES[1][2][0], TYPES[3][2][0]], ''),
+        ('Guides', [DOCS4['aftermovie'][0], DOCS4['brief'][0], DOCS4['entreprise'][0]], '<span class="tag-guide">Guide</span>'),
+        ('REX', [DOCS4['rex-sncf'][0], DOCS4['rex-loreal'][0]], '<span class="tag-rex">REX</span>'),
+    ]
+    liste = ''
+    for nom, titres, tag in groupes:
+        liste += f'<li class="groupe-el">{nom}</li>' + ''.join(
+            f'''<li class="option{' choisie' if x == DOCS4['aftermovie'][0] else ''}">{t(x)}{tag}</li>''' for x in titres)
+    return f'''<figure class="panneau-el">
+  <div class="tete-el"><b>Modifier Rolling · Liste</b></div>
+  <div class="onglets-el"><span class="actif">Contenu</span><span>Style</span><span>Avancé</span></div>
+  <div class="corps-el">
+    <p class="section-el">Contenus</p>
+    <div class="champ-el"><span class="libelle-el">Contenu choisi</span><ul class="rep-el">
+      <li class="ligne-rep ouverte"><span class="poignee" aria-hidden="true"></span><span class="nom-ligne">{t(DOCS4['aftermovie'][0])}</span><span class="chevron" aria-hidden="true"></span></li>
+      <li class="champ-ligne"><span class="libelle-el">Article, guide ou REX</span><span class="select-el">{t(DOCS4['aftermovie'][0])} (Guide)</span>
+  <div class="liste-el"><span class="recherche-el">Rechercher un article, un guide ou un REX…</span><ul>{liste}</ul></div></li></ul></div>
+  </div>
+  <figcaption>Illustration du panneau d’Elementor (format Aftermovie).</figcaption>
+</figure>'''
+
+
+SCRIPT4 = '''<script>
+document.querySelectorAll('.onglets-situations').forEach(function (bloc, n) {
+  var onglets = [].slice.call(bloc.querySelectorAll('[role=tab]'));
+  var panneaux = [].slice.call(bloc.querySelectorAll('[role=tabpanel]'));
+  onglets.forEach(function (o, i) {
+    o.id = 'sit-' + n + '-' + i; panneaux[i].id = 'pan-' + n + '-' + i;
+    o.setAttribute('aria-controls', panneaux[i].id); panneaux[i].setAttribute('aria-labelledby', o.id);
+    o.addEventListener('click', function () { choisir(i, false); });
+    o.addEventListener('keydown', function (e) {
+      var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); choisir((i + k + onglets.length) % onglets.length, true); }
+    });
+  });
+  function choisir(i, focus) {
+    onglets.forEach(function (o, j) { o.setAttribute('aria-selected', j === i ? 'true' : 'false'); o.tabIndex = j === i ? 0 : -1; panneaux[j].hidden = j !== i; });
+    if (focus) onglets[i].focus();
+  }
+});
+</script>'''
+
+html4 = f'''{TETE}<title>Rolling · Guides et formats (tour 4)</title>{POLICES}<style>{CSS}</style></head><body><main class="page">
+<header class="intro">
+  <h1>Guides et formats, tour 4</h1>
+  <p>Deux retours{N}: les situations de la page Guides et REX paraissent déséquilibrées (2, 3, 1 et 4 documents), et les formats de la page Réalisations ne proposent que des articles. Les documents et images ci-dessous sont les tiens, tels qu’ils sont rangés aujourd’hui.</p>
+</header>
+
+<h2 class="partie">1 · Guides et REX{N}: rééquilibrer les situations</h2>
+<div class="reponse"><p><b>Pourquoi ça déséquilibre</b>{N}: les 4 cartes prennent la hauteur de la plus remplie (4 REX), et les documents sont calés en bas. Une carte à 1 document garde donc un grand vide au milieu.</p>
+<p>Trois façons de régler ça, sans rien changer à tes choix de documents (toujours dans «{N}Documents choisis{N}»).</p></div>
+<h3 class="vue-nom" style="margin-top:22px">A · Une situation par ligne (conseil)</h3>
+<p class="desc">Le texte à gauche, les documents à droite sur 2 colonnes. Chaque ligne prend sa propre hauteur{N}: plus de vide, quel que soit le nombre de documents. Tout reste visible, sans script.</p>
+{vues('Liste des guides et REX', guides4('A'))}
+<h3 class="vue-nom" style="margin-top:40px">B · Onglets «{N}Votre situation{N}»</h3>
+<p class="desc">On choisit sa situation à gauche, ses documents s’affichent à droite avec leur couverture en grand. Le cadre garde toujours la même taille. Clique sur les situations pour essayer (clavier{N}: flèches).</p>
+{vues('Liste des guides et REX', guides4('B'))}
+<h3 class="vue-nom" style="margin-top:40px">C · Les 4 cartes, 2 documents visibles</h3>
+<p class="desc">On garde les cartes. Les documents commencent tous à la même hauteur, sous le texte{N}; au-delà de 2, un bouton «{N}+ 2 autres REX{N}» déplie la suite.</p>
+{vues('Liste des guides et REX', guides4('C'))}
+
+<h2 class="partie">2 · Réalisations{N}: un article, un guide ou un REX par format</h2>
+<div class="reponse"><p><b>Oui.</b> La liste de chaque format devient «{N}Contenu choisi{N}»{N}: la liste déroulante propose tes articles, tes guides et tes REX (rangés par type, avec recherche). Un seul contenu par format.</p>
+<p>La carte s’adapte au type{N}: un <b>article</b> garde sa photo et son temps de lecture{N}; un <b>guide</b> montre sa couverture entière sur un fond flou de ses couleurs (horizontale ou verticale) et mène à sa page de téléchargement{N}; un <b>REX</b> montre la photo du projet, avec l’étiquette pêche. Le libellé au-dessus du titre suit aussi («{N}Notre article{N}», «{N}Notre guide à télécharger{N}», «{N}Retour d’expérience{N}»).</p>
+<p>Les formats déjà reliés à un article ne bougent pas.</p></div>
+{vues('Mur des réalisations', formats4())}
+<div class="demo-formats">{panneau_formats()}<p class="fleche-demo" aria-hidden="true">sur la page</p><ul class="grille-formats" style="list-style:none;max-width:380px;container-type:inline-size">{carte_format4(*FORMATS4[1])}</ul></div>
+</main>{SCRIPT4}</body></html>'''
+
+(ICI / 'pages-texte-4.html').write_text(html4)
+print(ICI / 'pages-texte-4.html')
