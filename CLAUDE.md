@@ -1307,6 +1307,20 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   comme sur le site (sinon les 3 versions se superposaient). Textes de la cliente repris : intro Témoignages « Voici nos témoignages. »,
   H2 « Des témoignages vidéo dans chaque secteur. », candidatures `rh-admin@agence-rolling.fr`. Elle a retiré la citation des fondateurs
   de sa page Contact (bloc gardé dans les modèles). Test de mise à jour depuis le zip 0.8.1 : 7 modèles mis à jour + V2 du modèle modifié.
+- **0.8.3 : page Contact cassée chez un collègue** (bloc « Une autre demande » et « Née chez Pitchy » en ligne, cartes étroites,
+  bouton « Voir toutes les réalisations » collé à l'en-tête) = **CSS combiné périmé de WP Fastest Cache** (options « Minifier le CSS »
+  + « Combiner le CSS » actives chez la cliente). WPFC nomme le dossier combiné d'après l'adresse des feuilles **sans leur version**
+  (`create_name()` retire `?ver=`) et le réutilise tant qu'il existe ; les feuilles d'Elementor 4 (`local-<id>-frontend-*.css`,
+  `global-<id>-frontend-*.css`) gardent la même adresse ⇒ après un bloc ajouté ou une classe modifiée, les visiteurs reçoivent
+  l'ancien CSS (styles locaux du nouveau bloc absents ⇒ conteneurs en `flex-direction: row` de `.e-flexbox-base`). WPFC n'exclut
+  que les feuilles v3 `post-N.css`. Seul « Vider le cache et les CSS/JS minifiés » répare ; « Nettoyer tout le cache » ne touche pas
+  aux minifiés (`wpfc_clear_all_cache()` = HTML seul, `wpfc_clear_all_cache( true )` = minifiés aussi). Reproduit sur wp2 (WPFC 1.5.7,
+  Apache de wp2 qui écoute aussi 8081 pour que WPFC lise ses propres feuilles ; `scratchpad/wpfc-test/cycle.sh`, `chk/verif-local.py`
+  en retirant les commentaires HTML : WPFC laisse les liens d'origine en commentaire). Correctif : `Rolling_Contenus::styles_changes`
+  sur `elementor/atomic-widgets/styles/clear` (sauf chemin avec « preview » = brouillon) et `elementor/core/files/clear_cache`
+  ⇒ `prevoir_vidage( true )` ⇒ en fin de requête `vider_cache_pages( true )` (WPFC minifiés, WP Rocket `rocket_clean_minify`) ;
+  l'installateur vide aussi les minifiés. Site en ligne vérifié le 14/12 (21 pages, ordinateur et mobile) : tous les styles présents
+  (`chk/verif-css.py`). **Message de livraison** : « WP Fastest Cache > Vider le cache et les CSS/JS minifiés » (pas « Nettoyer tout le cache »).
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente
@@ -1335,7 +1349,7 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
 - À chaque livraison : axe 0 violation (contrastes compris), PHPCS 0 erreur, règles SEO vérifiées une à une.
 - Livraison : un seul zip par tour, testé comme mise à jour d'une version précédente.
   Message : ce qui a changé en 5 lignes, puis étapes numérotées avec les libellés français exacts
-  de WordPress et d'Elementor (dont vider le cache).
+  de WordPress et d'Elementor (dont vider le cache : « WP Fastest Cache > Vider le cache et les CSS/JS minifiés »).
 - Jamais de vidéos ni de photos clients dans le dépôt git.
 - Répondre en français, simplement et court.
 - Site publié transmis par la cliente : relever ses textes modifiés et les reporter dans les modèles (blocs.py) avant toute refonte.

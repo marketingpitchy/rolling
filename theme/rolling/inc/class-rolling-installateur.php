@@ -1096,14 +1096,14 @@ class Rolling_Installateur {
 	// Caches et rapport.
 
 	/**
-	 * Vide le cache d'Elementor et celui des pages (WP Super Cache, WP Fastest Cache…).
+	 * Vide le cache d'Elementor et celui des pages (WP Super Cache, WP Fastest Cache…), CSS / JS minifiés compris.
 	 */
 	public static function vider_caches() {
 		if ( isset( Plugin::$instance->files_manager ) ) {
 			Plugin::$instance->files_manager->clear_cache();
 		}
 
-		Rolling_Contenus::vider_cache_pages();
+		Rolling_Contenus::vider_cache_pages( true );
 	}
 
 	/**

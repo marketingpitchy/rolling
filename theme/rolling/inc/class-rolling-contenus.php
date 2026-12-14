@@ -26,6 +26,8 @@ class Rolling_Contenus {
 		add_action( 'save_post', array( __CLASS__, 'sauver' ), 10, 2 );
 		add_action( 'transition_post_status', array( __CLASS__, 'contenu_change' ), 10, 3 );
 		add_action( 'before_delete_post', array( __CLASS__, 'contenu_supprime' ), 10, 2 );
+		add_action( 'elementor/atomic-widgets/styles/clear', array( __CLASS__, 'styles_changes' ) );
+		add_action( 'elementor/core/files/clear_cache', array( __CLASS__, 'styles_changes' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'scripts_admin' ) );
 		add_filter( 'enter_title_here', array( __CLASS__, 'aide_titre' ), 10, 2 );
 		add_action( 'template_redirect', array( __CLASS__, 'temoignage_sans_recit' ) );
@@ -58,31 +60,78 @@ class Rolling_Contenus {
 	 * @param WP_Post $post    Contenu.
 	 */
 	public static function contenu_change( $nouveau, $ancien, $post ) {
-		static $prevu = false;
-		if ( $prevu || ( 'publish' !== $nouveau && 'publish' !== $ancien ) || wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) ) {
+		if ( ( 'publish' !== $nouveau && 'publish' !== $ancien ) || wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) ) {
 			return;
 		}
 		// Contenus des listes, articles, et modèles Elementor (cartes, fiches) qui s'affichent dans les listes.
 		if ( ! in_array( $post->post_type, array_merge( array_keys( self::types() ), array( 'post', 'elementor_library' ) ), true ) ) {
 			return;
 		}
-		$prevu = true;
-		add_action( 'shutdown', array( __CLASS__, 'vider_cache_pages' ) );
+		self::prevoir_vidage();
+	}
+
+	/**
+	 * Les styles d'Elementor du site changent (page ou modèle publié, classe modifiée, « Régénérer les fichiers et les
+	 * données », mise à jour du thème). Les extensions qui combinent le CSS (WP Fastest Cache « Combiner le CSS »,
+	 * WP Rocket…) nomment leur fichier d'après l'adresse des feuilles, sans leur version : les feuilles d'Elementor 4
+	 * (local-<id>, global-<id>) gardent la même adresse, l'ancien fichier combiné resservait donc les anciens styles
+	 * (bloc ajouté sans ses styles locaux : conteneurs en ligne). Les fichiers minifiés sont donc vidés aussi.
+	 * Le brouillon (contexte « preview ») ne change rien sur le site.
+	 *
+	 * @param array $chemin Clé des styles vidés par Elementor (vide pour « Régénérer les fichiers »).
+	 */
+	public static function styles_changes( $chemin = array() ) {
+		if ( is_array( $chemin ) && in_array( 'preview', $chemin, true ) ) {
+			return;
+		}
+		self::prevoir_vidage( true );
+	}
+
+	/**
+	 * Vidage prévu en fin de requête (une seule fois) : false = pages, true = pages et CSS / JS minifiés.
+	 *
+	 * @var bool|null
+	 */
+	private static $vidage = null;
+
+	/**
+	 * Prévoit le vidage du cache des pages en fin de requête, une seule fois (après l'enregistrement des champs et des styles).
+	 *
+	 * @param bool $minifies Vider aussi les CSS / JS minifiés et combinés.
+	 */
+	public static function prevoir_vidage( $minifies = false ) {
+		if ( null === self::$vidage ) {
+			self::$vidage = false;
+			add_action( 'shutdown', array( __CLASS__, 'vider_prevu' ) );
+		}
+		self::$vidage = self::$vidage || $minifies;
+	}
+
+	/**
+	 * Vidage prévu par prevoir_vidage().
+	 */
+	public static function vider_prevu() {
+		self::vider_cache_pages( (bool) self::$vidage );
 	}
 
 	/**
 	 * Vide le cache des pages des extensions de cache courantes (celle qui est installée) : WP Super Cache,
 	 * WP Fastest Cache, WP Rocket, W3 Total Cache, LiteSpeed Cache.
+	 *
+	 * @param bool $minifies Vider aussi les CSS / JS minifiés et combinés (WP Fastest Cache, WP Rocket).
 	 */
-	public static function vider_cache_pages() {
+	public static function vider_cache_pages( $minifies = false ) {
 		if ( function_exists( 'wp_cache_clear_cache' ) ) {
 			wp_cache_clear_cache();
 		}
 		if ( function_exists( 'wpfc_clear_all_cache' ) ) {
-			wpfc_clear_all_cache();
+			wpfc_clear_all_cache( (bool) $minifies );
 		}
 		if ( function_exists( 'rocket_clean_domain' ) ) {
 			rocket_clean_domain();
+		}
+		if ( $minifies && function_exists( 'rocket_clean_minify' ) ) {
+			rocket_clean_minify();
 		}
 		if ( function_exists( 'w3tc_flush_all' ) ) {
 			w3tc_flush_all();
