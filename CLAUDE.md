@@ -1321,11 +1321,22 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   ⇒ `prevoir_vidage( true )` ⇒ en fin de requête `vider_cache_pages( true )` (WPFC minifiés, WP Rocket `rocket_clean_minify`) ;
   l'installateur vide aussi les minifiés. Site en ligne vérifié le 14/12 (21 pages, ordinateur et mobile) : tous les styles présents
   (`chk/verif-css.py`). **Message de livraison** : « WP Fastest Cache > Vider le cache et les CSS/JS minifiés » (pas « Nettoyer tout le cache »).
+- **0.8.4 : accueil / landing très lents à ouvrir dans l'éditeur** (reproduit sur wp2, Elementor 4.4.2 : accueil 892 éléments
+  = 50 à 60 s, landing 688 = 29 s, Contact 84 = 5 s). Profil CPU : 30 s dans `findViewRecursive` d'Elementor ; scripts du thème
+  = 3 ms. Cause Elementor (toujours là en 4.4.4) : `useElementsDom` (editor-canvas) relit tout l'arbre à chaque
+  `elementor/editor/element-rendered`, et `collectElements` (editor-elements) appelle `elementor.getContainer( id )` pour chaque
+  élément, qui parcourt toute la page ⇒ ~1 million de recherches. Parade dans `rolling-editeur.js` (`memoriserConteneurs`) :
+  `elementor.getContainer` enveloppé, conteneur gardé par id tant que sa vue n'est pas détruite (`isDestroyed`, booléen en 4.4)
+  et que `getPreviewView()` est la même ; sinon recherche d'Elementor. Résultat : accueil 17-18 s, landing 12 s ; mêmes
+  conteneurs qu'Elementor après sélection, duplication, suppression, annuler / rétablir, déplacement, copier-coller, ajout,
+  réglages (dont une Liste), navigateur, enregistrement, insertion depuis Mes modèles (`scratchpad/lent/coherence-theme.js`,
+  `mesure.js`, `profil.js`). CGV : la page n'existe pas encore en ligne ; Politique de confidentialité = « Page de texte »,
+  Mentions légales faites dans Elementor (modèle par défaut).
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente
 
-- WordPress 7.1.4, **Elementor 4.4.2** (27/11), Elementor Pro (One) : oui. Cache : **WP Fastest Cache**. Administration en français.
+- WordPress 7.1.4, **Elementor 4.4.2** (27/11 ; 4.4.4 sortie le 21/12), Elementor Pro (One) : oui. Cache : **WP Fastest Cache**. Administration en français.
 - Site : agence-rolling.fr. Langue : fr (anglais plus tard : prévoir hreflang).
 - Copie de test (scratchpad/wp port 8080 = Elementor 4.3.6 ; scratchpad/wp2 port 8081 projet `-p wp2` = Elementor 4.4.2 + WP Fastest Cache ; mariadb 11.4, wordpress:7.1.4-php8.3-apache,
   wordpress:cli-2.12.0-php8.3) : WordPress 7.1.4 fr_FR, Hello Elementor 3.5.2, Elementor 4.3.6, Elementor Pro 4.3.3
