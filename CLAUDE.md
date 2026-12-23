@@ -1332,13 +1332,19 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   réglages (dont une Liste), navigateur, enregistrement, insertion depuis Mes modèles (`scratchpad/lent/coherence-theme.js`,
   `mesure.js`, `profil.js`). CGV : la page n'existe pas encore en ligne ; Politique de confidentialité = « Page de texte »,
   Mentions légales faites dans Elementor (modèle par défaut).
+- **Elementor 4.4.4 + WordPress 7.2** (23/12, chez la cliente) testés sur wp2 avec le thème 0.8.4 : 26 captures (13 pages, 1440 / 390,
+  réduire les animations) identiques au pixel avant / après ; seule différence HTML : 4.4.4 retire l'`id` (= n° de la pièce jointe) des
+  images atomiques (ids en double avant) et ne pose plus qu'un `fetchpriority="high"` par page ; rien dans le thème ne lit ces ids.
+  Éditeur : accueil 17,8 s, cache des conteneurs de 0.8.4 actif (`useElementsDom` / `collectElements` inchangés), 14 opérations sans
+  écart, insertion depuis Mes modèles OK (« Conserver les styles du modèle » montre les variantes des repères : même chose en 4.4.2) ;
+  axe 0 (12 pages) ; installateur relancé sur 4.4.4 sans erreur. Aucune nouvelle version du thème nécessaire.
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente
 
-- WordPress 7.1.4, **Elementor 4.4.2** (27/11 ; 4.4.4 sortie le 21/12), Elementor Pro (One) : oui. Cache : **WP Fastest Cache**. Administration en français.
+- **WordPress 7.2, Elementor 4.4.4** (23/12 ; avant : WP 7.1.4, Elementor 4.4.2), Elementor Pro (One) : oui. Cache : **WP Fastest Cache**. Administration en français.
 - Site : agence-rolling.fr. Langue : fr (anglais plus tard : prévoir hreflang).
-- Copie de test (scratchpad/wp port 8080 = Elementor 4.3.6 ; scratchpad/wp2 port 8081 projet `-p wp2` = Elementor 4.4.2 + WP Fastest Cache ; mariadb 11.4, wordpress:7.1.4-php8.3-apache,
+- Copie de test (scratchpad/wp port 8080 = Elementor 4.3.6 ; scratchpad/wp2 port 8081 projet `-p wp2` = WordPress 7.2 + Elementor 4.4.4 + WP Fastest Cache (zips scratchpad/plugins/wp72, el444, el442) ; mariadb 11.4, wordpress:7.1.4-php8.3-apache,
   wordpress:cli-2.12.0-php8.3) : WordPress 7.1.4 fr_FR, Hello Elementor 3.5.2, Elementor 4.3.6, Elementor Pro 4.3.3
   (zips de la cliente, hors git, scratchpad/plugins), ACF 6.8.11. http://localhost:8080 (admin / admin).
   Démarrer dockerd à la main (`dockerd &`) si le socket manque. Les conteneurs n'ont pas le proxy :
