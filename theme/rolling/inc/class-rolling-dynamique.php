@@ -85,7 +85,14 @@ class Rolling_Dynamique {
 	 * Contextes reconnus : classe repère « contexte-… » posée sur un conteneur. Le temps de ce conteneur, les balises
 	 * et les repères « si-… » lisent ce contenu au lieu de la page (ex. le bloc Ressources de l'accueil).
 	 */
-	const CONTEXTES = array( 'une', 'dernier-article', 'dernier-guide', 'prochain-webinar', 'dernier-replay', 'rex', 'webinar-ou-guide', 'replay-ou-realisation' );
+	const CONTEXTES = array( 'une', 'dernier-article', 'dernier-guide', 'prochain-webinar', 'dernier-replay', 'rex', 'webinar-ou-guide', 'replay-ou-realisation', 'document-suivant' );
+
+	/**
+	 * Guides et REX déjà montrés sur la page, par contenu (milieu de l'article) : la fin de l'article en montre un autre.
+	 *
+	 * @var array<int, int[]>
+	 */
+	private static $montres = array();
 
 	/**
 	 * Nom du contexte porté par un élément (classe « contexte-… »), sinon chaîne vide.
@@ -131,7 +138,12 @@ class Rolling_Dynamique {
 	public static function contexte_debut( $element ) {
 		$nom = self::contexte_de( $element );
 		if ( '' !== $nom ) {
-			self::$contextes[] = self::contenu_du_contexte( $nom );
+			$page = self::contenu_courant();
+			$id   = self::contenu_du_contexte( $nom );
+			if ( $id && in_array( $nom, array( 'webinar-ou-guide', 'document-suivant' ), true ) ) {
+				self::$montres[ $page ][] = $id;
+			}
+			self::$contextes[] = $id;
 		}
 	}
 
@@ -221,9 +233,23 @@ class Rolling_Dynamique {
 				$ids = Rolling_Webinars::liste( 'replay', 1 );
 				return $ids ? (int) $ids[0] : 0;
 			case 'webinar-ou-guide':
-				// Encart au milieu des articles : le prochain webinar, sinon le dernier guide.
+				// Encart au milieu des articles : le prochain webinar, sinon le guide ou le REX de l'article (le plus
+				// proche du sujet, sinon le tour de rôle : voir Rolling_Contenus::documents_article()).
 				$id = self::contenu_du_contexte( 'prochain-webinar' );
-				return $id ? $id : self::contenu_du_contexte( 'dernier-guide' );
+				if ( $id ) {
+					return $id;
+				}
+				$docs = Rolling_Contenus::documents_article( self::contenu_courant() );
+				return $docs ? $docs[0] : 0;
+			case 'document-suivant':
+				// Fin d'article : le premier guide ou REX de l'article qui n'est pas déjà sur la page.
+				$page = self::contenu_courant();
+				foreach ( Rolling_Contenus::documents_article( $page ) as $doc ) {
+					if ( ! in_array( $doc, self::$montres[ $page ] ?? array(), true ) ) {
+						return $doc;
+					}
+				}
+				return 0;
 			case 'replay-ou-realisation':
 				// Fin d'article : le dernier replay, sinon la dernière réalisation (tant qu'il n'y a pas de replay).
 				$id = self::contenu_du_contexte( 'dernier-replay' );
@@ -497,7 +523,7 @@ class Rolling_Dynamique {
 		}
 		if ( 'ressources' === $cle ) {
 			// Fin d'article : au moins une ressource à montrer (guide, prochain webinar, replay ou réalisation).
-			foreach ( array( 'dernier-guide', 'prochain-webinar', 'replay-ou-realisation' ) as $nom ) {
+			foreach ( array( 'document-suivant', 'prochain-webinar', 'replay-ou-realisation' ) as $nom ) {
 				if ( self::contenu_du_contexte( $nom ) ) {
 					return false;
 				}

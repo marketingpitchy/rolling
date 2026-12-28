@@ -144,6 +144,16 @@ CLASSES = [
      "display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: 34px 0 8px; padding: 18px 22px 18px 18px; --rl-rayon-photo: 14px; "
      "& .bandeau-video { display: none; } & .picto-couverture { width: 36px; } & .couverture-logo { padding: 5px; } & .logo-couverture { max-width: 84%; max-height: 72%; padding: 3px 5px; border-radius: 6px; box-shadow: none; } & .titre-benefice { font-size: 18px; } "
      "@media(--mobile) { grid-template-columns: 60px minmax(0, 1fr); padding: 16px; & > :last-child { grid-column: 1 / -1; justify-self: start; } }"),
+    ('encart-viseur', "Encart au milieu des articles : enveloppe de la carte du prochain webinar, du guide ou du REX de l'article (la carte passe en colonne quand l'encart est étroit).",
+     'display: block; max-width: 820px; margin: 34px auto 8px; padding: 0;',
+     "container-type: inline-size; "
+     "@container (max-width: 560px) { & .encart-doc { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 10px 10px 22px; } & .encart-doc .corps-doc { padding: 0 12px; } & .encart-doc .titre-doc { font-size: 21px; } }"),
+    ('encart-doc', "À ajouter à « carte-doc » : la carte couchée de l'encart au milieu des articles (image à gauche, titre et bouton à droite).",
+     'display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 26px; align-items: center; height: auto; padding: 12px 28px 12px 12px; '
+     '& .viseur-doc { border-radius: 16px; } & .corps-doc { justify-content: center; align-items: flex-start; gap: 12px; padding: 0; } '
+     '& .titre-doc { margin: 0; font-size: 24px; line-height: 1.12; } & .cobrand-doc { margin: 0; } & .info-doc { font-size: 14px; } '
+     '& .bouton-doc { width: auto; min-height: 48px; margin-top: 4px; padding: 0 22px; }',
+     '& .viseur-doc > .webinar-affiche { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }'),
     ('date-mini', "Petite date du webinar (jour, mois) sur fond violet, dans l'encart du milieu des articles.",
      'display: flex; flex-direction: column; align-items: center; justify-content: center; height: 72px; padding: 0; border-radius: 16px; background: radial-gradient(70% 60% at 85% 10%, rgba(255,162,122,0.75), rgba(255,162,122,0) 65%), linear-gradient(160deg, #4A2BB8, #1C1730); background-color: #2A1F55; @media(--mobile) { height: 60px; }'),
     ('date-mini-jour', "Jour de la petite date.", 'display: block; margin: 0; font-family: Bricolage Grotesque; font-size: 26px; line-height: 1; font-weight: 650; color: #FFFFFF;'),
@@ -365,6 +375,7 @@ CLASSES = [
     ('contexte-dernier-replay', "Repère sans style : dans ce conteneur, les balises lisent le dernier replay.", '--rl-repere: 1;'),
     ('contexte-rex', "Repère sans style : dans ce conteneur, les balises lisent le retour d'expérience lié au témoignage affiché (ou au témoignage de la réalisation affichée).", '--rl-repere: 1;'),
     ('contexte-webinar-ou-guide', "Repère sans style : dans ce conteneur, les balises lisent le prochain webinar, sinon le dernier guide (encart au milieu des articles).", '--rl-repere: 1;'),
+    ('contexte-document-suivant', "Repère sans style : dans ce conteneur, les balises lisent le guide ou le REX suivant de l'article (fin des articles : jamais celui déjà montré au milieu).", '--rl-repere: 1;'),
     ('contexte-replay-ou-realisation', "Repère sans style : dans ce conteneur, les balises lisent le dernier replay, sinon la dernière réalisation (fin des articles).", '--rl-repere: 1;'),
     ('si-type--realisation', "Repère sans style : affiché seulement si le contenu lu est une réalisation.", '--rl-repere: 1;'),
     ('sans-temoignage-logo', "Repère sans style : affiché seulement si le guide n'a pas de témoignage lié avec un logo.", '--rl-repere: 1;'),

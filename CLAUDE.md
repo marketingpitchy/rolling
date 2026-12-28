@@ -1348,7 +1348,25 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   rôle (guide, REX, guide… ; article n° i ⇒ documents i, i+1, i+2), **R2 document dont le titre partage des mots avec celui de
   l'article au milieu, sinon R1 (conseil ; 10 articles sur 21 trouvés)**, R3 hasard dans le navigateur (déconseillé : poids HTML) ;
   en plus : encadré « Rolling · Document mis en avant » dans l'article (Automatique par défaut) ; les 3 places d'un article = 3
-  documents différents ; un webinar programmé garde le milieu.
+  documents différents ; un webinar programmé garde le milieu. **Validée (A, R2).**
+- **Choix : look A + R2**, guide **retiré de la colonne** (colonne déjà à 6 cartes, ~1 610 px, sortie de l'écran après ~3 écrans,
+  sommaire compris : maquette « seul le sommaire reste visible » proposée, pas demandée), milieu + fin gardés (documents différents).
+- **0.8.5 (guides et REX dans les articles)** : `Rolling_Contenus::documents_article( $article )` = document de l'article (méta
+  `_rolling_document` de l'encadré « Rolling · Document mis en avant », colonne de l'éditeur d'article, `boite_document` /
+  `sauver_document`, optgroups Guides / REX ; sinon `document_proche()` = titre qui partage le plus de mots, `mots_titre()` :
+  sans accents, ≥ 4 lettres, `MOTS_COURANTS`, sans s/x final ; à égalité le plus récent ; sinon tour de rôle), puis le tour de rôle
+  `roulement_documents()` (guide, REX, guide… du plus récent) décalé du rang de l'article (`rang_article`, du plus ancien = 0) :
+  même résultat pour un article donné (compatible WP Fastest Cache). Contexte `webinar-ou-guide` = prochain webinar, sinon le 1er
+  document ; nouveau contexte **`document-suivant`** (carte guide de « Nos autres ressources ») = 1er document pas encore montré
+  (`Rolling_Dynamique::$montres[ page ]`, rempli par `contexte_debut`). Modèle c11 refait : `encart-viseur` (enveloppe,
+  `container-type: inline-size`, max 820 px, colonne sous 560 px de large) > 3 cartes `carte-doc encart-doc` (webinar `si-type--webinar`
+  avec `webinar-affiche affiche-petite` en plein viseur ; guide `sans-retour-experience` ; REX `carte-doc-rex si-retour-experience`
+  + `cobrand-doc`), sans résumé, « Guide à télécharger » / « Retour d'expérience » sur l'image, boutons « Télécharger le guide » /
+  « le REX » / « S'inscrire ». Widget Texte : accepte `encart-milieu` (ancien modèle, V2 chez la cliente) ou `encart-viseur`, et rend
+  l'encart avec `$carte_de_liste` (dans l'éditeur, seule la bonne version s'affiche). Colonne f3 : plus de `guide-cote` (classe gardée).
+  Test de mise à jour 0.8.4 → 0.8.5 sur wp2 (4.4.4) : seuls f3 et c11 changent ; c11 modifié ⇒ « V2 », l'ancien encart lit aussi le
+  roulement. « Conserver les styles du modèle » : classes renommées `DUP_…` ⇒ les règles imbriquées entre classes (`& .bouton-doc`)
+  ne s'appliquent plus (vrai pour tous les blocs) ; la cliente insère avec « Adopter le style de ce site ».
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente

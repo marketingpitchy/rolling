@@ -407,7 +407,7 @@ class Rolling_Widget_Contenu extends Rolling_Widget {
 
 	/**
 	 * Encart au milieu d'un article d'au moins 4 chapitres : le modèle « Rolling · Encart au milieu des articles »
-	 * (prochain webinar, sinon dernier guide) avant le 3e intertitre. Rien si aucun des deux n'est publié.
+	 * (prochain webinar, sinon le guide ou le REX de l'article) avant le 3e intertitre. Rien si aucun n'est publié.
 	 *
 	 * @param string $texte Texte de l'article.
 	 * @return string
@@ -417,8 +417,11 @@ class Rolling_Widget_Contenu extends Rolling_Widget {
 			return $texte;
 		}
 		$modele = Rolling_Dynamique::modele_fiche( 'encart' );
+		// Dans l'éditeur aussi, seule la version qui convient (webinar, guide ou REX) est affichée, comme sur le site.
+		++Rolling_Dynamique::$carte_de_liste;
 		$encart = $modele ? \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $modele, false ) : '';
-		if ( false === strpos( $encart, 'encart-milieu' ) ) {
+		--Rolling_Dynamique::$carte_de_liste;
+		if ( false === strpos( $encart, 'encart-milieu' ) && false === strpos( $encart, 'encart-viseur' ) ) {
 			return $texte;
 		}
 		$position = $titres[0][2][1];

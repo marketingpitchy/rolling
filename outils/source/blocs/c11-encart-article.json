@@ -4,15 +4,41 @@
  "type": "e-flexbox",
  "apercu": "post",
  "composition": {
-  "xml_structure": "<e-flexbox configuration-id=\"Encart au milieu des articles\"><e-flexbox configuration-id=\"Encart · date\"><e-paragraph configuration-id=\"Encart · jour\"></e-paragraph><e-paragraph configuration-id=\"Encart · mois\"></e-paragraph></e-flexbox><e-flexbox configuration-id=\"Encart · guide\"><e-div-block configuration-id=\"Encart · guide · couverture\"><e-image configuration-id=\"Encart · guide · image\"></e-image><e-paragraph configuration-id=\"Encart · guide · type\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Encart · guide · couverture logo\"><e-image configuration-id=\"Encart · guide · logo du client\"></e-image><e-paragraph configuration-id=\"Encart · guide · type (couverture logo)\"></e-paragraph></e-div-block><e-div-block configuration-id=\"Encart · guide · couverture dégradé\"><e-image configuration-id=\"Encart · guide · picto du guide\"></e-image></e-div-block></e-flexbox><e-flexbox configuration-id=\"Encart · textes\"><e-paragraph configuration-id=\"Encart · rubrique webinar\"></e-paragraph><e-paragraph configuration-id=\"Encart · rubrique guide\"></e-paragraph><e-paragraph configuration-id=\"Encart · titre\"></e-paragraph><e-paragraph configuration-id=\"Encart · date complète\"></e-paragraph><e-paragraph configuration-id=\"Encart · résumé\"></e-paragraph></e-flexbox><e-button configuration-id=\"Encart · inscription\"></e-button><e-button configuration-id=\"Encart · téléchargement\"></e-button></e-flexbox>",
+  "xml_structure": "<e-flexbox configuration-id=\"Encart au milieu des articles\"><e-flexbox configuration-id=\"Encart · webinar\"><e-div-block configuration-id=\"Encart · webinar · viseur\"><e-image configuration-id=\"Encart · webinar · image\"></e-image><e-flexbox configuration-id=\"Encart · webinar · date\"><e-paragraph configuration-id=\"Encart · webinar · jour\"></e-paragraph><e-paragraph configuration-id=\"Encart · webinar · mois\"></e-paragraph><e-paragraph configuration-id=\"Encart · webinar · heure\"></e-paragraph></e-flexbox><e-paragraph configuration-id=\"Encart · webinar · étiquette\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Encart · webinar · textes\"><e-paragraph configuration-id=\"Encart · webinar · titre\"></e-paragraph><e-paragraph configuration-id=\"Encart · webinar · date complète\"></e-paragraph><e-button configuration-id=\"Encart · webinar · inscription\"></e-button></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Encart · guide\"><e-div-block configuration-id=\"Encart · guide · viseur\"><e-image configuration-id=\"Encart · guide · halo\"></e-image><e-image configuration-id=\"Encart · guide · couverture\"></e-image><e-image configuration-id=\"Encart · guide · picto (sans image)\"></e-image><e-paragraph configuration-id=\"Encart · guide · timecode\"></e-paragraph><e-paragraph configuration-id=\"Encart · guide · étiquette\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Encart · guide · textes\"><e-paragraph configuration-id=\"Encart · guide · titre\"></e-paragraph><e-button configuration-id=\"Encart · guide · bouton\"></e-button></e-flexbox></e-flexbox><e-flexbox configuration-id=\"Encart · REX\"><e-div-block configuration-id=\"Encart · REX · viseur\"><e-image configuration-id=\"Encart · REX · photo du projet\"></e-image><e-image configuration-id=\"Encart · REX · logo (sans photo)\"></e-image><e-paragraph configuration-id=\"Encart · REX · timecode\"></e-paragraph><e-paragraph configuration-id=\"Encart · REX · étiquette\"></e-paragraph></e-div-block><e-flexbox configuration-id=\"Encart · REX · textes\"><e-flexbox configuration-id=\"Encart · REX · Rolling × client\"><e-image configuration-id=\"Encart · REX · logo Rolling\"></e-image><e-paragraph configuration-id=\"Encart · REX · croix\"></e-paragraph><e-image configuration-id=\"Encart · REX · logo du client\"></e-image><e-paragraph configuration-id=\"Encart · REX · nom du client\"></e-paragraph></e-flexbox><e-paragraph configuration-id=\"Encart · REX · titre\"></e-paragraph><e-button configuration-id=\"Encart · REX · bouton\"></e-button></e-flexbox></e-flexbox></e-flexbox>",
   "element_config": {
-   "Encart · jour": {
+   "Encart · webinar · image": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium_large"
+    }
+   },
+   "Encart · webinar · jour": {
     "paragraph": "⟦rolling-webinar|info=jour⟧"
    },
-   "Encart · mois": {
+   "Encart · webinar · mois": {
     "paragraph": "⟦rolling-webinar|info=mois⟧"
    },
-   "Encart · guide · image": {
+   "Encart · webinar · heure": {
+    "paragraph": "⟦rolling-webinar|info=heure⟧"
+   },
+   "Encart · webinar · étiquette": {
+    "paragraph": "Prochain webinar"
+   },
+   "Encart · webinar · titre": {
+    "paragraph": "⟦rolling-article|info=titre⟧"
+   },
+   "Encart · webinar · date complète": {
+    "paragraph": "⟦rolling-webinar|info=complete⟧"
+   },
+   "Encart · webinar · inscription": {
+    "text": "S’inscrire",
+    "link": {
+     "destination": "⟦rolling-lien|lien=inscription⟧"
+    }
+   },
+   "Encart · guide · halo": {
     "image": {
      "src": {
       "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
@@ -20,21 +46,15 @@
      "size": "medium"
     }
    },
-   "Encart · guide · type": {
-    "paragraph": "⟦rolling-champ|champ=type_doc⟧"
-   },
-   "Encart · guide · logo du client": {
+   "Encart · guide · couverture": {
     "image": {
      "src": {
-      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=logo&source=temoignage.png"
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
      },
-     "size": "medium"
+     "size": "medium_large"
     }
    },
-   "Encart · guide · type (couverture logo)": {
-    "paragraph": "⟦rolling-champ|champ=type_doc⟧"
-   },
-   "Encart · guide · picto du guide": {
+   "Encart · guide · picto (sans image)": {
     "image": {
      "src": {
       "url": "https://media.rolling.invalid/picto-guides.webp"
@@ -42,29 +62,71 @@
      "size": "medium"
     }
    },
-   "Encart · rubrique webinar": {
-    "paragraph": "Prochain webinar"
+   "Encart · guide · timecode": {
+    "paragraph": "⟦rolling-champ|champ=timecode⟧"
    },
-   "Encart · rubrique guide": {
-    "paragraph": "À télécharger"
+   "Encart · guide · étiquette": {
+    "paragraph": "Guide à télécharger"
    },
-   "Encart · titre": {
+   "Encart · guide · titre": {
     "paragraph": "⟦rolling-article|info=titre⟧"
    },
-   "Encart · date complète": {
-    "paragraph": "⟦rolling-webinar|info=complete⟧"
-   },
-   "Encart · résumé": {
-    "paragraph": "⟦rolling-champ|champ=resume⟧"
-   },
-   "Encart · inscription": {
-    "text": "S’inscrire",
+   "Encart · guide · bouton": {
+    "text": "Télécharger le guide",
     "link": {
-     "destination": "⟦rolling-lien|lien=inscription⟧"
+     "destination": "⟦rolling-lien|lien=lien⟧"
     }
    },
-   "Encart · téléchargement": {
-    "text": "Télécharger",
+   "Encart · REX · photo du projet": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=une.png"
+     },
+     "size": "medium_large"
+    }
+   },
+   "Encart · REX · logo (sans photo)": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=logo.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Encart · REX · timecode": {
+    "paragraph": "⟦rolling-champ|champ=timecode⟧"
+   },
+   "Encart · REX · étiquette": {
+    "paragraph": "Retour d’expérience"
+   },
+   "Encart · REX · logo Rolling": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/logo-rolling.png",
+      "alt": "Rolling"
+     },
+     "size": "medium"
+    }
+   },
+   "Encart · REX · croix": {
+    "paragraph": "×"
+   },
+   "Encart · REX · logo du client": {
+    "image": {
+     "src": {
+      "url": "https://media.rolling.invalid/dynamique/rolling-image/image=logo.png"
+     },
+     "size": "medium"
+    }
+   },
+   "Encart · REX · nom du client": {
+    "paragraph": "⟦rolling-champ|champ=client⟧"
+   },
+   "Encart · REX · titre": {
+    "paragraph": "⟦rolling-article|info=titre⟧"
+   },
+   "Encart · REX · bouton": {
+    "text": "Télécharger le REX",
     "link": {
      "destination": "⟦rolling-lien|lien=lien⟧"
     }
@@ -72,95 +134,147 @@
   },
   "classes": {
    "Encart au milieu des articles": [
-    "carte-verre",
-    "encart-milieu",
+    "encart-viseur",
     "contexte-webinar-ou-guide",
     "si-contexte"
    ],
-   "Encart · date": [
-    "date-mini",
+   "Encart · webinar": [
+    "carte-doc",
+    "encart-doc",
     "si-type--webinar"
    ],
-   "Encart · jour": [
-    "date-mini-jour"
+   "Encart · webinar · viseur": [
+    "viseur-doc"
    ],
-   "Encart · mois": [
-    "date-mini-mois"
-   ],
-   "Encart · guide": [
-    "si-type--guide"
-   ],
-   "Encart · guide · couverture": [
-    "cadre-photo",
-    "cadre-4-3",
+   "Encart · webinar · image": [
+    "photo-doc",
     "si-image"
    ],
-   "Encart · guide · image": [
-    "image-couvrante"
+   "Encart · webinar · date": [
+    "webinar-affiche",
+    "affiche-petite",
+    "sans-image"
    ],
-   "Encart · guide · type": [
-    "bandeau-video",
-    "si-type-doc"
+   "Encart · webinar · jour": [
+    "affiche-jour"
    ],
-   "Encart · guide · couverture logo": [
-    "couverture-logo",
-    "sans-image",
-    "si-temoignage-logo"
+   "Encart · webinar · mois": [
+    "affiche-mois-nom"
    ],
-   "Encart · guide · logo du client": [
-    "logo-couverture"
+   "Encart · webinar · heure": [
+    "affiche-heure"
    ],
-   "Encart · guide · type (couverture logo)": [
-    "bandeau-video",
-    "si-type-doc"
+   "Encart · webinar · étiquette": [
+    "etiquette-doc"
    ],
-   "Encart · guide · couverture dégradé": [
-    "couverture-degrade",
-    "sans-image",
-    "sans-temoignage-logo"
+   "Encart · webinar · textes": [
+    "corps-doc"
    ],
-   "Encart · guide · picto du guide": [
-    "picto-couverture"
+   "Encart · webinar · titre": [
+    "titre-doc"
    ],
-   "Encart · textes": [
-    "pile-serree"
+   "Encart · webinar · date complète": [
+    "info-doc"
    ],
-   "Encart · rubrique webinar": [
-    "label",
-    "label-violet",
-    "si-type--webinar"
+   "Encart · webinar · inscription": [
+    "bouton-principal",
+    "bouton-petit"
    ],
-   "Encart · rubrique guide": [
-    "label",
-    "label-violet",
-    "si-type--guide"
-   ],
-   "Encart · titre": [
-    "titre-benefice"
-   ],
-   "Encart · date complète": [
-    "texte-petit",
-    "si-type--webinar"
-   ],
-   "Encart · résumé": [
-    "texte-petit",
+   "Encart · guide": [
+    "carte-doc",
+    "encart-doc",
     "si-type--guide",
-    "si-resume"
+    "sans-retour-experience"
    ],
-   "Encart · inscription": [
-    "bouton-principal",
-    "bouton-petit",
-    "si-type--webinar"
+   "Encart · guide · viseur": [
+    "viseur-doc"
    ],
-   "Encart · téléchargement": [
-    "bouton-principal",
-    "bouton-petit",
-    "si-type--guide"
+   "Encart · guide · halo": [
+    "halo-doc",
+    "si-image"
+   ],
+   "Encart · guide · couverture": [
+    "couverture-doc",
+    "si-image"
+   ],
+   "Encart · guide · picto (sans image)": [
+    "picto-doc",
+    "sans-image"
+   ],
+   "Encart · guide · timecode": [
+    "timecode-doc",
+    "si-lecture"
+   ],
+   "Encart · guide · étiquette": [
+    "etiquette-doc"
+   ],
+   "Encart · guide · textes": [
+    "corps-doc"
+   ],
+   "Encart · guide · titre": [
+    "titre-doc"
+   ],
+   "Encart · guide · bouton": [
+    "bouton-doc"
+   ],
+   "Encart · REX": [
+    "carte-doc",
+    "carte-doc-rex",
+    "encart-doc",
+    "si-type--guide",
+    "si-retour-experience"
+   ],
+   "Encart · REX · viseur": [
+    "viseur-doc",
+    "viseur-rex"
+   ],
+   "Encart · REX · photo du projet": [
+    "photo-doc",
+    "si-image"
+   ],
+   "Encart · REX · logo (sans photo)": [
+    "logo-doc",
+    "sans-image",
+    "si-logo"
+   ],
+   "Encart · REX · timecode": [
+    "timecode-doc",
+    "si-lecture"
+   ],
+   "Encart · REX · étiquette": [
+    "etiquette-doc",
+    "etiquette-doc-rex"
+   ],
+   "Encart · REX · textes": [
+    "corps-doc"
+   ],
+   "Encart · REX · Rolling × client": [
+    "cobrand-doc"
+   ],
+   "Encart · REX · logo Rolling": [
+    "logo-rolling-doc"
+   ],
+   "Encart · REX · croix": [
+    "croix-doc"
+   ],
+   "Encart · REX · logo du client": [
+    "logo-client-doc",
+    "si-logo"
+   ],
+   "Encart · REX · nom du client": [
+    "client-doc",
+    "sans-logo",
+    "si-client"
+   ],
+   "Encart · REX · titre": [
+    "titre-doc"
+   ],
+   "Encart · REX · bouton": [
+    "bouton-doc",
+    "bouton-doc-rex"
    ]
   },
-  "style": {
-   "Encart · guide": "display: flex; flex-direction: column; gap: 0; padding: 0;"
-  }
+  "style": {}
  },
  "brut": {}
 }

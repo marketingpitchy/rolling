@@ -24,6 +24,8 @@ class Rolling_Contenus {
 		add_action( 'init', array( __CLASS__, 'enregistrer' ) );
 		add_action( 'add_meta_boxes', array( __CLASS__, 'boites' ) );
 		add_action( 'save_post', array( __CLASS__, 'sauver' ), 10, 2 );
+		add_action( 'add_meta_boxes_post', array( __CLASS__, 'boite_document' ) );
+		add_action( 'save_post_post', array( __CLASS__, 'sauver_document' ), 10, 2 );
 		add_action( 'transition_post_status', array( __CLASS__, 'contenu_change' ), 10, 3 );
 		add_action( 'before_delete_post', array( __CLASS__, 'contenu_supprime' ), 10, 2 );
 		add_action( 'elementor/atomic-widgets/styles/clear', array( __CLASS__, 'styles_changes' ) );
@@ -473,7 +475,7 @@ class Rolling_Contenus {
 				),
 			),
 			'rolling_guide'       => array(
-				__( 'Le guide', 'rolling' )                => array(
+				__( 'Le guide', 'rolling' ) => array(
 					'resume'   => array( 'zone', __( 'Résumé', 'rolling' ), __( 'Une ou deux phrases sous le titre.', 'rolling' ) ),
 					'type_doc' => array( 'texte', __( 'Type de document', 'rolling' ), __( 'Ex. : Lexique, Comparatif, Guide pratique, Check-list. Affiché en étiquette violette sur l’image de la carte (vide : « Guide »).', 'rolling' ) ),
 					'pages'    => array( 'nombre', __( 'Nombre de pages', 'rolling' ), '' ),
@@ -611,6 +613,232 @@ class Rolling_Contenus {
 		return array_values( array_unique( array_filter( $ids, 'get_post' ) ) );
 	}
 
+	/**
+	 * Mots trop courants pour dire que deux titres parlent du même sujet.
+	 */
+	const MOTS_COURANTS = 'comment quelles quels quelle quel sont faut pour votre vos dans avec plus entre bien faire avant moins leur elles elle nous vous sans chaque tous toute toutes tout cest quoi raisons lequel adapte etapes etape points minutes questions question meilleures meilleur programme fonctionne livre livree livrees produites semaines semaine mois cles importantes dates entreprise entreprises video videos agence agences production audiovisuel audiovisuelle choisir bonne projet projets';
+
+	/**
+	 * Guides et REX publiés, du plus récent au plus ancien.
+	 *
+	 * @return array{guides: int[], rex: int[], tous: int[]}
+	 */
+	public static function documents_publies() {
+		static $docs = null;
+
+		if ( null === $docs ) {
+			$docs  = array(
+				'guides' => array(),
+				'rex'    => array(),
+				'tous'   => array(),
+			);
+			$liste = get_posts(
+				array(
+					'post_type'      => 'rolling_guide',
+					'post_status'    => 'publish',
+					'posts_per_page' => 200,
+					'orderby'        => 'date',
+					'order'          => 'DESC',
+					'no_found_rows'  => true,
+				)
+			);
+			foreach ( $liste as $guide ) {
+				$groupe            = '' !== self::valeur( 'retour_experience', $guide->ID ) ? 'rex' : 'guides';
+				$docs[ $groupe ][] = (int) $guide->ID;
+				$docs['tous'][]    = (int) $guide->ID;
+			}
+		}
+
+		return $docs;
+	}
+
+	/**
+	 * Tour de rôle des documents : un guide, un REX, un guide… du plus récent au plus ancien, puis ceux qui restent.
+	 *
+	 * @return int[]
+	 */
+	public static function roulement_documents() {
+		$docs      = self::documents_publies();
+		$roulement = array();
+		$nombre    = max( count( $docs['guides'] ), count( $docs['rex'] ) );
+		for ( $i = 0; $i < $nombre; $i++ ) {
+			if ( isset( $docs['guides'][ $i ] ) ) {
+				$roulement[] = $docs['guides'][ $i ];
+			}
+			if ( isset( $docs['rex'][ $i ] ) ) {
+				$roulement[] = $docs['rex'][ $i ];
+			}
+		}
+
+		return $roulement;
+	}
+
+	/**
+	 * Mots d'un titre qui disent son sujet : sans accents, en minuscules, 4 lettres et plus, hors mots courants,
+	 * sans le « s » ou le « x » final.
+	 *
+	 * @param string $titre Titre.
+	 * @return array<string, true>
+	 */
+	public static function mots_titre( $titre ) {
+		static $courants = null;
+
+		if ( null === $courants ) {
+			$courants = array_fill_keys( explode( ' ', self::MOTS_COURANTS ), true );
+		}
+		$texte = strtolower( remove_accents( html_entity_decode( wp_strip_all_tags( (string) $titre ), ENT_QUOTES, 'UTF-8' ) ) );
+		preg_match_all( '/[a-z0-9]+/', $texte, $trouves );
+		$mots = array();
+		foreach ( $trouves[0] as $mot ) {
+			if ( strlen( $mot ) >= 4 && ! isset( $courants[ $mot ] ) ) {
+				$mots[ preg_replace( '/[sx]$/', '', $mot ) ] = true;
+			}
+		}
+
+		return $mots;
+	}
+
+	/**
+	 * Document dont le titre partage le plus de mots avec celui de l'article (à égalité : le plus récent).
+	 *
+	 * @param int $article Article.
+	 * @return int 0 si aucun mot en commun.
+	 */
+	private static function document_proche( $article ) {
+		$mots     = self::mots_titre( get_post_field( 'post_title', $article ) );
+		$meilleur = 0;
+		$score    = 0;
+		foreach ( self::documents_publies()['tous'] as $doc ) {
+			$commun = count( array_intersect_key( $mots, self::mots_titre( get_post_field( 'post_title', $doc ) ) ) );
+			if ( $commun > $score ) {
+				$score    = $commun;
+				$meilleur = $doc;
+			}
+		}
+
+		return $meilleur;
+	}
+
+	/**
+	 * Rang d'un article publié, du plus ancien (0) au plus récent.
+	 *
+	 * @param int $article Article.
+	 * @return int
+	 */
+	private static function rang_article( $article ) {
+		static $rangs = null;
+
+		if ( null === $rangs ) {
+			$ids   = get_posts(
+				array(
+					'post_type'      => 'post',
+					'post_status'    => 'publish',
+					'posts_per_page' => 1000,
+					'fields'         => 'ids',
+					'orderby'        => 'date',
+					'order'          => 'ASC',
+					'no_found_rows'  => true,
+				)
+			);
+			$rangs = array_flip( array_map( 'intval', $ids ) );
+		}
+
+		return (int) ( $rangs[ (int) $article ] ?? 0 );
+	}
+
+	/**
+	 * Guides et REX à montrer dans un article, dans l'ordre. D'abord le document de l'article : celui choisi dans
+	 * l'encadré « Rolling · Document mis en avant », sinon celui dont le titre est le plus proche, sinon le tour de rôle.
+	 * Puis le tour de rôle, à partir du rang de l'article : d'un article à l'autre, les documents changent. Toujours le
+	 * même ordre pour un article donné (le cache des pages garde la page telle quelle).
+	 *
+	 * @param int $article Article (autre contenu : le tour de rôle seul).
+	 * @return int[]
+	 */
+	public static function documents_article( $article ) {
+		static $cache = array();
+
+		$article = (int) $article;
+		if ( ! isset( $cache[ $article ] ) ) {
+			$roulement = self::roulement_documents();
+			$nombre    = count( $roulement );
+			$est_post  = 'post' === get_post_type( $article );
+			$rang      = $est_post ? self::rang_article( $article ) : 0;
+			$suite     = array();
+			for ( $j = 0; $j < $nombre; $j++ ) {
+				$suite[] = $roulement[ ( $rang + $j ) % $nombre ];
+			}
+			$choisi  = $est_post ? (int) get_post_meta( $article, self::PREFIXE . 'document', true ) : 0;
+			$premier = in_array( $choisi, $roulement, true ) ? $choisi : ( $est_post ? self::document_proche( $article ) : 0 );
+			if ( $premier ) {
+				$suite = array_values( array_unique( array_merge( array( $premier ), $suite ) ) );
+			}
+			$cache[ $article ] = $suite;
+		}
+
+		return $cache[ $article ];
+	}
+
+	/**
+	 * Encadré « Rolling · Document mis en avant » dans la colonne de l'article.
+	 */
+	public static function boite_document() {
+		add_meta_box( 'rolling-document', __( 'Rolling · Document mis en avant', 'rolling' ), array( __CLASS__, 'afficher_document' ), 'post', 'side', 'default' );
+	}
+
+	/**
+	 * Liste des guides et REX publiés (Automatique par défaut).
+	 *
+	 * @param WP_Post $post Article.
+	 */
+	public static function afficher_document( $post ) {
+		wp_nonce_field( 'rolling_document', 'rolling_document_nonce' );
+		$choisi = (int) get_post_meta( $post->ID, self::PREFIXE . 'document', true );
+		$docs   = self::documents_publies();
+
+		echo '<label class="screen-reader-text" for="rolling-document-choix">' . esc_html__( 'Guide ou REX mis en avant', 'rolling' ) . '</label>';
+		echo '<select id="rolling-document-choix" name="rolling_document" style="width:100%;max-width:100%">';
+		echo '<option value="">' . esc_html__( 'Automatique (le plus proche du sujet)', 'rolling' ) . '</option>';
+		foreach ( array(
+			'guides' => __( 'Guides', 'rolling' ),
+			'rex'    => __( 'Retours d’expérience (REX)', 'rolling' ),
+		) as $groupe => $nom ) {
+			if ( ! $docs[ $groupe ] ) {
+				continue;
+			}
+			echo '<optgroup label="' . esc_attr( $nom ) . '">';
+			foreach ( $docs[ $groupe ] as $doc ) {
+				echo '<option value="' . esc_attr( $doc ) . '"' . selected( $choisi, $doc, false ) . '>' . esc_html( get_the_title( $doc ) ) . '</option>';
+			}
+			echo '</optgroup>';
+		}
+		echo '</select>';
+		echo '<p class="description">' . esc_html__( 'Affiché au milieu de l’article (à partir de 4 intertitres), sauf si un webinar est programmé. Automatique : le guide ou le REX dont le titre est le plus proche de celui de l’article, sinon chacun son tour. En fin d’article, un autre document.', 'rolling' ) . '</p>';
+	}
+
+	/**
+	 * Enregistre le document mis en avant.
+	 *
+	 * @param int     $post_id Article.
+	 * @param WP_Post $post    Article.
+	 */
+	public static function sauver_document( $post_id, $post ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature du crochet.
+		if ( wp_is_post_revision( $post_id ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
+			return;
+		}
+		if ( ! isset( $_POST['rolling_document_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['rolling_document_nonce'] ) ), 'rolling_document' ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		$doc = isset( $_POST['rolling_document'] ) ? absint( wp_unslash( $_POST['rolling_document'] ) ) : 0;
+		if ( $doc && 'rolling_guide' === get_post_type( $doc ) ) {
+			update_post_meta( $post_id, self::PREFIXE . 'document', $doc );
+		} else {
+			delete_post_meta( $post_id, self::PREFIXE . 'document' );
+		}
+	}
 
 	/**
 	 * Retour d'expérience (guide) lié à un témoignage, ou au témoignage lié d'une réalisation.

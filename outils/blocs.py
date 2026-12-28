@@ -1518,21 +1518,57 @@ fiche_temoignage = F('Fiche témoignage', None, COLONNE + ' align-items: stretch
     final,
 ])
 
-encart_article = F('Encart au milieu des articles', ['carte-verre', 'encart-milieu', 'contexte-webinar-ou-guide', 'si-contexte'], enfants=[
-    F('Encart · date', ['date-mini', 'si-type--webinar'], enfants=[
-        P('Encart · jour', DYN('rolling-webinar', info='jour'), ['date-mini-jour']),
-        P('Encart · mois', DYN('rolling-webinar', info='mois'), ['date-mini-mois']),
+# Encart au milieu des articles (0.8.5, look A « viseur ») : la carte de la page Guides et REX, couchée (image à gauche,
+# titre et bouton à droite ; empilée quand l'encart est étroit). Le thème garde la version qui convient : prochain
+# webinar, sinon le guide ou le REX de l'article (le plus proche du sujet, sinon le tour de rôle).
+encart_article = F('Encart au milieu des articles', ['encart-viseur', 'contexte-webinar-ou-guide', 'si-contexte'], enfants=[
+    F('Encart · webinar', ['carte-doc', 'encart-doc', 'si-type--webinar'], enfants=[
+        D('Encart · webinar · viseur', ['viseur-doc'], enfants=[
+            I('Encart · webinar · image', DYN('rolling-image', image='une'), cls=['photo-doc', 'si-image'], taille='medium_large'),
+            F('Encart · webinar · date', ['webinar-affiche', 'affiche-petite', 'sans-image'], enfants=[
+                P('Encart · webinar · jour', DYN('rolling-webinar', info='jour'), ['affiche-jour']),
+                P('Encart · webinar · mois', DYN('rolling-webinar', info='mois'), ['affiche-mois-nom']),
+                P('Encart · webinar · heure', DYN('rolling-webinar', info='heure'), ['affiche-heure']),
+            ]),
+            P('Encart · webinar · étiquette', 'Prochain webinar', ['etiquette-doc']),
+        ]),
+        F('Encart · webinar · textes', ['corps-doc'], enfants=[
+            P('Encart · webinar · titre', DYN('rolling-article', info='titre'), ['titre-doc']),
+            P('Encart · webinar · date complète', DYN('rolling-webinar', info='complete'), ['info-doc']),
+            B('Encart · webinar · inscription', 'S’inscrire', INSCRIPTION, ['bouton-principal', 'bouton-petit']),
+        ]),
     ]),
-] + [F('Encart · guide', ['si-type--guide'], COLONNE + ' padding: 0;', enfants=couvertures_guide('Encart · guide', 'medium'))] + [
-    F('Encart · textes', ['pile-serree'], enfants=[
-        P('Encart · rubrique webinar', 'Prochain webinar', ['label', 'label-violet', 'si-type--webinar']),
-        P('Encart · rubrique guide', 'À télécharger', ['label', 'label-violet', 'si-type--guide']),
-        P('Encart · titre', DYN('rolling-article', info='titre'), ['titre-benefice']),
-        P('Encart · date complète', DYN('rolling-webinar', info='complete'), ['texte-petit', 'si-type--webinar']),
-        P('Encart · résumé', DYN('rolling-champ', champ='resume'), ['texte-petit', 'si-type--guide', 'si-resume']),
+    F('Encart · guide', ['carte-doc', 'encart-doc', 'si-type--guide', 'sans-retour-experience'], enfants=[
+        D('Encart · guide · viseur', ['viseur-doc'], enfants=[
+            I('Encart · guide · halo', DYN('rolling-image', image='une'), cls=['halo-doc', 'si-image'], taille='medium'),
+            I('Encart · guide · couverture', DYN('rolling-image', image='une'), cls=['couverture-doc', 'si-image'], taille='medium_large'),
+            I('Encart · guide · picto (sans image)', 'picto-guides.webp', cls=['picto-doc', 'sans-image'], taille='medium'),
+            P('Encart · guide · timecode', TIMECODE_DOC, ['timecode-doc', 'si-lecture']),
+            P('Encart · guide · étiquette', 'Guide à télécharger', ['etiquette-doc']),
+        ]),
+        F('Encart · guide · textes', ['corps-doc'], enfants=[
+            P('Encart · guide · titre', DYN('rolling-article', info='titre'), ['titre-doc']),
+            B('Encart · guide · bouton', 'Télécharger le guide', HUBSPOT, ['bouton-doc']),
+        ]),
     ]),
-    B('Encart · inscription', 'S’inscrire', INSCRIPTION, ['bouton-principal', 'bouton-petit', 'si-type--webinar']),
-    B('Encart · téléchargement', 'Télécharger', HUBSPOT, ['bouton-principal', 'bouton-petit', 'si-type--guide']),
+    F('Encart · REX', ['carte-doc', 'carte-doc-rex', 'encart-doc', 'si-type--guide', 'si-retour-experience'], enfants=[
+        D('Encart · REX · viseur', ['viseur-doc', 'viseur-rex'], enfants=[
+            I('Encart · REX · photo du projet', DYN('rolling-image', image='une'), cls=['photo-doc', 'si-image'], taille='medium_large'),
+            I('Encart · REX · logo (sans photo)', DYN('rolling-image', image='logo'), cls=['logo-doc', 'sans-image', 'si-logo'], taille='medium'),
+            P('Encart · REX · timecode', TIMECODE_DOC, ['timecode-doc', 'si-lecture']),
+            P('Encart · REX · étiquette', 'Retour d’expérience', ['etiquette-doc', 'etiquette-doc-rex']),
+        ]),
+        F('Encart · REX · textes', ['corps-doc'], enfants=[
+            F('Encart · REX · Rolling × client', ['cobrand-doc'], enfants=[
+                I('Encart · REX · logo Rolling', 'logo-rolling.png', 'Rolling', cls=['logo-rolling-doc'], taille='medium'),
+                P('Encart · REX · croix', '×', ['croix-doc']),
+                I('Encart · REX · logo du client', DYN('rolling-image', image='logo'), cls=['logo-client-doc', 'si-logo'], taille='medium'),
+                P('Encart · REX · nom du client', DYN('rolling-champ', champ='client'), ['client-doc', 'sans-logo', 'si-client']),
+            ]),
+            P('Encart · REX · titre', DYN('rolling-article', info='titre'), ['titre-doc']),
+            B('Encart · REX · bouton', 'Télécharger le REX', HUBSPOT, ['bouton-doc', 'bouton-doc-rex']),
+        ]),
+    ]),
 ])
 
 fiche_article = F('Fiche article', None, COLONNE + ' align-items: stretch; padding: 0; width: 100%;', tag='article', enfants=[
@@ -1556,7 +1592,7 @@ fiche_article = F('Fiche article', None, COLONNE + ' align-items: stretch; paddi
                     P('Article · ressources · label', 'Pour aller plus loin', ['label', 'label-violet']),
                     H('Article · ressources · titre', 'Nos autres <em>ressources.</em>', 'h2', ['titre-xs']),
                     F('Article · ressources · cartes', ['ressources-article'], enfants=[
-                        F('Ressource guide', ['carte-verre', 'carte-ressource', 'contexte-dernier-guide', 'si-contexte'], enfants=couvertures_guide('Ressource guide', 'medium_large') + [
+                        F('Ressource guide', ['carte-verre', 'carte-ressource', 'contexte-document-suivant', 'si-contexte'], enfants=couvertures_guide('Ressource guide', 'medium_large') + [
                             P('Ressource guide · rubrique', 'Guides et REX', ['label', 'label-violet']),
                             P('Ressource guide · titre', DYN('rolling-article', info='titre'), ['titre-benefice']),
                             B('Ressource guide · lien', 'Télécharger', HUBSPOT, ['temoin-lien']),
@@ -1630,13 +1666,6 @@ fiche_article = F('Fiche article', None, COLONNE + ' align-items: stretch; paddi
                         P('Article · suivre · texte', 'Nos coulisses et nos conseils vidéo.', ['texte-petit']),
                         B('Article · suivre · LinkedIn', 'Suivre sur LinkedIn', DYN('rolling-reseau', reseau='linkedin'), ['lien-reseau', 'reseau-linkedin', 'si-reseau--linkedin'], onglet=True),
                         B('Article · suivre · YouTube', 'S’abonner sur YouTube', DYN('rolling-reseau', reseau='youtube'), ['lien-reseau', 'reseau-youtube', 'si-reseau--youtube'], onglet=True),
-                    ]),
-                    F('Article · guide', ['carte-verre', 'carte-outils', 'guide-cote', 'contexte-dernier-guide', 'si-contexte'], enfants=couvertures_guide('Article · guide', 'medium') + [
-                        F('Article · guide · textes', ['pile-serree'], enfants=[
-                            P('Article · guide · label', 'À télécharger', ['label']),
-                            P('Article · guide · titre', DYN('rolling-article', info='titre'), ['cas-info-valeur']),
-                            B('Article · guide · lien', 'Télécharger', HUBSPOT, ['temoin-lien']),
-                        ]),
                     ]),
                     F('Article · appel', ['carte-verre', 'section-sombre', 'carte-sombre'], enfants=[
                         P('Article · appel · titre', 'Et si ce contenu devenait <em>une vidéo&nbsp;?</em>', ['titre-xs']),

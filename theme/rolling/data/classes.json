@@ -6980,6 +6980,84 @@
             ]
         },
         {
+            "id": "g-62b5434",
+            "label": "encart-doc",
+            "groupe": "Fiches et listes",
+            "description": "À ajouter à « carte-doc » : la carte couchée de l'encart au milieu des articles (image à gauche, titre et bouton à droite).",
+            "variants": [
+                {
+                    "meta": {
+                        "breakpoint": "desktop",
+                        "state": null
+                    },
+                    "props": {
+                        "padding": {
+                            "$$type": "dimensions",
+                            "value": {
+                                "block-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 12,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 28,
+                                        "unit": "px"
+                                    }
+                                },
+                                "block-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 12,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 12,
+                                        "unit": "px"
+                                    }
+                                }
+                            }
+                        },
+                        "display": {
+                            "$$type": "string",
+                            "value": "grid"
+                        },
+                        "gap": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 26,
+                                "unit": "px"
+                            }
+                        },
+                        "grid-template-columns": {
+                            "$$type": "string",
+                            "value": "minmax(0, 1.05fr) minmax(0, 1fr)"
+                        },
+                        "align-items": {
+                            "$$type": "string",
+                            "value": "center"
+                        },
+                        "height": {
+                            "$$type": "size",
+                            "value": {
+                                "size": null,
+                                "unit": "auto"
+                            }
+                        }
+                    },
+                    "custom_css": {
+                        "raw": "JiAudmlzZXVyLWRvYyB7IGJvcmRlci1yYWRpdXM6IDE2cHg7IH0gJiAuY29ycHMtZG9jIHsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGFsaWduLWl0ZW1zOiBmbGV4LXN0YXJ0OyBnYXA6IDEycHg7IHBhZGRpbmc6IDA7IH0gJiAudGl0cmUtZG9jIHsgbWFyZ2luOiAwOyBmb250LXNpemU6IDI0cHg7IGxpbmUtaGVpZ2h0OiAxLjEyOyB9ICYgLmNvYnJhbmQtZG9jIHsgbWFyZ2luOiAwOyB9ICYgLmluZm8tZG9jIHsgZm9udC1zaXplOiAxNHB4OyB9ICYgLmJvdXRvbi1kb2MgeyB3aWR0aDogYXV0bzsgbWluLWhlaWdodDogNDhweDsgbWFyZ2luLXRvcDogNHB4OyBwYWRkaW5nOiAwIDIycHg7IH0gJiAudmlzZXVyLWRvYyA+IC53ZWJpbmFyLWFmZmljaGUgeyBwb3NpdGlvbjogYWJzb2x1dGU7IHotaW5kZXg6IDA7IHRvcDogMDsgbGVmdDogMDsgd2lkdGg6IDEwMCU7IGhlaWdodDogMTAwJTsgYXNwZWN0LXJhdGlvOiBhdXRvOyBib3JkZXItcmFkaXVzOiAwOyB9"
+                    }
+                }
+            ]
+        },
+        {
             "id": "g-fc74883",
             "label": "defile-mobile",
             "groupe": "Fiches et listes",
@@ -27963,6 +28041,76 @@
             ]
         },
         {
+            "id": "g-fb7167f",
+            "label": "encart-viseur",
+            "groupe": "Fiches et listes",
+            "description": "Encart au milieu des articles : enveloppe de la carte du prochain webinar, du guide ou du REX de l'article (la carte passe en colonne quand l'encart est étroit).",
+            "variants": [
+                {
+                    "meta": {
+                        "breakpoint": "desktop",
+                        "state": null
+                    },
+                    "props": {
+                        "max-width": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 820,
+                                "unit": "px"
+                            }
+                        },
+                        "padding": {
+                            "$$type": "size",
+                            "value": {
+                                "size": 0,
+                                "unit": "px"
+                            }
+                        },
+                        "display": {
+                            "$$type": "string",
+                            "value": "block"
+                        },
+                        "margin": {
+                            "$$type": "dimensions",
+                            "value": {
+                                "block-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 34,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": null,
+                                        "unit": "auto"
+                                    }
+                                },
+                                "block-end": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": 8,
+                                        "unit": "px"
+                                    }
+                                },
+                                "inline-start": {
+                                    "$$type": "size",
+                                    "value": {
+                                        "size": null,
+                                        "unit": "auto"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "custom_css": {
+                        "raw": "Y29udGFpbmVyLXR5cGU6IGlubGluZS1zaXplOyBAY29udGFpbmVyIChtYXgtd2lkdGg6IDU2MHB4KSB7ICYgLmVuY2FydC1kb2MgeyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IG1pbm1heCgwLCAxZnIpOyBnYXA6IDE4cHg7IHBhZGRpbmc6IDEwcHggMTBweCAyMnB4OyB9ICYgLmVuY2FydC1kb2MgLmNvcnBzLWRvYyB7IHBhZGRpbmc6IDAgMTJweDsgfSAmIC5lbmNhcnQtZG9jIC50aXRyZS1kb2MgeyBmb250LXNpemU6IDIxcHg7IH0gfQ=="
+                    }
+                }
+            ]
+        },
+        {
             "id": "g-e95ab11",
             "label": "date-mini",
             "groupe": "Fiches et listes",
@@ -35757,6 +35905,24 @@
             "label": "contexte-webinar-ou-guide",
             "groupe": "Fiches et listes",
             "description": "Repère sans style : dans ce conteneur, les balises lisent le prochain webinar, sinon le dernier guide (encart au milieu des articles).",
+            "variants": [
+                {
+                    "meta": {
+                        "breakpoint": "desktop",
+                        "state": null
+                    },
+                    "props": [],
+                    "custom_css": {
+                        "raw": "LS1ybC1yZXBlcmU6IDE7"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-b4a01e5",
+            "label": "contexte-document-suivant",
+            "groupe": "Fiches et listes",
+            "description": "Repère sans style : dans ce conteneur, les balises lisent le guide ou le REX suivant de l'article (fin des articles : jamais celui déjà montré au milieu).",
             "variants": [
                 {
                     "meta": {
