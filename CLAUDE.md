@@ -1338,6 +1338,17 @@ Mémoire du projet. À relire en début de session et à tenir à jour à chaque
   Éditeur : accueil 17,8 s, cache des conteneurs de 0.8.4 actif (`useElementsDom` / `collectElements` inchangés), 14 opérations sans
   écart, insertion depuis Mes modèles OK (« Conserver les styles du modèle » montre les variantes des repères : même chose en 4.4.2) ;
   axe 0 (12 pages) ; installateur relancé sur 4.4.4 sans erreur. Aucune nouvelle version du thème nécessaire.
+- **Avis dans Google (question, rien changé)** : pas d'étoiles pour des avis publiés par l'entreprise sur elle-même (règle Google
+  depuis 2019) ⇒ fiche Google Business Profile ou plateforme d'avis externe ; badges d'avis du pied de page déjà prêts.
+- **Maquette « Guides et REX dans les articles »** (`maquettes/encart-guides/encart-guides.html`, générée par `gen-encart.py`, images =
+  liens vers son site ; **à valider**, rien construit) : encart du milieu (c11) jugé trop chargé (résumé entier + « BONUS »), vignette
+  64 px, toujours le même document (les 3 places = dernier guide). Looks : **A viseur couché comme la page Guides et REX (conseil)**,
+  B affiche (image moitié gauche), C grande image + plaque en verre fumé ; partout : plus de résumé, type + titre + bouton plein
+  (violet guide / #B8400F REX), « Rolling × client » pour un REX. Roulement (WP Fastest Cache fige un tirage côté serveur) : R1 tour de
+  rôle (guide, REX, guide… ; article n° i ⇒ documents i, i+1, i+2), **R2 document dont le titre partage des mots avec celui de
+  l'article au milieu, sinon R1 (conseil ; 10 articles sur 21 trouvés)**, R3 hasard dans le navigateur (déconseillé : poids HTML) ;
+  en plus : encadré « Rolling · Document mis en avant » dans l'article (Automatique par défaut) ; les 3 places d'un article = 3
+  documents différents ; un webinar programmé garde le milieu.
 - Le WordPress de production existe déjà chez la cliente : on livre seulement le thème (zip à importer).
 
 ## Environnement de la cliente

@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Rolling · Guides et REX dans les articles</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@500;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>* { box-sizing: border-box; }
+body { margin: 0; color: #0F0F12; font-family: 'Hanken Grotesk', system-ui, sans-serif; background: #F1EFEC; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } a { color: inherit; text-decoration: none; }
+em { font-style: normal; padding: 0 .06em; margin: 0 -.06em; background: linear-gradient(95deg, #5B3BEA, #6F3FD6 42%, #C94A1E); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.page { max-width: 1360px; margin: 0 auto; padding: 0 24px 120px; }
+.intro { padding: 56px 0 8px; }
+.intro h1, .partie { font-family: 'Bricolage Grotesque'; font-weight: 650; letter-spacing: -.035em; }
+.intro h1 { font-size: 32px; }
+.intro p, .desc { margin-top: 10px; max-width: 100ch; font-size: 15.5px; line-height: 1.55; color: #4A4858; }
+.partie { margin-top: 80px; padding-top: 24px; border-top: 1px solid rgba(15,15,18,.12); font-size: 24px; }
+.vues { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 28px; align-items: start; margin-top: 18px; }
+@media (max-width: 1100px) { .vues { grid-template-columns: minmax(0, 1fr); } }
+.vue-nom { margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5F5C6C; }
+.ordi { border-radius: 18px; padding: 8px; background: #0F0F12; }
+.telephone { width: 390px; max-width: 100%; border-radius: 34px; padding: 10px; background: #0F0F12; }
+.ecran { container-type: inline-size; position: relative; overflow: hidden; border-radius: 12px; background: #FAF9F7; isolation: isolate; }
+.telephone .ecran { border-radius: 26px; }
+.ecran::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(30% 22% at 92% 36%, rgba(196,181,253,.5), transparent 70%), radial-gradient(30% 22% at 4% 58%, rgba(255,162,122,.32), transparent 70%); }
+.bloc { position: relative; padding: 44px 44px; }
+@container (max-width: 500px) { .bloc { padding: 30px 16px; } }
+.titre { font-family: 'Bricolage Grotesque'; font-weight: 650; letter-spacing: -.04em; line-height: 1.08; }
+.t-md { font-size: 40px; } .t-sm { font-size: 30px; } .t-xs { font-size: 20px; letter-spacing: -.02em; }
+@container (max-width: 500px) { .t-md { font-size: 28px; } .t-sm { font-size: 24px; } .t-xs { font-size: 19px; } }
+.petit { font-size: 15px; line-height: 1.55; color: #4A4858; }
+.label { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5F5C6C; }
+.timecode { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #4A2BB8; background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(91,59,234,.2); }
+.timecode::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #E0562A; }
+.verre { border-radius: 26px; background: linear-gradient(150deg, rgba(255,255,255,.82), rgba(255,255,255,.58)); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 30px 60px -34px rgba(76,48,170,.38), inset 0 1px 0 #fff; }
+.bouton { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-size: 15px; font-weight: 700; color: #fff; background: #0F0F12; }
+.lien { font-weight: 800; font-size: 14.5px; color: #4A2BB8; } .lien::after { content: '\00a0→'; }
+.annot { display: inline-block; padding: 3px 10px; border: 1.5px dashed #5B3BEA; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: #4A2BB8; background: rgba(237,230,255,.85); vertical-align: middle; }
+
+/* Contexte (avant / après) */
+.contexte { opacity: .55; }
+.grille-art { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@container (max-width: 500px) { .grille-art { grid-template-columns: 1fr; } .grille-art li:nth-child(n+2) { display: none; } }
+.art { padding: 10px 10px 18px; display: flex; flex-direction: column; gap: 8px; }
+.art-img { aspect-ratio: 16 / 9; border-radius: 16px; background: linear-gradient(135deg, #D9D0F7, #FFD9C7); }
+.art .label, .art-titre { padding: 0 6px; } .art-titre { font-family: 'Bricolage Grotesque'; font-weight: 650; font-size: 17px; line-height: 1.25; }
+.liste-faq { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; max-width: 820px; }
+.faq { padding: 16px 20px; border-radius: 18px; } .faq summary { cursor: pointer; font-weight: 700; font-size: 16px; } .faq p { margin-top: 10px; }
+.contexte:has(.faq[open]) { opacity: 1; } .contexte .faq:not([open]) { opacity: .55; }
+
+/* Nouveau bloc */
+.nouveau { position: relative; outline: 2px dashed rgba(91,59,234,.55); outline-offset: -10px; }
+.annot-bloc { position: absolute; z-index: 2; top: 18px; right: 22px; }
+.entete { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 760px; }
+.chapo-court { font-size: 18px; line-height: 1.5; color: #4A4858; }
+@container (max-width: 500px) { .chapo-court { font-size: 16px; } }
+.pied-regles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
+
+/* A : cartes */
+.grille-regles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+@container (max-width: 900px) { .grille-regles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 500px) { .grille-regles { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; } }
+.regle { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 26px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.regle:hover { transform: translateY(-4px); }
+.regle .lien { margin-top: auto; padding-top: 4px; }
+.regle-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.coche { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%), linear-gradient(140deg, #FFAB96, #E697BD 50%, #A77BF0); box-shadow: 0 10px 18px -8px rgba(122,69,224,.6), inset 0 -3px 6px rgba(91,59,234,.25); }
+.coche::after { content: ''; position: absolute; left: 13px; top: 10px; width: 9px; height: 15px; border: solid #fff; border-width: 0 3.5px 3.5px 0; border-radius: 2px; transform: rotate(42deg); filter: drop-shadow(0 1px 1px rgba(74,43,184,.45)); }
+@container (max-width: 500px) {
+  .regle { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; padding: 18px; border-radius: 20px; }
+  .regle .regle-tete { grid-row: 1 / span 4; margin: 0; align-self: start; }
+  .regle .regle-tete .label { display: none; }
+  .regle > :not(.regle-tete) { grid-column: 2; }
+}
+
+/* B : panneau */
+.panneau-regles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; margin-top: 40px; padding: 14px 36px; }
+@container (max-width: 700px) { .panneau-regles { grid-template-columns: 1fr; padding: 6px 20px; margin-top: 28px; border-radius: 22px; } }
+.ligne-regle { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(91,59,234,.14); }
+.ligne-regle:nth-last-child(-n+2) { border-bottom: 0; }
+@container (max-width: 700px) { .ligne-regle { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 18px 0; } .ligne-regle:nth-last-child(2) { border-bottom: 1px solid rgba(91,59,234,.14); } }
+.ligne-regle > div { display: flex; flex-direction: column; gap: 6px; }
+.num { font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -.05em; background: linear-gradient(160deg, #FFAB96, #E697BD 45%, #A77BF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@container (max-width: 700px) { .num { font-size: 34px; } }
+
+/* Pistes */
+.encart { margin-top: 24px; padding: 26px 30px; display: flex; flex-direction: column; gap: 12px; max-width: 1000px; }
+.table-zone { margin-top: 24px; overflow-x: auto; border-radius: 22px; background: #fff; box-shadow: 0 24px 50px -36px rgba(76,48,170,.4); }
+.pistes { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+.pistes th, .pistes td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid #EEEAF6; }
+.pistes thead th { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: #4A2BB8; }
+.pistes tbody th { font-family: 'Bricolage Grotesque'; font-size: 16px; font-weight: 650; white-space: nowrap; }
+.pistes td:nth-child(2) { white-space: nowrap; color: #5F5C6C; }
+.pistes tbody tr:nth-child(even) { background: #FAF9F7; }
+@media (prefers-reduced-motion: reduce) { .regle { transition: none; } .regle:hover { transform: none; } }
+
+.reponse { margin-top: 14px; max-width: 100ch; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.55; color: #2E2C3A; }
+.constats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+@media (max-width: 900px) { .constats { grid-template-columns: 1fr; } }
+.constat { padding: 20px 22px; }
+.constat b { display: block; font-family: 'Bricolage Grotesque'; font-size: 19px; letter-spacing: -.02em; margin-bottom: 6px; }
+.label-violet { color: #4A2BB8; }
+.avant-boite { margin-top: 18px; max-width: 760px; }
+
+/* Page d'article simulée */
+.art-page { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 34px; padding: 34px 38px 40px; }
+.art-principal { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.fil { font-size: 12.5px; color: #5F5C6C; }
+.lignes { display: grid; gap: 9px; }
+.lignes span { height: 9px; border-radius: 6px; background: #E6E2DD; }
+.lignes span:last-child { width: 62%; }
+.faux-h2 { margin-top: 6px; font-family: 'Bricolage Grotesque'; font-weight: 650; font-size: 24px; letter-spacing: -.03em; }
+.art-cote { display: flex; flex-direction: column; gap: 14px; opacity: .55; }
+.art-cote span { height: 110px; border-radius: 18px; background: linear-gradient(150deg, #fff, #F3EFEA); box-shadow: inset 0 0 0 1px rgba(15,15,18,.06); }
+.art-cote span.haut { height: 170px; background: #1C1730; }
+.zone-enc { container-type: inline-size; margin: 8px 0; }
+@container (max-width: 560px) { .art-page { grid-template-columns: 1fr; padding: 22px 16px 28px; } .art-page .art-cote { display: none; } }
+
+/* Encart : commun */
+.enc { position: relative; isolation: isolate; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -36px rgba(76,48,170,.45), 0 0 0 1px rgba(15,15,18,.06); }
+.enc-corps { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; min-width: 0; }
+.enc-titre { font-family: 'Bricolage Grotesque'; font-weight: 650; font-size: 24px; line-height: 1.12; letter-spacing: -.035em; }
+.etiq { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.etiq::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.etiq-guide { color: #4A2BB8; background: #EDE6FF; }
+.etiq-rex { color: #9A3412; background: #FFE6D9; }
+.cobrand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #5F5C6C; }
+.rolling { font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 16px; letter-spacing: -.04em; color: #0F0F12; }
+.rolling::before { content: '«\00a0'; color: #5B3BEA; }
+.client { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #0F0F12; }
+.cta { display: inline-flex; align-items: center; gap: 9px; margin-top: 4px; padding: 13px 22px; border-radius: 999px; font-size: 15px; font-weight: 700; color: #fff; }
+.cta .ico { width: 17px; height: 17px; }
+.cta-guide { background: #5B3BEA; box-shadow: 0 14px 26px -14px rgba(91,59,234,.8); }
+.cta-rex { background: #B8400F; box-shadow: 0 14px 26px -14px rgba(184,64,15,.75); }
+.halo { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; background: #EDE6FF; }
+.halo::before { content: ''; position: absolute; inset: -25%; z-index: -1; background: var(--img) center / cover; filter: blur(30px) saturate(1.5); opacity: .9; }
+.couv { display: block; border-radius: 6px; box-shadow: 0 22px 40px -18px rgba(15,10,36,.6), 0 0 0 1px rgba(255,255,255,.5); }
+.photo { position: relative; overflow: hidden; background: #2A2233; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Option 1 : viseur (comme la page Guides et REX) */
+.enc-viseur { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 26px; padding: 12px 28px 12px 12px; align-items: center; }
+.viseur { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 16px; }
+.viseur .fond { position: absolute; inset: 0; }
+.viseur .couv.h { width: 74%; } .viseur .couv.v { height: 80%; width: auto; }
+.coins { position: absolute; inset: 14px; z-index: 2; pointer-events: none;
+  background: linear-gradient(#fff, #fff) top left / 20px 2px, linear-gradient(#fff, #fff) top left / 2px 20px,
+  linear-gradient(#fff, #fff) top right / 20px 2px, linear-gradient(#fff, #fff) top right / 2px 20px,
+  linear-gradient(#fff, #fff) bottom left / 20px 2px, linear-gradient(#fff, #fff) bottom left / 2px 20px,
+  linear-gradient(#fff, #fff) bottom right / 20px 2px, linear-gradient(#fff, #fff) bottom right / 2px 20px; background-repeat: no-repeat; opacity: .9; }
+.rec, .tc { position: absolute; z-index: 3; top: 22px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; background: rgba(15,10,36,.66); color: #fff; font: 700 11.5px/1 'Hanken Grotesk'; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.rec { left: 24px; } .tc { right: 24px; }
+.rec::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #FF3B30; }
+.sur-image { position: absolute; z-index: 3; left: 24px; bottom: 22px; box-shadow: 0 8px 18px -10px rgba(15,10,36,.6); }
+@container (max-width: 520px) { .enc-viseur { grid-template-columns: 1fr; padding: 10px 10px 22px; gap: 18px; } .enc-viseur .enc-corps { padding: 0 12px; } }
+
+/* Option 2 : affiche */
+.enc-affiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.enc-affiche .visuel { min-height: 270px; }
+.enc-affiche .couv.h { width: 78%; } .enc-affiche .couv.v { height: 230px; width: auto; }
+.enc-affiche .enc-corps { padding: 28px 30px; }
+@container (max-width: 520px) { .enc-affiche { grid-template-columns: 1fr; } .enc-affiche .visuel { min-height: 0; aspect-ratio: 16 / 10; } .enc-affiche .enc-corps { padding: 22px 22px 26px; } }
+
+/* Option 3 : grande image + plaque */
+.enc-grande { aspect-ratio: 16 / 8; }
+.enc-grande .fond { position: absolute; inset: 0; z-index: -1; }
+.enc-grande.guide .fond { justify-items: end; padding-right: 7%; }
+.enc-grande .couv.h { width: 46%; } .enc-grande .couv.v { height: 84%; width: auto; }
+.enc-grande .plaque { position: absolute; left: 18px; bottom: 18px; width: min(56%, 380px); display: flex; flex-direction: column; align-items: flex-start; gap: 11px; padding: 22px 24px; border-radius: 20px; color: #fff; background: rgba(22,14,52,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
+.enc-grande .plaque .cobrand, .enc-grande .plaque .rolling, .enc-grande .plaque .client { color: #fff; }
+.enc-grande .plaque .rolling::before { color: #C4B5FD; }
+.enc-grande .enc-titre { font-size: 22px; }
+@container (max-width: 520px) { .enc-grande { aspect-ratio: auto; display: flex; flex-direction: column; } .enc-grande .fond { position: relative; z-index: 0; aspect-ratio: 16 / 10; } .enc-grande.guide .fond { justify-items: center; padding: 0; } .enc-grande .plaque { position: relative; left: auto; bottom: auto; width: auto; margin: -38px 12px 12px; } }
+
+/* Aujourd'hui */
+.enc-avant { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 22px 26px; }
+@media (max-width: 600px) { .enc-avant { grid-template-columns: 1fr; justify-items: start; } }
+.enc-avant .mini { width: 64px; height: 48px; object-fit: cover; border-radius: 10px; }
+.avant-titre { margin: 4px 0 8px; font-family: 'Bricolage Grotesque'; font-weight: 650; font-size: 18px; letter-spacing: -.02em; }
+
+/* Roulement */
+.roulements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+@media (max-width: 1000px) { .roulements { grid-template-columns: 1fr; } }
+.roul { padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+.roul h3 { font-family: 'Bricolage Grotesque'; font-size: 21px; letter-spacing: -.03em; }
+.roul ul { display: grid; gap: 6px; font-size: 14.5px; line-height: 1.5; color: #2E2C3A; }
+.roul li { padding-left: 20px; position: relative; }
+.roul li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: #5B3BEA; }
+.roul li.moins::before { background: #B8400F; }
+.roul.conseil { box-shadow: 0 0 0 2px #5B3BEA, 0 30px 60px -34px rgba(76,48,170,.38); }
+.pastille-conseil { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #5B3BEA; }
+.pastille-non { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9A3412; background: #FFE6D9; }
+.table-boite { margin-top: 18px; overflow-x: auto; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(15,15,18,.08); }
+table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+caption { padding: 16px 18px 6px; text-align: left; font-weight: 800; font-size: 14px; color: #4A2BB8; }
+th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-top: 1px solid #EFEBE6; }
+thead th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #5F5C6C; }
+tbody th { font-weight: 600; width: 34%; }
+.badge-sujet, .badge-roul { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.badge-sujet { color: #4A2BB8; background: #EDE6FF; }
+.badge-roul { color: #5F5C6C; background: #F1EFEC; }
+.manuel { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; align-items: start; margin-top: 22px; }
+@media (max-width: 900px) { .manuel { grid-template-columns: 1fr; } }
+.wp-panneau { border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #DCDCDE, 0 20px 40px -30px rgba(0,0,0,.4); font: 13px/1.4 system-ui, sans-serif; color: #1E1E1E; overflow: hidden; }
+.wp-onglets { display: flex; gap: 18px; padding: 12px 16px 0; border-bottom: 1px solid #E0E0E0; }
+.wp-onglets span { padding-bottom: 10px; } .wp-onglets .actif { box-shadow: inset 0 -3px 0 #3858E9; font-weight: 600; }
+.wp-boite { padding: 14px 16px 6px; font-weight: 600; }
+.wp-champ-nom { padding: 4px 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; color: #1E1E1E; }
+.wp-select { margin: 4px 16px; display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid #949494; border-radius: 4px; }
+.wp-liste { margin: 0 16px; border: 1px solid #DCDCDE; border-radius: 4px; }
+.opt { padding: 6px 10px; } .opt.choisie { background: #EDE6FF; font-weight: 600; }
+.wp-aide { padding: 8px 16px 16px; color: #555; font-size: 12px; }
+
+/* Schéma des 3 places */
+.schema { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 30px; align-items: center; margin-top: 22px; }
+@media (max-width: 900px) { .schema { grid-template-columns: 1fr; } }
+.schema-page { display: grid; grid-template-columns: 1fr 78px; gap: 14px; padding: 18px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(15,15,18,.08); }
+.sp-principal, .sp-cote { display: flex; flex-direction: column; gap: 10px; }
+.sp-titre { height: 16px; width: 80%; border-radius: 6px; background: #CFC9C2; }
+.sp-cote span { height: 54px; border-radius: 10px; background: #F1EFEC; }
+.sp-enc, .sp-fin, .sp-guide { display: grid; place-items: center; height: 50px; border-radius: 12px; font-size: 12px; font-weight: 800; color: #4A2BB8; background: #EDE6FF; border: 1.5px dashed #5B3BEA; }
+.sp-cote .sp-guide { height: 76px; background: #EDE6FF; text-align: center; }
+.places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 700px) { .places { grid-template-columns: 1fr; } }
+.place { display: flex; flex-direction: column; gap: 8px; }
+.place-doc { padding: 8px 8px 14px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(15,15,18,.08); display: flex; flex-direction: column; gap: 10px; }
+.place-doc p { padding: 0 6px; font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+.vignette { aspect-ratio: 4 / 3; border-radius: 12px; }
+.vignette .couv.h { width: 74%; } .vignette .couv.v { height: 82%; width: auto; }
+.option-titre { margin-top: 44px; font-family: 'Bricolage Grotesque'; font-size: 22px; letter-spacing: -.03em; }
+.option-titre .pastille-conseil { margin-left: 10px; vertical-align: middle; }
+</style></head><body><main class="page">
+<header class="intro">
+  <h1>Guides et REX dans les articles.</h1>
+  <p>Trois retours sur l’encart au milieu du texte&nbsp;: trop de texte, une image trop petite, et toujours le même document. Les documents et les images ci-dessous sont les tiens, tels qu’ils sont publiés aujourd’hui.</p>
+</header>
+<div class="constats">
+  <div class="verre constat"><b>Trop de texte.</b><p class="petit">Le résumé est affiché en entier, avec son « BONUS ». Au milieu d’un article, c’est un deuxième texte à lire.</p></div>
+  <div class="verre constat"><b>Une image de 64 px.</b><p class="petit">La couverture, ce qui donne envie, est réduite à une vignette. On ne voit pas ce qu’on va télécharger.</p></div>
+  <div class="verre constat"><b>Toujours le même.</b><p class="petit">Le thème prend le dernier guide publié. Aujourd’hui, c’est le Calendrier Marketing 2027, au milieu, dans la colonne et en fin d’article, sur tous les articles.</p></div>
+</div>
+<p class="vue-nom" style="margin-top:28px">Aujourd’hui</p>
+<div class="avant-boite"><aside class="enc enc-avant" aria-label="L’encart aujourd’hui">
+  <img class="mini" src="https://www.agence-rolling.fr/wp-content/uploads/2026/12/Couverture@1x-1-768x544.webp" alt="" loading="lazy">
+  <div><p class="label label-violet">À télécharger</p><p class="avant-titre">Le Calendrier Marketing 2027</p>
+  <p class="petit">Plus de 110 temps forts, les dates 2027 vérifiées et une vidéo à lancer chaque mois pour faire vivre votre marque toute l’année.</p>
+  <p class="petit" style="margin-top:12px">BONUS&nbsp;: Tous vos temps forts 2027 dans votre agenda (fichier .ics disponible au téléchargement).</p></div>
+  <a class="bouton" href="#">Télécharger&nbsp;→</a></aside></div>
+
+<h2 class="partie">1 · Le look de l’encart</h2>
+<div class="reponse"><p>Dans les trois options&nbsp;: plus de résumé, seulement le type de document, le titre et un bouton plein (violet pour un guide, orange pour un REX). L’image passe au premier plan&nbsp;: la couverture entière sur un fond flou de ses couleurs pour un guide, horizontale ou verticale, et la photo du projet pour un REX, avec « Rolling × » le client quand son logo est renseigné.</p>
+<p>Le résumé reste sur la page Guides et REX. En mobile, l’image passe au-dessus du texte.</p></div>
+
+<h3 class="option-titre">A · Viseur, comme la page Guides et REX<span class="pastille-conseil">Conseil</span></h3>
+<p class="desc">La carte de la page Guides et REX, couchée&nbsp;: coins du viseur, REC et temps de lecture sur l’image. Le visiteur la reconnaît d’une page à l’autre, et l’encart reste compact.</p>
+<div class="vues">
+  <div><p class="vue-nom">Ordinateur · un guide</p><div class="ordi"><div class="ecran"><div class="art-page"><div class="art-principal">
+  <p class="fil" aria-hidden="true">Blog › Formation en entreprise</p>
+  <div class="lignes" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="faux-h2">2. Découpez en modules courts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="zone-enc"><aside class="enc enc-viseur guide" aria-label="Le Calendrier Marketing 2027">
+  <div class="viseur"><div class="fond halo" style="--img:url('https://www.agence-rolling.fr/wp-content/uploads/2026/12/Couverture@1x-1-768x544.webp')"><img class="couv h" src="https://www.agence-rolling.fr/wp-content/uploads/2026/12/Couverture@1x-1-768x544.webp" alt="" loading="lazy"></div><span class="coins" aria-hidden="true"></span><span class="rec" aria-hidden="true">REC</span><span class="tc" aria-hidden="true">00:12:00</span><span class="etiq etiq-guide sur-image">Guide à télécharger</span></div>
+  <div class="enc-corps"><p class="enc-titre">Le Calendrier Marketing 2027</p><a class="cta cta-guide" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Télécharger le guide</a></div></aside></div>
+  <p class="faux-h2">3. Faites parler vos experts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div class="art-cote" aria-hidden="true"><span></span><span></span><span class="haut"></span></div></div></div></div></div>
+  <div><p class="vue-nom">Mobile (390 px) · un REX</p><div class="telephone"><div class="ecran"><div class="art-page"><div class="art-principal">
+  <p class="fil" aria-hidden="true">Blog › Formation en entreprise</p>
+  <div class="lignes" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="faux-h2">2. Découpez en modules courts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="zone-enc"><aside class="enc enc-viseur rex" aria-label="Un module e-learning noté 4,2/5, livré en moins de 3 mois">
+  <div class="viseur"><div class="fond photo"><img src="https://www.agence-rolling.fr/wp-content/uploads/2026/11/capture_ecran_extraitSNCF-1-768x429.webp" alt="" loading="lazy"></div><span class="coins" aria-hidden="true"></span><span class="rec" aria-hidden="true">REC</span><span class="tc" aria-hidden="true">00:06:00</span><span class="etiq etiq-rex sur-image">Retour d’expérience</span></div>
+  <div class="enc-corps"><p class="cobrand"><span class="rolling">rolling</span><span aria-hidden="true">×</span><span class="client">SNCF</span></p><p class="enc-titre">Un module e-learning noté 4,2/5, livré en moins de 3 mois</p><a class="cta cta-rex" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Télécharger le REX</a></div></aside></div>
+  <p class="faux-h2">3. Faites parler vos experts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div class="art-cote" aria-hidden="true"><span></span><span></span><span class="haut"></span></div></div></div></div></div>
+</div>
+
+<h3 class="option-titre">B · Affiche</h3>
+<p class="desc">Une carte coupée en deux&nbsp;: l’image à gauche sur la moitié de la largeur, le texte à droite. La plus sobre des trois.</p>
+<div class="vues">
+  <div><p class="vue-nom">Ordinateur · un guide</p><div class="ordi"><div class="ecran"><div class="art-page"><div class="art-principal">
+  <p class="fil" aria-hidden="true">Blog › Formation en entreprise</p>
+  <div class="lignes" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="faux-h2">2. Découpez en modules courts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="zone-enc"><aside class="enc enc-affiche guide" aria-label="Freelance ou agence vidéo : le comparatif en 1 tableau"><div class="visuel halo" style="--img:url('https://www.agence-rolling.fr/wp-content/uploads/2026/11/Freelance-vs-agence-le-comparatif-en-1-tableau-2-768x1086.webp')"><img class="couv v" src="https://www.agence-rolling.fr/wp-content/uploads/2026/11/Freelance-vs-agence-le-comparatif-en-1-tableau-2-768x1086.webp" alt="" loading="lazy"></div>
+  <div class="enc-corps"><span class="etiq etiq-guide">Guide à télécharger</span><p class="enc-titre">Freelance ou agence vidéo&nbsp;: le comparatif en 1 tableau</p><a class="cta cta-guide" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Télécharger le guide</a></div></aside></div>
+  <p class="faux-h2">3. Faites parler vos experts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div class="art-cote" aria-hidden="true"><span></span><span></span><span class="haut"></span></div></div></div></div></div>
+  <div><p class="vue-nom">Mobile (390 px) · un REX</p><div class="telephone"><div class="ecran"><div class="art-page"><div class="art-principal">
+  <p class="fil" aria-hidden="true">Blog › Formation en entreprise</p>
+  <div class="lignes" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="faux-h2">2. Découpez en modules courts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="zone-enc"><aside class="enc enc-affiche rex" aria-label="4 capsules vidéo pour 4 marques, livrées en 2 semaines"><div class="visuel photo"><img src="https://www.agence-rolling.fr/wp-content/uploads/2026/11/capture-ecran-extrait-LOreal-IT-Cosmetics-768x430.webp" alt="" loading="lazy"></div>
+  <div class="enc-corps"><span class="etiq etiq-rex">Retour d’expérience</span><p class="cobrand"><span class="rolling">rolling</span><span aria-hidden="true">×</span><span class="client">L’Oréal</span></p><p class="enc-titre">4 capsules vidéo pour 4 marques, livrées en 2 semaines</p><a class="cta cta-rex" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Télécharger le REX</a></div></aside></div>
+  <p class="faux-h2">3. Faites parler vos experts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div class="art-cote" aria-hidden="true"><span></span><span></span><span class="haut"></span></div></div></div></div></div>
+</div>
+
+<h3 class="option-titre">C · Grande image</h3>
+<p class="desc">L’image prend toute la largeur de l’article, le titre et le bouton sont posés dessus dans une plaque en verre fumé. La plus visible, mais elle coupe davantage la lecture.</p>
+<div class="vues">
+  <div><p class="vue-nom">Ordinateur · un guide</p><div class="ordi"><div class="ecran"><div class="art-page"><div class="art-principal">
+  <p class="fil" aria-hidden="true">Blog › Formation en entreprise</p>
+  <div class="lignes" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="faux-h2">2. Découpez en modules courts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="zone-enc"><aside class="enc enc-grande guide" aria-label="Le lexique vidéo"><div class="fond halo" style="--img:url('https://www.agence-rolling.fr/wp-content/uploads/2026/11/Le-lexique-de-la-video-Rolling-1-768x543.webp')"><img class="couv h" src="https://www.agence-rolling.fr/wp-content/uploads/2026/11/Le-lexique-de-la-video-Rolling-1-768x543.webp" alt="" loading="lazy"></div>
+  <div class="plaque"><span class="etiq etiq-guide">Guide à télécharger</span><p class="enc-titre">Le lexique vidéo</p><a class="cta cta-guide" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Télécharger le guide</a></div></aside></div>
+  <p class="faux-h2">3. Faites parler vos experts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div class="art-cote" aria-hidden="true"><span></span><span></span><span class="haut"></span></div></div></div></div></div>
+  <div><p class="vue-nom">Mobile (390 px) · un REX</p><div class="telephone"><div class="ecran"><div class="art-page"><div class="art-principal">
+  <p class="fil" aria-hidden="true">Blog › Formation en entreprise</p>
+  <div class="lignes" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="faux-h2">2. Découpez en modules courts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="zone-enc"><aside class="enc enc-grande rex" aria-label="Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine"><div class="fond photo"><img src="https://www.agence-rolling.fr/wp-content/uploads/2026/11/capture_ecran_extraitVEOLIA-768x429.webp" alt="" loading="lazy"></div>
+  <div class="plaque"><span class="etiq etiq-rex">Retour d’expérience</span><p class="cobrand"><span class="rolling">rolling</span><span aria-hidden="true">×</span><span class="client">Veolia</span></p><p class="enc-titre">Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine</p><a class="cta cta-rex" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Télécharger le REX</a></div></aside></div>
+  <p class="faux-h2">3. Faites parler vos experts.</p><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div class="art-cote" aria-hidden="true"><span></span><span></span><span class="haut"></span></div></div></div></div></div>
+</div>
+
+<h2 class="partie">2 · Le roulement des documents</h2>
+<div class="reponse"><p>Un point à connaître&nbsp;: WP Fastest Cache garde chaque article tout prêt. Un tirage au sort fait par le site resterait donc figé jusqu’au prochain vidage du cache. R1 et R2 choisissent donc un document fixe par article&nbsp;; R3 fait le tirage dans le navigateur.</p>
+<p>Dans les trois cas, un même article montre trois documents différents&nbsp;: un au milieu, un dans la colonne, un en fin d’article. Un webinar programmé garde sa place au milieu, comme aujourd’hui.</p></div>
+<div class="roulements">
+  <div class="verre roul"><h3>R1 · Chacun son tour.</h3><p class="petit">Les documents passent à tour de rôle&nbsp;: un guide, un REX, un guide… Le 1er article prend le 1er document, le 2e article le 2e, et ainsi de suite.</p>
+    <ul><li>Tous tes documents sont montrés autant&nbsp;: avec 21 articles et 11 documents, chacun apparaît sur 5 à 6 articles.</li><li>Rien à régler, marche avec le cache.</li><li class="moins">Le document n’a pas forcément de lien avec le sujet de l’article.</li></ul></div>
+  <div class="verre roul conseil"><span class="pastille-conseil">Conseil</span><h3>R2 · Le plus proche du sujet.</h3><p class="petit">Le thème compare le titre de l’article avec le titre de tes documents. S’ils parlent de la même chose (aftermovie, lexique, brief motion design, calendrier…), ce document passe au milieu. Sinon, le tour de rôle de R1 prend le relais. La colonne et la fin d’article suivent toujours le tour de rôle.</p>
+    <ul><li>Le document du milieu parle du même sujet que l’article quand c’est possible&nbsp;: 10 articles sur 21 aujourd’hui.</li><li>Tous les documents restent montrés, grâce au tour de rôle.</li><li>Automatique, marche avec le cache.</li></ul></div>
+  <div class="verre roul"><span class="pastille-non">Déconseillé</span><h3>R3 · Au hasard à chaque visite.</h3><p class="petit">La page contient trois ou quatre documents, et le navigateur en montre un au hasard à chaque visite.</p>
+    <ul><li>Change à chaque visite, même avec le cache.</li><li class="moins">Plus de code dans chaque article, alors que Semrush surveille déjà le rapport texte / HTML.</li><li class="moins">Un document hors sujet peut tomber sur n’importe quel article.</li></ul></div>
+</div>
+
+<h3 class="option-titre">Avec tes articles, R2</h3>
+<p class="desc">Ce que montrerait chaque article publié aujourd’hui. « Même sujet »&nbsp;: document choisi par le titre. « Tour de rôle »&nbsp;: document suivant de la liste. Au total, chacun de tes 11 documents apparaît sur 4 à 10 articles.</p>
+<div class="table-boite" tabindex="0" role="region" aria-label="Documents affichés sur chaque article"><table>
+<caption>Tes 21 articles, avec R2 (le plus proche du sujet, sinon le tour de rôle)</caption>
+<thead><tr><th scope="col">Article</th><th scope="col">Au milieu du texte</th><th scope="col">Dans la colonne</th><th scope="col">En fin d’article</th></tr></thead>
+<tbody><tr><th scope="row">Calendrier de communication interne 2027&nbsp;: comment engager vos équipes toute l’année&nbsp;?</th><td>Le Calendrier de la Com’ interne 2027 <span class="badge-sujet">même sujet</span></td><td>Le guide de la vidéo d’entreprise</td><td>La recette d’un aftermovie réussi</td></tr><tr><th scope="row">Calendrier marketing 2027&nbsp;: quelles sont les dates clés pour publier vos vidéos&nbsp;? + 11 dates importantes</th><td>Le Calendrier Marketing 2027 <span class="badge-sujet">même sujet</span></td><td>Le lexique vidéo</td><td>Le guide de la vidéo d’entreprise</td></tr><tr><th scope="row">Formation en entreprise&nbsp;: quelles sont les 7 clés d’un programme vidéo qui fonctionne&nbsp;?</th><td>Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine <span class="badge-roul">tour de rôle</span></td><td>Le lexique vidéo</td><td>Le guide de la vidéo d’entreprise</td></tr><tr><th scope="row">Film corporate&nbsp;: combien de vidéos votre entreprise devrait-elle produire par an&nbsp;?</th><td>Brief motion design à compléter <span class="badge-roul">tour de rôle</span></td><td>Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine</td><td>Le lexique vidéo</td></tr><tr><th scope="row">Publicité campagne&nbsp;: quelles sont les 5 erreurs à éviter pour réussir sa campagne vidéo&nbsp;?</th><td>4 capsules vidéo pour 4 marques, livrées en 2 semaines <span class="badge-roul">tour de rôle</span></td><td>Brief motion design à compléter</td><td>Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine</td></tr><tr><th scope="row">Freelance vidéo ou agence&nbsp;: lequel est le plus adapté&nbsp;? Comparatif en 1 tableau</th><td>Freelance ou agence vidéo&nbsp;: le comparatif en 1 tableau <span class="badge-sujet">même sujet</span></td><td>4 capsules vidéo pour 4 marques, livrées en 2 semaines</td><td>Brief motion design à compléter</td></tr><tr><th scope="row">Que faut-il prévoir dans un motion design brief pour gagner du temps en 5 points&nbsp;?</th><td>Brief motion design à compléter <span class="badge-sujet">même sujet</span></td><td>3 vidéos témoignages produites en 3 semaines</td><td>Freelance ou agence vidéo&nbsp;: le comparatif en 1 tableau</td></tr><tr><th scope="row">C’est quoi un aftermovie&nbsp;: 5 raisons d’en réaliser un pour votre événement&nbsp;?</th><td>La recette d’un aftermovie réussi <span class="badge-sujet">même sujet</span></td><td>Le Calendrier de la Com’ interne 2027</td><td>3 vidéos témoignages produites en 3 semaines</td></tr><tr><th scope="row">Comment la maîtrise du lexique audiovisuel peut-elle faire réussir vos projets en 3 étapes&nbsp;?</th><td>Le lexique vidéo <span class="badge-sujet">même sujet</span></td><td>Un module e-learning noté 4,2/5, livré en moins de 3 mois</td><td>Le Calendrier de la Com’ interne 2027</td></tr><tr><th scope="row">Agence motion design&nbsp;: comment faire passer votre message grâce à l’animation&nbsp;?</th><td>Brief motion design à compléter <span class="badge-sujet">même sujet</span></td><td>Le Calendrier Marketing 2027</td><td>Un module e-learning noté 4,2/5, livré en moins de 3 mois</td></tr><tr><th scope="row">Agence vidéo Paris&nbsp;: quelles sont les 5 questions à poser avant de signer&nbsp;?</th><td>La recette d’un aftermovie réussi <span class="badge-roul">tour de rôle</span></td><td>Le Calendrier Marketing 2027</td><td>Un module e-learning noté 4,2/5, livré en moins de 3 mois</td></tr><tr><th scope="row">Quelles vidéos corporate créer en priorité&nbsp;? Les 7 formats les plus utiles</th><td>Le guide de la vidéo d’entreprise <span class="badge-roul">tour de rôle</span></td><td>La recette d’un aftermovie réussi</td><td>Le Calendrier Marketing 2027</td></tr><tr><th scope="row">Comment réussir sa vidéo événementielle&nbsp;? Les 7 étapes, de la préparation à la diffusion</th><td>Le lexique vidéo <span class="badge-roul">tour de rôle</span></td><td>Le guide de la vidéo d’entreprise</td><td>La recette d’un aftermovie réussi</td></tr><tr><th scope="row">Vidéo rétrospective&nbsp;: comment raconter une année en 3 minutes&nbsp;?</th><td>Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine <span class="badge-roul">tour de rôle</span></td><td>Le lexique vidéo</td><td>Le guide de la vidéo d’entreprise</td></tr><tr><th scope="row">Agence vidéo Marseille&nbsp;: quelles vidéos tourner dans la ville, et comment éviter les pièges&nbsp;?</th><td>Brief motion design à compléter <span class="badge-roul">tour de rôle</span></td><td>Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine</td><td>Le lexique vidéo</td></tr><tr><th scope="row">Combien coûte une production audiovisuelle Bordeaux pour une entreprise&nbsp;?</th><td>4 capsules vidéo pour 4 marques, livrées en 2 semaines <span class="badge-roul">tour de rôle</span></td><td>Brief motion design à compléter</td><td>Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine</td></tr><tr><th scope="row">Société de production vidéo&nbsp;: comment choisir la bonne pour votre entreprise&nbsp;?</th><td>Freelance ou agence vidéo&nbsp;: le comparatif en 1 tableau <span class="badge-roul">tour de rôle</span></td><td>4 capsules vidéo pour 4 marques, livrées en 2 semaines</td><td>Brief motion design à compléter</td></tr><tr><th scope="row">Agence vidéo Lille&nbsp;: comment organiser son projet, du brief à la livraison&nbsp;?</th><td>Brief motion design à compléter <span class="badge-sujet">même sujet</span></td><td>3 vidéos témoignages produites en 3 semaines</td><td>Freelance ou agence vidéo&nbsp;: le comparatif en 1 tableau</td></tr><tr><th scope="row">Le comparatif des 5 meilleures agence vidéo Nantes pour vos projets vidéo professionnels</th><td>Freelance ou agence vidéo&nbsp;: le comparatif en 1 tableau <span class="badge-sujet">même sujet</span></td><td>Le Calendrier de la Com’ interne 2027</td><td>3 vidéos témoignages produites en 3 semaines</td></tr><tr><th scope="row">Motion design Paris&nbsp;: comment choisir le bon studio pour votre entreprise&nbsp;?</th><td>Brief motion design à compléter <span class="badge-sujet">même sujet</span></td><td>Un module e-learning noté 4,2/5, livré en moins de 3 mois</td><td>Le Calendrier de la Com’ interne 2027</td></tr><tr><th scope="row">Agence vidéo Lyon&nbsp;: comment trouver le bon partenaire vidéo pour votre entreprise&nbsp;?</th><td>Le Calendrier Marketing 2027 <span class="badge-roul">tour de rôle</span></td><td>Un module e-learning noté 4,2/5, livré en moins de 3 mois</td><td>Le Calendrier de la Com’ interne 2027</td></tr></tbody></table></div>
+
+<h3 class="option-titre">En plus : choisir à la main, article par article</h3>
+<div class="manuel"><div class="reponse" style="margin-top:0"><p>Dans l’éditeur WordPress de l’article, un encadré « Rolling · Document mis en avant » dans la colonne de droite. Il propose tes guides et tes REX, avec « (Guide) » ou « (REX) » derrière le titre.</p>
+<p>Il est réglé sur « Automatique » par défaut&nbsp;: rien à faire sur les articles déjà publiés. Choisis un document quand tu sais lequel va bien, par exemple le REX e-learning SNCF sur l’article « Formation en entreprise », que le titre seul ne relie à aucun document.</p>
+<p>Ça marche avec R1, R2 et R3&nbsp;: ton choix passe toujours en premier.</p></div><div class="wp-panneau" aria-hidden="true"><p class="wp-onglets"><span class="actif">Article</span><span>Bloc</span></p>
+  <p class="wp-boite">Rolling · Document mis en avant</p>
+  <p class="wp-champ-nom">Au milieu de l’article</p>
+  <div class="wp-select">Un module e-learning noté 4,2/5, livré en moins de 3 mois (REX)<span>▾</span></div>
+  <ul class="wp-liste"><li class="opt">Automatique (le plus proche du sujet)</li><li class="opt">Le Calendrier Marketing 2027 (Guide)</li><li class="opt">Le lexique vidéo (Guide)</li><li class="opt choisie">Un module e-learning noté 4,2/5, livré en moins de 3 mois (REX)</li><li class="opt">Une vidéo pour présenter une nouvelle dirigeante, en 1 semaine (REX)</li></ul>
+  <p class="wp-aide">Laissez «&nbsp;Automatique&nbsp;» pour laisser le thème choisir.</p></div></div>
+
+<h2 class="partie">3 · Dans un même article : trois documents différents</h2>
+<p class="desc">Exemple avec l’article « Formation en entreprise » et le REX SNCF choisi à la main. La colonne garde sa petite carte (elle suit le défilement et doit rester courte), elle prend juste un autre document.</p>
+<div class="schema"><div class="schema-page" aria-hidden="true">
+  <div class="sp-principal"><span class="sp-titre"></span><div class="lignes" aria-hidden="true"><span></span><span></span></div><span class="sp-enc">Au milieu</span><div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div><span class="sp-fin">En fin d’article</span></div>
+  <div class="sp-cote"><span></span><span class="sp-guide">Colonne</span><span></span></div></div>
+  <div class="places"><div class="place"><p class="label">Au milieu du texte (choisi à la main)</p><div class="place-doc"><div class="vignette photo"><img src="https://www.agence-rolling.fr/wp-content/uploads/2026/11/capture_ecran_extraitSNCF-1-768x429.webp" alt="" loading="lazy"></div><p>Un module e-learning noté 4,2/5, livré en moins de 3 mois</p></div></div><div class="place"><p class="label">Dans la colonne</p><div class="place-doc"><div class="vignette halo" style="--img:url('https://www.agence-rolling.fr/wp-content/uploads/2026/12/Couverture@1x-1-768x544.webp')"><img class="couv h" src="https://www.agence-rolling.fr/wp-content/uploads/2026/12/Couverture@1x-1-768x544.webp" alt="" loading="lazy"></div><p>Le Calendrier Marketing 2027</p></div></div><div class="place"><p class="label">En fin d’article</p><div class="place-doc"><div class="vignette halo" style="--img:url('https://www.agence-rolling.fr/wp-content/uploads/2026/11/Le-lexique-de-la-video-Rolling-1-768x543.webp')"><img class="couv h" src="https://www.agence-rolling.fr/wp-content/uploads/2026/11/Le-lexique-de-la-video-Rolling-1-768x543.webp" alt="" loading="lazy"></div><p>Le lexique vidéo</p></div></div></div></div>
+</main></body></html>
